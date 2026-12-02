@@ -270,6 +270,17 @@ document.addEventListener('click', (event) => {
 window.addEventListener('hashchange', () => selectLinkedService(window.location.hash));
 selectLinkedService(window.location.hash);
 
+function openLinkedOffering(hash) {
+  const offering = document.getElementById(hash.slice(1));
+  if (offering?.matches('details[name="azure-offering"]')) offering.open = true;
+}
+
+document.querySelectorAll('a[href^="#azure-"]').forEach((link) => {
+  link.addEventListener('click', () => openLinkedOffering(link.hash));
+});
+window.addEventListener('hashchange', () => openLinkedOffering(window.location.hash));
+openLinkedOffering(window.location.hash);
+
 document.querySelectorAll('[data-photo-stage]').forEach((stage) => {
   const revealArea = stage.querySelector('[data-reveal-area]');
   const photoWords = stage.querySelector('[data-photo-words]');

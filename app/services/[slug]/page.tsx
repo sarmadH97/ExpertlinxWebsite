@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { footerHtml, guideHtml, navigationHtml } from "../../site-chrome";
 import { servicePath, services } from "../content";
+import AzureDiagram from "./azure-diagram";
 import styles from "./service-page.module.css";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
@@ -48,28 +49,32 @@ function BriefText({ text }: { text: string }) {
 export default async function ServicePage({ params }: ServicePageProps) {
   const service = await serviceFromParams(params);
   const consultation = "Book a free consultation";
+  const isAzure = service.slug === "azure-infrastructure";
   const servicesNavigation = navigationHtml.replace(
     `href="${servicePath(service.slug)}"`,
     `href="${servicePath(service.slug)}" aria-current="page"`,
   );
 
   return (
-    <div className={styles.page} id="top">
+    <div className={isAzure ? `${styles.page} ${styles.azure}` : styles.page} id="top">
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="scroll-progress" aria-hidden="true"><span /></div>
       <div dangerouslySetInnerHTML={{ __html: servicesNavigation }} />
 
       <main id="main">
         <header className={styles.hero}>
-          <div className="shell">
-            <p className={styles.eyebrow}>{service.eyebrow}</p>
-            <h1>{service.heading}</h1>
-            <p className={styles.intro}>{service.intro}</p>
-            {service.scopeNote && <p className={styles.pending}>[{service.scopeNote}]</p>}
-            <div className={styles.actions}>
-              <a className="pill pill-dark" href="/#contact">{consultation}</a>
-              <a className="pill pill-light" href="/#our-work">See our work</a>
+          <div className={isAzure ? `shell ${styles.azureHeroLayout}` : "shell"}>
+            <div>
+              <p className={styles.eyebrow}>{service.eyebrow}</p>
+              <h1>{service.heading}</h1>
+              <p className={styles.intro}>{service.intro}</p>
+              {service.scopeNote && <p className={styles.pending}>[{service.scopeNote}]</p>}
+              <div className={styles.actions}>
+                <a className="pill pill-dark" href="/#contact">{consultation}</a>
+                <a className="pill pill-light" href="/#our-work">See our work</a>
+              </div>
             </div>
+            {isAzure && <AzureDiagram />}
           </div>
         </header>
 
@@ -79,14 +84,32 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </section>
 
         <section className={styles.offerings}>
-          <div className="shell">
-            <h2>{service.offeringsTitle}</h2>
-            <p className={styles.sectionIntro}>{service.offeringsIntro}</p>
-            <div className={styles.offerGrid}>
-              {service.offerings.map(({ title, text }) => (
-                <article key={title}><h3>{title}</h3><p>{text}</p></article>
-              ))}
+          <div className={isAzure ? `shell ${styles.azureOfferings}` : "shell"}>
+            <div>
+              <h2>{service.offeringsTitle}</h2>
+              <p className={styles.sectionIntro}>{service.offeringsIntro}</p>
             </div>
+            {isAzure ? (
+              <div className={styles.azureOfferList}>
+                {service.offerings.map(({ title, text }, index) => (
+                  <details
+                    key={title}
+                    id={`azure-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`}
+                    name="azure-offering"
+                    open={index === 0}
+                  >
+                    <summary>{title}<span aria-hidden="true" /></summary>
+                    <p>{text}</p>
+                  </details>
+                ))}
+              </div>
+            ) : (
+              <div className={styles.offerGrid}>
+                {service.offerings.map(({ title, text }) => (
+                  <article key={title}><h3>{title}</h3><p>{text}</p></article>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -145,7 +168,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=20261202-services" defer />
+      <script src="/legacy/script.js?v=20261202-azure" defer />
     </div>
   );
 }
