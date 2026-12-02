@@ -11,7 +11,9 @@ type Diagram = {
   layers: [Layer, Layer, Layer];
 };
 
-const diagrams: Record<Service["slug"], Diagram> = {
+type DiagramService = Exclude<Service["slug"], "dynamics-365">;
+
+const diagrams: Record<DiagramService, Diagram> = {
   "azure-infrastructure": {
     caption: "How your Azure environment fits together",
     source: "Your workloads",
@@ -34,18 +36,6 @@ const diagrams: Record<Service["slug"], Diagram> = {
       { name: "Identity", detail: "Entra ID and MFA", offering: "Identity & access" },
       { name: "Devices", detail: "Intune policies", offering: "Device management" },
       { name: "Collaboration", detail: "Teams and SharePoint", offering: "Teams & SharePoint" },
-    ],
-  },
-  "dynamics-365": {
-    caption: "How business systems support your operations",
-    source: "Day-to-day operations",
-    sourceDetail: "Orders, invoices and customer cases",
-    core: "Dynamics 365",
-    coreOffering: "Business Central: finance",
-    layers: [
-      { name: "Finance", detail: "Payments and reporting", offering: "Business Central: finance" },
-      { name: "Inventory", detail: "Purchasing and stock", offering: "Business Central: inventory" },
-      { name: "Service", detail: "Customer case management", offering: "Dynamics 365 Customer Service" },
     ],
   },
   "business-applications": {
@@ -88,7 +78,7 @@ const diagrams: Record<Service["slug"], Diagram> = {
 
 const marks = ["network", "security", "backup"] as const;
 
-export default function ServiceDiagram({ slug }: { slug: Service["slug"] }) {
+export default function ServiceDiagram({ slug }: { slug: DiagramService }) {
   const diagram = diagrams[slug];
 
   return (

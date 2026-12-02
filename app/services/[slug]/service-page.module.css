@@ -50,8 +50,20 @@
 .deliverables li > span:first-child { color: var(--service-teal); font-weight: 700; }
 .hero .pending, .page .pending { color: #715124; font-size: .9375rem; }
 .related { padding-top: var(--service-pad); }
-.relatedFeatured { padding-top: 0; padding-bottom: var(--service-pad); }
-.relatedFeatured .relatedGrid article { border-top: 3px solid #578f86; }
+.relatedFeatured {
+  display: grid;
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  gap: clamp(18px, 6vw, 78px);
+  padding-top: var(--service-pad);
+  padding-bottom: clamp(32px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 104px;
+}
+.relatedFeatured .relatedGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+.relatedFeatured .relatedGrid article { padding: 18px 0; background: none; border: 0; border-top: 1px solid #adc7bf; border-radius: 0; }
+.relatedFeatured .relatedGrid article:first-child { padding-top: 0; border-top: 0; }
+.relatedFeatured .relatedGrid article p { margin-top: 5px; }
+.relatedFeatured .relatedGrid article a { padding-top: 10px; }
 .relatedGrid article { display: flex; flex-direction: column; align-items: flex-start; }
 .relatedGrid article a { margin-top: auto; padding-top: 16px; color: var(--service-teal); font-weight: 700; }
 
@@ -79,10 +91,26 @@
 
 /* Service diagrams */
 .page[data-service-page="microsoft-365"] { --diagram-sky: #c3d9ee; --diagram-glow: #2e5472; }
-.page[data-service-page="dynamics-365"] { --diagram-sky: #cce6d5; --diagram-glow: #255c4f; }
+.page[data-service-page="dynamics-365"] { --diagram-sky: #cce6d5; }
 .page[data-service-page="business-applications"] { --diagram-sky: #d9d3ed; --diagram-glow: #4b4b73; }
 .page[data-service-page="erp-integration"] { --diagram-sky: #c2e2e5; --diagram-glow: #1b5966; }
 .page[data-service-page="custom-software"] { --diagram-sky: #ceddf1; --diagram-glow: #32516c; }
+
+.hero.dynamicsHero { padding-bottom: clamp(28px, 5vw, 70px); }
+.dynamicsIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  align-items: end;
+  gap: clamp(16px, 4vw, 56px);
+  margin-bottom: clamp(28px, 5vw, 55px);
+}
+.dynamicsHero .dynamicsIntro h1 { max-width: 790px; text-wrap: wrap; }
+.dynamicsHero .dynamicsIntro .intro { font-size: clamp(1rem, 1.25vw, 1.15rem); }
+.dynamicsIntro .actions { margin-top: 18px; }
+@media (max-width: 800px) {
+  .dynamicsIntro, .relatedFeatured { grid-template-columns: minmax(0, 1fr); }
+  .dynamicsHero .dynamicsIntro .intro { margin-top: 0; }
+}
 
 .heroLayout {
   display: grid;

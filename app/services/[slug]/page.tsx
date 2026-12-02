@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { footerHtml, guideHtml, navigationHtml } from "../../site-chrome";
 import { offeringId, servicePath, services, type Service } from "../content";
+import DynamicsStory from "./dynamics-story";
 import ServiceDiagram from "./service-diagram";
 import styles from "./service-page.module.css";
 
@@ -50,7 +51,7 @@ function RelatedWork({ items, featured = false }: { items: Service["related"]; f
   if (!items.length) return null;
 
   return (
-    <section className={`shell ${styles.related}${featured ? ` ${styles.relatedFeatured}` : ""}`}>
+    <section id={featured ? "dynamics-client-work" : undefined} className={`shell ${styles.related}${featured ? ` ${styles.relatedFeatured}` : ""}`}>
       <h2>Related work</h2>
       <div className={styles.relatedGrid}>
         {items.map(({ title, text, href, action }) => (
@@ -67,7 +68,7 @@ function RelatedWork({ items, featured = false }: { items: Service["related"]; f
 export default async function ServicePage({ params }: ServicePageProps) {
   const service = await serviceFromParams(params);
   const consultation = "Book a free consultation";
-  const showWorkEarly = service.slug === "dynamics-365";
+  const isDynamics = service.slug === "dynamics-365";
   const servicesNavigation = navigationHtml.replace(
     `href="${servicePath(service.slug)}"`,
     `href="${servicePath(service.slug)}" aria-current="page"`,
@@ -80,28 +81,32 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <div dangerouslySetInnerHTML={{ __html: servicesNavigation }} />
 
       <main id="main">
-        <header className={styles.hero}>
-          <div className={`shell ${styles.heroLayout}`}>
-            <div>
-              <p className={styles.eyebrow}>{service.eyebrow}</p>
-              <h1>{service.heading}</h1>
-              <p className={styles.intro}>{service.intro}</p>
-              {service.scopeNote && <p className={styles.pending}>[{service.scopeNote}]</p>}
-              <div className={styles.actions}>
-                <a className="pill pill-dark" href="/#contact">{consultation}</a>
-                <a className="pill pill-light" href="/#our-work">See our work</a>
+        <header className={isDynamics ? `${styles.hero} ${styles.dynamicsHero}` : styles.hero}>
+          <div className={isDynamics ? "shell" : `shell ${styles.heroLayout}`}>
+            <div className={isDynamics ? styles.dynamicsIntro : undefined}>
+              <div>
+                <p className={styles.eyebrow}>{service.eyebrow}</p>
+                <h1>{service.heading}</h1>
+              </div>
+              <div>
+                <p className={styles.intro}>{service.intro}</p>
+                {service.scopeNote && <p className={styles.pending}>[{service.scopeNote}]</p>}
+                <div className={styles.actions}>
+                  <a className="pill pill-dark" href="/#contact">{consultation}</a>
+                  <a className="pill pill-light" href={isDynamics ? "#dynamics-client-work" : "/#our-work"}>See our work</a>
+                </div>
               </div>
             </div>
-            <ServiceDiagram slug={service.slug} />
+            {service.slug === "dynamics-365" ? <DynamicsStory /> : <ServiceDiagram slug={service.slug} />}
           </div>
         </header>
+
+        {isDynamics && <RelatedWork items={service.related} featured />}
 
         <section className={`shell ${styles.audience}`}>
           <h2>{service.audienceTitle}</h2>
           <ul>{service.audience.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
-
-        {showWorkEarly && <RelatedWork items={service.related} featured />}
 
         <section className={styles.offerings}>
           <div className={`shell ${styles.offeringLayout}`}>
@@ -138,7 +143,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </ul>
         </section>
 
-        {!showWorkEarly && <RelatedWork items={service.related} />}
+        {!isDynamics && <RelatedWork items={service.related} />}
 
         <section className={`shell ${styles.faq}`}>
           <h2>Frequently asked questions</h2>
