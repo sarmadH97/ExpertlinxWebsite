@@ -2,7 +2,7 @@ type TitledCopy = { title: string; text: string };
 type RelatedWork = TitledCopy & { href: string; action?: string };
 
 export type Service = {
-  slug: string;
+  slug: "azure-infrastructure" | "microsoft-365" | "dynamics-365" | "business-applications" | "erp-integration" | "custom-software";
   label: string;
   summary: string;
   seoTitle: string;
@@ -577,4 +577,9 @@ export const services: Service[] = [
 
 export function servicePath(slug: string) {
   return `/services/${slug}`;
+}
+
+export function offeringId(slug: Service["slug"], title: string) {
+  const prefix = slug === "azure-infrastructure" ? "azure" : slug;
+  return `${prefix}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;
 }

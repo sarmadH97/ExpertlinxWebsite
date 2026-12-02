@@ -21,33 +21,28 @@
 .page main :global(.pill) { padding: 10px 22px; font-size: .9375rem; }
 
 .hero {
-  padding: clamp(120px, 13vw, 180px) 0 clamp(64px, 9vw, 130px);
-  background:
-    radial-gradient(ellipse at 90% 18%, #c0e6e9 0%, transparent 52%),
-    radial-gradient(ellipse at 12% 38%, #fff 0%, transparent 55%),
-    linear-gradient(164deg, #e3eff7, #e1f5f3 70%, var(--bg));
+  padding: clamp(116px, 11vw, 160px) 0 clamp(64px, 9vw, 130px);
+  background: radial-gradient(ellipse at 92% 15%, var(--diagram-sky, #b8e3e7), transparent 58%), linear-gradient(145deg, #f6f9fb 10%, #e1f2f3);
   border-bottom: 1px solid var(--line);
 }
 
-.hero h1 { max-width: 1120px; font-size: clamp(2.55rem, 6vw, 5.1rem); font-weight: 550; line-height: 1.03; }
+.hero h1 { font-size: clamp(2.65rem, 4.6vw, 4.3rem); font-weight: 550; line-height: 1.03; }
 .hero .eyebrow { display: inline-block; margin: 0 0 20px; padding: 7px 13px; border: 1px solid #a9d6d9; border-radius: 99px; background: #f8ffff; color: var(--service-teal); font-size: .875rem; font-weight: 700; }
 .hero .intro { max-width: 670px; margin-top: 24px; color: var(--service-muted); font-size: clamp(1rem, 1.7vw, 1.25rem); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-.audience, .process, .faq { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 7vw, 90px); padding-block: var(--service-pad); }
+.audience, .faq { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 7vw, 90px); padding-block: var(--service-pad); }
 .audience ul, .process ol, .deliverables ul { list-style: none; padding: 0; margin: 0; }
 .audience li { display: grid; grid-template-columns: 10px 1fr; gap: 12px; padding: 0 0 15px; }
 .audience li + li { padding-top: 15px; border-top: 1px solid var(--line); }
 .audience li::before { content: ""; width: 7px; height: 7px; margin-top: 10px; border-radius: 50%; background: #058184; }
 
-.offerings { padding-block: var(--service-pad); background: #e5edef; }
+.offerings { padding-block: var(--service-pad); background: linear-gradient(140deg, #e0eeef, #f2f7f8 78%); border-block: 1px solid var(--line); }
 .sectionIntro { max-width: 640px; color: var(--service-muted); }
-.offerGrid, .relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 29px; }
-.offerGrid article, .relatedGrid article { min-width: 0; padding: clamp(19px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: #fff; }
-.offerGrid article p, .relatedGrid article p, .process li p { color: var(--service-muted); }
+.relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 29px; }
+.relatedGrid article { min-width: 0; padding: clamp(19px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.relatedGrid article p, .process li p { color: var(--service-muted); }
 
-.process li { display: flex; gap: 18px; padding-bottom: 18px; }
-.process li + li { border-top: 1px solid var(--line); padding-top: 18px; }
 .process li p { margin-top: 4px; }
 .process li > span { color: var(--service-teal); font-size: .875rem; font-weight: 700; }
 .deliverables { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(18px, 5vw, 70px); padding: clamp(24px, 6vw, 70px); border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(128deg, #fff, #dff4f2); }
@@ -55,6 +50,8 @@
 .deliverables li > span:first-child { color: var(--service-teal); font-weight: 700; }
 .hero .pending, .page .pending { color: #715124; font-size: .9375rem; }
 .related { padding-top: var(--service-pad); }
+.relatedFeatured { padding-top: 0; padding-bottom: var(--service-pad); }
+.relatedFeatured .relatedGrid article { border-top: 3px solid #578f86; }
 .relatedGrid article { display: flex; flex-direction: column; align-items: flex-start; }
 .relatedGrid article a { margin-top: auto; padding-top: 16px; color: var(--service-teal); font-weight: 700; }
 
@@ -73,27 +70,28 @@
 .closing p { max-width: 650px; }
 
 @media (max-width: 900px) {
-  .offerGrid, .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .audience, .process, .faq, .deliverables, .offerGrid, .relatedGrid { grid-template-columns: minmax(0, 1fr); }
+  .audience, .faq, .deliverables, .relatedGrid { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { text-wrap: wrap; }
 }
 
-/* Azure service pilot */
-.azure .hero {
-  padding-top: clamp(116px, 11vw, 160px);
-  background: radial-gradient(ellipse at 92% 15%, #b8e3e7, transparent 58%), linear-gradient(145deg, #f6f9fb 10%, #e1f2f3);
-}
-.azureHeroLayout {
+/* Service diagrams */
+.page[data-service-page="microsoft-365"] { --diagram-sky: #c3d9ee; --diagram-glow: #2e5472; }
+.page[data-service-page="dynamics-365"] { --diagram-sky: #cce6d5; --diagram-glow: #255c4f; }
+.page[data-service-page="business-applications"] { --diagram-sky: #d9d3ed; --diagram-glow: #4b4b73; }
+.page[data-service-page="erp-integration"] { --diagram-sky: #c2e2e5; --diagram-glow: #1b5966; }
+.page[data-service-page="custom-software"] { --diagram-sky: #ceddf1; --diagram-glow: #32516c; }
+
+.heroLayout {
   display: grid;
   grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
 }
-.azure .hero h1 { font-size: clamp(2.65rem, 4.6vw, 4.3rem); text-wrap: balance; }
 
-.azureDiagram {
+.serviceDiagram {
   margin: 0;
   min-width: 0;
   padding: clamp(20px, 3vw, 36px) clamp(12px, 2.7vw, 35px) clamp(20px, 3vw, 34px);
@@ -102,13 +100,13 @@
   color: #f2fcff;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 55%, #1c5360 0, transparent 70%),
+    radial-gradient(ellipse at 50% 55%, var(--diagram-glow, #1c5360) 0, transparent 70%),
     repeating-linear-gradient(0deg, #d4ffff09 0 1px, transparent 1px 28px),
     repeating-linear-gradient(90deg, #d4ffff09 0 1px, transparent 1px 28px),
     #142938;
   box-shadow: 0 24px 62px #14293826, inset 0 1px 0 #efffff14;
 }
-.azureDiagram figcaption { margin: 0 0 23px; color: #c7e1e6; font-size: .875rem; font-weight: 600; }
+.serviceDiagram figcaption { margin: 0 0 23px; color: #c7e1e6; font-size: .875rem; font-weight: 600; }
 .diagramSource, .diagramCore {
   width: fit-content;
   max-width: 100%;
@@ -159,7 +157,7 @@
   border-radius: 999px;
   background: #b8ffe9;
   box-shadow: 0 0 9px #7fffe0;
-  animation: azureSignal 4.4s ease-in-out infinite;
+  animation: diagramSignal 4.4s ease-in-out infinite;
 }
 .diagramBranches {
   position: relative;
@@ -184,7 +182,7 @@
   background: #72aeae;
 }
 .diagramBranches span::after { animation-delay: .65s; }
-@keyframes azureSignal {
+@keyframes diagramSignal {
   0%, 12% { opacity: 0; transform: translateY(0); }
   16% { opacity: 1; }
   32% { opacity: 1; transform: translateY(24px); }
@@ -200,6 +198,7 @@
   list-style: none;
 }
 .diagramLayers li { min-width: 0; }
+.diagramLayers strong { line-height: 1.2; padding-bottom: 4px; overflow-wrap: anywhere; }
 .diagramLayers a {
   display: grid;
   justify-items: center;
@@ -230,19 +229,18 @@
 .diagramMark[data-mark="security"]::before { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
 .diagramMark[data-mark="backup"]::before { border-radius: 50%; box-shadow: inset 0 -3px #2a5d65, inset 0 -4px currentColor; }
 
-.azure .offerings { background: linear-gradient(140deg, #e0eeef, #f2f7f8 78%); border-block: 1px solid var(--line); }
-.azureOfferings {
+.offeringLayout {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   gap: clamp(26px, 7vw, 90px);
 }
-.azureOfferList details {
+.offeringList details {
   border-top: 1px solid #c2d4d9;
   scroll-margin-top: 105px;
 }
-.azureOfferList details:last-child { border-bottom: 1px solid #c2d4d9; }
-.azureOfferList details[open] { background: #fff9; }
-.azureOfferList summary {
+.offeringList details:last-child { border-bottom: 1px solid #c2d4d9; }
+.offeringList details[open] { background: #fff9; }
+.offeringList summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -253,9 +251,9 @@
   list-style: none;
   cursor: pointer;
 }
-.azureOfferList summary::-webkit-details-marker { display: none; }
-.azureOfferList summary:hover { background: #fff9; }
-.azureOfferList summary span {
+.offeringList summary::-webkit-details-marker { display: none; }
+.offeringList summary:hover { background: #fff9; }
+.offeringList summary span {
   flex: 0 0 26px;
   border-radius: 50%;
   background: #d7edef;
@@ -263,24 +261,25 @@
   text-align: center;
   line-height: 26px;
 }
-.azureOfferList summary span::before { content: "+"; }
-.azureOfferList details[open] summary span::before { content: "−"; }
-.azureOfferList details p { margin: 0; padding: 0 45px 17px 17px; color: var(--service-muted); }
+.offeringList summary span::before { content: "+"; }
+.offeringList details[open] summary span::before { content: "−"; }
+.offeringList details p { margin: 0; padding: 0 45px 17px 17px; color: var(--service-muted); }
 
-.azure .process { display: block; }
-.azure .process ol {
+.process { padding-block: var(--service-pad); }
+.process ol {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 32px;
 }
-.azure .process li {
+.process li {
+  display: flex;
   position: relative;
   flex-direction: column;
   gap: 13px;
   border: 0;
   padding: 0 clamp(10px, 2vw, 27px) 0 0;
 }
-.azure .process li:not(:last-child)::before {
+.process li:not(:last-child)::before {
   content: "";
   position: absolute;
   top: 17px;
@@ -289,7 +288,7 @@
   height: 1px;
   background: #9bbfc3;
 }
-.azure .process li > span {
+.process li > span {
   display: grid;
   place-items: center;
   width: 35px;
@@ -299,15 +298,15 @@
   background: #e5f3f4;
 }
 @media (max-width: 900px) {
-  .azureHeroLayout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .azureDiagram { width: min(100%, 600px); }
+  .heroLayout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .serviceDiagram { width: min(100%, 600px); }
 }
 @media (max-width: 640px) {
-  .azureOfferings, .azure .process ol { grid-template-columns: minmax(0, 1fr); }
-  .azure .process li { flex-direction: row; gap: 13px; padding: 0 0 23px; }
-  .azure .process li:last-child { padding-bottom: 0; }
-  .azure .process li > span { flex: 0 0 35px; }
-  .azure .process li:not(:last-child)::before { top: 35px; bottom: 0; left: 17px; width: 1px; height: auto; }
+  .offeringLayout, .process ol { grid-template-columns: minmax(0, 1fr); }
+  .process li { flex-direction: row; gap: 13px; padding: 0 0 23px; }
+  .process li:last-child { padding-bottom: 0; }
+  .process li > span { flex: 0 0 35px; }
+  .process li:not(:last-child)::before { top: 35px; bottom: 0; left: 17px; width: 1px; height: auto; }
   .diagramLayers strong { font-size: .875rem; }
 }
 @media (prefers-reduced-motion: reduce) {

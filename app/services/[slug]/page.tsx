@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { footerHtml, guideHtml, navigationHtml } from "../../site-chrome";
-import { servicePath, services } from "../content";
-import AzureDiagram from "./azure-diagram";
+import { offeringId, servicePath, services, type Service } from "../content";
+import ServiceDiagram from "./service-diagram";
 import styles from "./service-page.module.css";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
@@ -46,24 +46,42 @@ function BriefText({ text }: { text: string }) {
   return <span className={styles.pending}>[{pending[2]}]</span>;
 }
 
+function RelatedWork({ items, featured = false }: { items: Service["related"]; featured?: boolean }) {
+  if (!items.length) return null;
+
+  return (
+    <section className={`shell ${styles.related}${featured ? ` ${styles.relatedFeatured}` : ""}`}>
+      <h2>Related work</h2>
+      <div className={styles.relatedGrid}>
+        {items.map(({ title, text, href, action }) => (
+          <article key={title}>
+            <h3>{title}</h3><p>{text}</p>
+            <a href={href} aria-label={action ?? `See our work for ${title}`}>{action ?? "See our work"}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default async function ServicePage({ params }: ServicePageProps) {
   const service = await serviceFromParams(params);
   const consultation = "Book a free consultation";
-  const isAzure = service.slug === "azure-infrastructure";
+  const showWorkEarly = service.slug === "dynamics-365";
   const servicesNavigation = navigationHtml.replace(
     `href="${servicePath(service.slug)}"`,
     `href="${servicePath(service.slug)}" aria-current="page"`,
   );
 
   return (
-    <div className={isAzure ? `${styles.page} ${styles.azure}` : styles.page} id="top">
+    <div className={styles.page} id="top" data-service-page={service.slug}>
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="scroll-progress" aria-hidden="true"><span /></div>
       <div dangerouslySetInnerHTML={{ __html: servicesNavigation }} />
 
       <main id="main">
         <header className={styles.hero}>
-          <div className={isAzure ? `shell ${styles.azureHeroLayout}` : "shell"}>
+          <div className={`shell ${styles.heroLayout}`}>
             <div>
               <p className={styles.eyebrow}>{service.eyebrow}</p>
               <h1>{service.heading}</h1>
@@ -74,7 +92,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 <a className="pill pill-light" href="/#our-work">See our work</a>
               </div>
             </div>
-            {isAzure && <AzureDiagram />}
+            <ServiceDiagram slug={service.slug} />
           </div>
         </header>
 
@@ -83,33 +101,22 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <ul>{service.audience.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
 
+        {showWorkEarly && <RelatedWork items={service.related} featured />}
+
         <section className={styles.offerings}>
-          <div className={isAzure ? `shell ${styles.azureOfferings}` : "shell"}>
+          <div className={`shell ${styles.offeringLayout}`}>
             <div>
               <h2>{service.offeringsTitle}</h2>
               <p className={styles.sectionIntro}>{service.offeringsIntro}</p>
             </div>
-            {isAzure ? (
-              <div className={styles.azureOfferList}>
-                {service.offerings.map(({ title, text }, index) => (
-                  <details
-                    key={title}
-                    id={`azure-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`}
-                    name="azure-offering"
-                    open={index === 0}
-                  >
-                    <summary>{title}<span aria-hidden="true" /></summary>
-                    <p>{text}</p>
-                  </details>
-                ))}
-              </div>
-            ) : (
-              <div className={styles.offerGrid}>
-                {service.offerings.map(({ title, text }) => (
-                  <article key={title}><h3>{title}</h3><p>{text}</p></article>
-                ))}
-              </div>
-            )}
+            <div className={styles.offeringList}>
+              {service.offerings.map(({ title, text }, index) => (
+                <details key={title} id={offeringId(service.slug, title)} name="service-offering" data-service-offering open={index === 0}>
+                  <summary>{title}<span aria-hidden="true" /></summary>
+                  <p>{text}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -131,19 +138,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </ul>
         </section>
 
-        {service.related.length > 0 && (
-          <section className={`shell ${styles.related}`}>
-            <h2>Related work</h2>
-            <div className={styles.relatedGrid}>
-              {service.related.map(({ title, text, href, action }) => (
-                <article key={title}>
-                  <h3>{title}</h3><p>{text}</p>
-                  <a href={href} aria-label={action ?? `See our work for ${title}`}>{action ?? "See our work"}</a>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
+        {!showWorkEarly && <RelatedWork items={service.related} />}
 
         <section className={`shell ${styles.faq}`}>
           <h2>Frequently asked questions</h2>
@@ -168,7 +163,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=20261202-azure" defer />
+      <script src="/legacy/script.js?v=20261202-service-diagrams" defer />
     </div>
   );
 }

@@ -272,10 +272,10 @@ selectLinkedService(window.location.hash);
 
 function openLinkedOffering(hash) {
   const offering = document.getElementById(hash.slice(1));
-  if (offering?.matches('details[name="azure-offering"]')) offering.open = true;
+  if (offering?.matches('details[data-service-offering]')) offering.open = true;
 }
 
-document.querySelectorAll('a[href^="#azure-"]').forEach((link) => {
+document.querySelectorAll('a[data-offering-link]').forEach((link) => {
   link.addEventListener('click', () => openLinkedOffering(link.hash));
 });
 window.addEventListener('hashchange', () => openLinkedOffering(window.location.hash));
