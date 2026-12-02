@@ -240,7 +240,8 @@ if (guide && typeof guide.showModal === 'function') {
     button.addEventListener('click', () => {
       const service = button.dataset.guideService;
       recommendation.textContent = recommendations[service];
-      nextLink.href = service === 'unsure' ? '#contact' : '#service-' + service;
+      const homePath = document.getElementById('capabilities') ? '' : '/';
+      nextLink.href = homePath + (service === 'unsure' ? '#contact' : '#service-' + service);
       nextLink.textContent = service === 'unsure' ? 'Go to contact' : 'View recommended service';
       choices.hidden = true;
       result.hidden = false;

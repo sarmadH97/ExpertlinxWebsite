@@ -1,0 +1,81 @@
+.page {
+  --service-teal: #115d66;
+  --service-muted: #425867;
+  --service-pad: clamp(58px, 7vw, 106px);
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+  color: inherit;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.page h2 { font-size: clamp(1.9rem, 4.4vw, 3.6rem); font-weight: 600; line-height: 1.08; }
+.page h3 { font-size: clamp(1.16rem, 2vw, 1.45rem); font-weight: 700; line-height: 1.25; }
+.page p, .page li { line-height: 1.65; }
+.page p { margin: 12px 0 0; }
+.page main :global(.pill) { padding: 10px 22px; font-size: .9375rem; }
+
+.hero {
+  padding: clamp(120px, 13vw, 180px) 0 clamp(64px, 9vw, 130px);
+  background:
+    radial-gradient(ellipse at 90% 18%, #c0e6e9 0%, transparent 52%),
+    radial-gradient(ellipse at 12% 38%, #fff 0%, transparent 55%),
+    linear-gradient(164deg, #e3eff7, #e1f5f3 70%, var(--bg));
+  border-bottom: 1px solid var(--line);
+}
+
+.hero h1 { max-width: 1120px; font-size: clamp(2.55rem, 6vw, 5.1rem); font-weight: 550; line-height: 1.03; }
+.hero .eyebrow { display: inline-block; margin: 0 0 20px; padding: 7px 13px; border: 1px solid #a9d6d9; border-radius: 99px; background: #f8ffff; color: var(--service-teal); font-size: .875rem; font-weight: 700; }
+.hero .intro { max-width: 670px; margin-top: 24px; color: var(--service-muted); font-size: clamp(1rem, 1.7vw, 1.25rem); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.audience, .process, .faq { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 7vw, 90px); padding-block: var(--service-pad); }
+.audience ul, .process ol, .deliverables ul { list-style: none; padding: 0; margin: 0; }
+.audience li { display: grid; grid-template-columns: 10px 1fr; gap: 12px; padding: 0 0 15px; }
+.audience li + li { padding-top: 15px; border-top: 1px solid var(--line); }
+.audience li::before { content: ""; width: 7px; height: 7px; margin-top: 10px; border-radius: 50%; background: #058184; }
+
+.offerings { padding-block: var(--service-pad); background: #e5edef; }
+.sectionIntro { max-width: 640px; color: var(--service-muted); }
+.offerGrid, .relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 29px; }
+.offerGrid article, .relatedGrid article { min-width: 0; padding: clamp(19px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.offerGrid article p, .relatedGrid article p, .process li p { color: var(--service-muted); }
+
+.process li { display: flex; gap: 18px; padding-bottom: 18px; }
+.process li + li { border-top: 1px solid var(--line); padding-top: 18px; }
+.process li p { margin-top: 4px; }
+.process li > span { color: var(--service-teal); font-size: .875rem; font-weight: 700; }
+.deliverables { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(18px, 5vw, 70px); padding: clamp(24px, 6vw, 70px); border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(128deg, #fff, #dff4f2); }
+.deliverables li { display: flex; gap: 12px; padding-block: 6px; }
+.deliverables li > span:first-child { color: var(--service-teal); font-weight: 700; }
+.hero .pending, .page .pending { color: #715124; font-size: .9375rem; }
+.related { padding-top: var(--service-pad); }
+.relatedGrid article { display: flex; flex-direction: column; align-items: flex-start; }
+.relatedGrid article a { margin-top: auto; padding-top: 16px; color: var(--service-teal); font-weight: 700; }
+
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; cursor: pointer; font-weight: 700; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary span { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #d9eeee; color: var(--service-teal); text-align: center; line-height: 28px; }
+.faq summary span::before { content: "+"; }
+.faq details[open] summary span::before { content: "−"; }
+.faq details p { margin: 0; padding: 0 36px 18px 0; color: var(--service-muted); }
+.faq a { color: var(--service-teal); }
+
+.closing { padding: clamp(28px, 7vw, 82px); margin-bottom: var(--service-pad); border-radius: 28px; background: radial-gradient(ellipse at 85% 100%, #235563, transparent 65%), #142739; color: white; }
+.closing a { margin-top: 24px; }
+.closing p { max-width: 650px; }
+
+@media (max-width: 900px) {
+  .offerGrid, .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .audience, .process, .faq, .deliverables, .offerGrid, .relatedGrid { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { text-wrap: wrap; }
+}

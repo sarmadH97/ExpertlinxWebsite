@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#eef2f7">
   <title>ExpertLinx · Azure, Microsoft 365 &amp; Dynamics 365 Partner</title>
   <link rel="preload" href="assets/expertlinx-firefly-clouds-poster.jpg?v=20261113-hd-tall" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261125-hero-seam">
+  <link rel="stylesheet" href="styles.css?v=20261202-services">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +17,14 @@
     <div class="nav-links" id="nav-links">
       <details class="nav-group" name="header-navigation">
         <summary>Services<span class="nav-chevron" aria-hidden="true"></span></summary>
-        <div class="nav-dropdown"><a href="#service-azure">Azure cloud</a><a href="#service-microsoft-365">Microsoft 365</a><a href="#service-business-applications">Dynamics 365 &amp; Business Central</a><a href="#service-architecture">Architecture &amp; integration</a><a href="#service-architecture">Web and App development</a><a href="#service-architecture">AI solutions</a></div>
+        <div class="nav-dropdown service-nav-dropdown">
+          <a href="/services/azure-infrastructure"><strong>Azure Infrastructure</strong><small>Set up, migrate and manage your Azure environment</small></a>
+          <a href="/services/microsoft-365"><strong>Microsoft 365 Tenants</strong><small>Tenant setup, security and migration</small></a>
+          <a href="/services/dynamics-365"><strong>Dynamics Business Systems</strong><small>Business Central and Dynamics 365 rollouts</small></a>
+          <a href="/services/business-applications"><strong>Business Applications</strong><small>Power Apps, Power Automate and Power BI</small></a>
+          <a href="/services/erp-integration"><strong>Software Development &amp; ERP Integration</strong><small>Connect your ERP to the rest of your systems</small></a>
+          <a href="/services/custom-software"><strong>Custom Web &amp; Software Solutions</strong><small>Web apps, portals and software built to fit</small></a>
+        </div>
       </details>
       <details class="nav-group" name="header-navigation">
         <summary>Company<span class="nav-chevron" aria-hidden="true"></span></summary>
@@ -74,11 +81,11 @@
 
   <main id="main">
     <section class="about about-with-photos section shell" id="about">
-      <figure class="about-photo about-photo-tall" data-reveal="left"><img src="/legacy/assets/expertlinx-about-tall-v2.png" alt="Two people taking a selfie outdoors" loading="lazy"></figure>
+      <figure class="about-photo about-photo-tall" data-reveal="left"><img src="/legacy/assets/expertlinx-about-team.jpg" alt="Colleagues reviewing a cloud architecture diagram" width="1600" height="900" loading="lazy"></figure>
       <div class="about-intro" data-reveal="up"><p class="section-label"><span>●</span> About ExpertLinx</p><h2>Senior Microsoft specialists. No hand-offs to juniors.</h2></div>
       <div class="about-aside" data-reveal="right"><p>We're a focused team of Azure, Microsoft 365 and Dynamics architects offer tailored digital solutions. The people who scope your project are the people who build it and support it after go-live. we bring decades of expertise in Custom Software Development, Microsoft Dynamics365, Power Platform, and ERP implementations. We also build and run our own financial software, so we know what it takes to keep a system working long after launch.</p><a class="pill pill-light" href="#approach"><b aria-hidden="true">↗</b><span>How we work</span></a></div>
       <div class="about-stats" data-stagger aria-label="ExpertLinx at a glance"><div><strong>10+ years</strong><span>delivering on Microsoft platforms</span></div><div><strong>50+</strong><span>projects delivered</span></div><div><strong>3 Microsoft clouds</strong><span>under one roof: Azure, 365, Dynamics</span></div></div>
-      <figure class="about-photo about-photo-wide" data-reveal="right"><img src="/legacy/assets/expertlinx-about-wide-v2.png" alt="Two people looking at their phones outdoors" loading="lazy"></figure>
+      <figure class="about-photo about-photo-wide" data-reveal="right"><img src="/legacy/assets/expertlinx-about-after-go-live.jpg" alt="Illustration of post-launch monitoring for Azure backups, identity, and Business Central sync, with monthly reviews" width="900" height="580" loading="lazy"></figure>
     </section>
 
     <section class="section capabilities" id="capabilities">
@@ -125,9 +132,9 @@
     <section class="section proof shell" id="our-work">
       <div class="section-heading split" data-reveal><div><p class="section-label"><span>●</span> Our work</p><h2>Live in production, not just on a slide.</h2></div><p>A few of the systems we've designed, rolled out and still support today.</p></div>
       <div class="proof-grid" data-stagger>
-        <article><img src="/legacy/assets/icha-logo.png" alt="" width="346" height="120" loading="lazy"><p class="proof-tag">Healthcare · Business Central</p><h3>Inner City Health Associates, Toronto</h3><p>Finance and inventory moved onto Business Central, giving the finance team one source of truth.</p></article>
-        <article><p class="proof-tag">B2B distribution · Business Central</p><h3>Inventory rebuilt for a B2B distributor</h3><p>Inventory management rebuilt on Business Central, so stock levels, orders and fulfilment finally match.</p></article>
-        <article><p class="proof-tag">Customer service · Dynamics 365</p><h3>Nomad Nexus</h3><p>Dynamics 365 Customer Service set up so every case is tracked, routed and resolved in one place.</p></article>
+        <article id="work-icha"><img src="/legacy/assets/icha-logo.png" alt="" width="346" height="120" loading="lazy"><p class="proof-tag">Healthcare · Business Central</p><h3>Inner City Health Associates, Toronto</h3><p>Finance and inventory moved onto Business Central, giving the finance team one source of truth.</p></article>
+        <article id="work-distribution"><p class="proof-tag">B2B distribution · Business Central</p><h3>Inventory rebuilt for a B2B distributor</h3><p>Inventory management rebuilt on Business Central, so stock levels, orders and fulfilment finally match.</p></article>
+        <article id="work-nomad"><p class="proof-tag">Customer service · Dynamics 365</p><h3>Nomad Nexus</h3><p>Dynamics 365 Customer Service set up so every case is tracked, routed and resolved in one place.</p></article>
       </div>
       <article class="expense-feature" id="expenselinx" data-reveal>
         <div><p class="section-label"><span>●</span> Built by ExpertLinx</p><h3>ExpenseLinx: our own expense management platform.</h3><p>We don't just implement software, we build and run it. ExpenseLinx handles the whole expense cycle and syncs both ways with your accounting system.</p></div>
@@ -198,7 +205,7 @@
 
   <footer class="footer shell">
     <div class="footer-brand"><a class="brand" href="#top"><img class="brand-logo footer-logo" src="/legacy/assets/expertlinx-logo.svg" alt="ExpertLinx"></a><p>Azure, Microsoft 365, Dynamics, Custom Integration, apps and software designed and run by one senior team.</p><a href="mailto:sales@expertlinx.com">sales@expertlinx.com</a><a class="footer-phone" href="tel:+12892050570">+1 289 205 0570</a></div>
-    <div><h3>Services</h3><a href="#service-azure">Azure cloud</a><a href="#service-microsoft-365">Microsoft 365</a><a href="#service-business-applications">Dynamics 365 &amp; Business Central</a><a href="#service-architecture">Architecture &amp; integration</a><a href="#service-architecture">Web and App development</a><a href="#service-architecture">AI solutions</a></div>
+    <div><h3>Services</h3><a href="/services/azure-infrastructure">Azure Infrastructure</a><a href="/services/microsoft-365">Microsoft 365 Tenants</a><a href="/services/dynamics-365">Dynamics Business Systems</a><a href="/services/business-applications">Business Applications</a><a href="/services/erp-integration">Software Development &amp; ERP Integration</a><a href="/services/custom-software">Custom Web &amp; Software Solutions</a></div>
     <div><h3>Company</h3><a href="#our-work">Our work</a><a href="#approach">Approach</a><a href="#expenselinx">ExpenseLinx</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <div><h3>Start here</h3><a href="#contact">Free architecture review</a><a href="#cloud-assessment">Cloud &amp; tenant assessment</a><a href="#managed-support">Managed services</a><button type="button" class="footer-guide" data-open-guide hidden>What suits you, share your Idea</button><a href="#top">Back to top ↑</a></div>
     <div><h3>Social pages</h3><a href="https://www.linkedin.com/company/expertlinx/">LinkedIn</a></div>
@@ -221,6 +228,6 @@
       <div class="guide-actions"><a class="pill pill-dark" data-guide-link href="#contact">See next step</a><button type="button" data-guide-back>Back</button></div>
     </div>
   </dialog>
-  <script src="script.js?v=20261125-home-nav-orbit"></script>
+  <script src="script.js?v=20261202-services"></script>
 </body>
 </html>
