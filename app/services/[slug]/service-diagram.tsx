@@ -1,85 +1,23 @@
-import { offeringId, type Service } from "../content";
+import { offeringId } from "../content";
 import styles from "./service-page.module.css";
 
-type Layer = { name: string; detail: string; offering: string };
-type Diagram = {
-  caption: string;
-  source: string;
-  sourceDetail: string;
-  core: string;
-  coreOffering: string;
-  layers: [Layer, Layer, Layer];
-};
-
-type DiagramService = Exclude<Service["slug"], "dynamics-365">;
-
-const diagrams: Record<DiagramService, Diagram> = {
-  "azure-infrastructure": {
-    caption: "How your Azure environment fits together",
-    source: "Your workloads",
-    sourceDetail: "Apps, servers and databases",
-    core: "Azure infrastructure",
-    coreOffering: "Azure foundations",
-    layers: [
-      { name: "Networking", detail: "Azure foundations", offering: "Azure foundations" },
-      { name: "Security", detail: "Identity and access", offering: "Security & identity" },
-      { name: "Backups", detail: "Backup and recovery", offering: "Backup & recovery" },
-    ],
-  },
-  "microsoft-365": {
-    caption: "How your Microsoft 365 tenant fits together",
-    source: "Your organisation",
-    sourceDetail: "People, devices and files",
-    core: "Microsoft 365 tenant",
-    coreOffering: "Tenant setup",
-    layers: [
-      { name: "Identity", detail: "Entra ID and MFA", offering: "Identity & access" },
-      { name: "Devices", detail: "Intune policies", offering: "Device management" },
-      { name: "Collaboration", detail: "Teams and SharePoint", offering: "Teams & SharePoint" },
-    ],
-  },
-  "business-applications": {
-    caption: "How Power Platform supports a workflow",
-    source: "Your business process",
-    sourceDetail: "Requests, records and decisions",
-    core: "Power Platform",
-    coreOffering: "Dataverse & data setup",
-    layers: [
-      { name: "Power Apps", detail: "Capture requests", offering: "Power Apps" },
-      { name: "Power Automate", detail: "Route approvals", offering: "Power Automate" },
-      { name: "Power BI", detail: "Report on results", offering: "Power BI reporting" },
-    ],
-  },
-  "erp-integration": {
-    caption: "How ERP data moves between systems",
-    source: "Your ERP",
-    sourceDetail: "Orders, invoices and stock",
-    core: "Integration layer",
-    coreOffering: "ERP integrations",
-    layers: [
-      { name: "APIs", detail: "Exchange records", offering: "API development" },
-      { name: "Data sync", detail: "Keep systems aligned", offering: "Workflow & data sync" },
-      { name: "Monitoring", detail: "Flag failed syncs", offering: "Error handling & monitoring" },
-    ],
-  },
-  "custom-software": {
-    caption: "How custom software comes together",
-    source: "Your business workflow",
-    sourceDetail: "People, tasks and information",
-    core: "Custom web software",
-    coreOffering: "Web applications",
-    layers: [
-      { name: "Web apps", detail: "Tools for everyday work", offering: "Web applications" },
-      { name: "Portals", detail: "Customer and partner access", offering: "Customer & partner portals" },
-      { name: "Hosting", detail: "Azure and monitoring", offering: "Cloud hosting on Azure" },
-    ],
-  },
+const diagram = {
+  caption: "How your Azure environment fits together",
+  source: "Your workloads",
+  sourceDetail: "Apps, servers and databases",
+  core: "Azure infrastructure",
+  coreOffering: "Azure foundations",
+  layers: [
+    { name: "Networking", detail: "Azure foundations", offering: "Azure foundations" },
+    { name: "Security", detail: "Identity and access", offering: "Security & identity" },
+    { name: "Backups", detail: "Backup and recovery", offering: "Backup & recovery" },
+  ],
 };
 
 const marks = ["network", "security", "backup"] as const;
 
-export default function ServiceDiagram({ slug }: { slug: DiagramService }) {
-  const diagram = diagrams[slug];
+export default function ServiceDiagram() {
+  const slug = "azure-infrastructure";
 
   return (
     <figure className={styles.serviceDiagram} aria-labelledby="service-diagram-title">

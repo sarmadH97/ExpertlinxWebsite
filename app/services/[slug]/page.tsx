@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { footerHtml, guideHtml, navigationHtml } from "../../site-chrome";
 import { offeringId, servicePath, services, type Service } from "../content";
 import DynamicsStory from "./dynamics-story";
+import { IntegrationDemo, WorkflowDemo } from "./service-demos";
 import ServiceDiagram from "./service-diagram";
+import { SoftwareShowcase, TenantGuide } from "./service-showcases";
 import styles from "./service-page.module.css";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
@@ -65,10 +67,22 @@ function RelatedWork({ items, featured = false }: { items: Service["related"]; f
   );
 }
 
+function ServiceHeroVisual({ slug }: { slug: Service["slug"] }) {
+  switch (slug) {
+    case "azure-infrastructure": return <ServiceDiagram />;
+    case "dynamics-365": return <DynamicsStory />;
+    case "microsoft-365": return <TenantGuide />;
+    case "business-applications": return <WorkflowDemo />;
+    case "erp-integration": return <IntegrationDemo />;
+    case "custom-software": return <SoftwareShowcase />;
+  }
+}
+
 export default async function ServicePage({ params }: ServicePageProps) {
   const service = await serviceFromParams(params);
   const consultation = "Book a free consultation";
   const isDynamics = service.slug === "dynamics-365";
+  const isAzure = service.slug === "azure-infrastructure";
   const servicesNavigation = navigationHtml.replace(
     `href="${servicePath(service.slug)}"`,
     `href="${servicePath(service.slug)}" aria-current="page"`,
@@ -82,8 +96,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <main id="main">
         <header className={isDynamics ? `${styles.hero} ${styles.dynamicsHero}` : styles.hero}>
-          <div className={isDynamics ? "shell" : `shell ${styles.heroLayout}`}>
-            <div className={isDynamics ? styles.dynamicsIntro : undefined}>
+          <div className={isAzure ? `shell ${styles.heroLayout}` : "shell"}>
+            <div className={isDynamics ? styles.dynamicsIntro : isAzure ? undefined : styles.serviceIntro}>
               <div>
                 <p className={styles.eyebrow}>{service.eyebrow}</p>
                 <h1>{service.heading}</h1>
@@ -97,7 +111,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 </div>
               </div>
             </div>
-            {service.slug === "dynamics-365" ? <DynamicsStory /> : <ServiceDiagram slug={service.slug} />}
+            <ServiceHeroVisual slug={service.slug} />
           </div>
         </header>
 
@@ -143,7 +157,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </ul>
         </section>
 
-        {!isDynamics && <RelatedWork items={service.related} />}
+        {!isDynamics && service.slug !== "custom-software" && <RelatedWork items={service.related} />}
 
         <section className={`shell ${styles.faq}`}>
           <h2>Frequently asked questions</h2>

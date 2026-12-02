@@ -90,11 +90,27 @@
 }
 
 /* Service diagrams */
-.page[data-service-page="microsoft-365"] { --diagram-sky: #c3d9ee; --diagram-glow: #2e5472; }
+.page[data-service-page="microsoft-365"] { --diagram-sky: #c3d9ee; }
 .page[data-service-page="dynamics-365"] { --diagram-sky: #cce6d5; }
-.page[data-service-page="business-applications"] { --diagram-sky: #d9d3ed; --diagram-glow: #4b4b73; }
-.page[data-service-page="erp-integration"] { --diagram-sky: #c2e2e5; --diagram-glow: #1b5966; }
-.page[data-service-page="custom-software"] { --diagram-sky: #ceddf1; --diagram-glow: #32516c; }
+.page[data-service-page="business-applications"] { --diagram-sky: #d9d3ed; }
+.page[data-service-page="erp-integration"] { --diagram-sky: #c2e2e5; }
+.page[data-service-page="custom-software"] { --diagram-sky: #ceddf1; }
+
+.serviceIntro h1 { max-width: 920px; }
+.page[data-service-page="business-applications"] .serviceIntro { text-align: center; }
+.page[data-service-page="business-applications"] .serviceIntro h1,
+.page[data-service-page="business-applications"] .serviceIntro .intro { margin-inline: auto; }
+.page[data-service-page="business-applications"] .serviceIntro .actions { justify-content: center; }
+.page[data-service-page="erp-integration"] .serviceIntro {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(16px, 4vw, 58px);
+}
+.page[data-service-page="custom-software"] .hero { background: linear-gradient(145deg, #f6faff, #e2eaf3 80%); }
+@media (max-width: 800px) {
+  .page[data-service-page="erp-integration"] .serviceIntro { grid-template-columns: minmax(0, 1fr); }
+}
 
 .hero.dynamicsHero { padding-bottom: clamp(28px, 5vw, 70px); }
 .dynamicsIntro {
