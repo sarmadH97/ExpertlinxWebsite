@@ -1,4 +1,5 @@
 import type { Service } from "../content";
+import AzureStageVisual from "./azure-stage-visual";
 import styles from "./service-journey.module.css";
 
 type Scene = {
@@ -7,12 +8,6 @@ type Scene = {
 };
 
 const scenes = {
-  "azure-infrastructure": [
-    { layout: "stack", labels: ["Resources", "Spend", "Priorities"] },
-    { layout: "split", labels: ["Azure landing zone", "Network", "Identity"] },
-    { layout: "flow", labels: ["Source", "Pilot", "Azure"] },
-    { layout: "check", labels: ["Runbook", "Backup checks", "Cost alerts"] },
-  ],
   "microsoft-365": [
     { layout: "check", labels: ["Licences", "Sign-in", "Devices"] },
     { layout: "stack", labels: ["Pilot group", "Mail & files", "Migration waves"] },
@@ -43,7 +38,7 @@ const scenes = {
     { layout: "split", labels: ["Working build", "New features", "Feedback"] },
     { layout: "check", labels: ["Release", "Monitoring", "Support"] },
   ],
-} satisfies Record<Service["slug"], [Scene, Scene, Scene, Scene]>;
+} satisfies Record<Exclude<Service["slug"], "azure-infrastructure">, [Scene, Scene, Scene, Scene]>;
 
 export default function ServiceJourney({ service }: { service: Service }) {
   return (
@@ -55,12 +50,13 @@ export default function ServiceJourney({ service }: { service: Service }) {
       <h2 id="service-journey-title" data-service-enter>{service.processTitle}</h2>
       <ol className={styles.steps}>
         {service.steps.map(({ title, text }, index) => {
-          const scene = scenes[service.slug][index];
+          const scene = service.slug === "azure-infrastructure" ? undefined : scenes[service.slug][index];
 
           return (
             <li className={styles.step} key={title} data-service-enter>
               <span className={styles.number} aria-hidden="true">0{index + 1}</span>
               <h3>{title}</h3>
+              {service.slug === "azure-infrastructure" && <AzureStageVisual stage={index} />}
               {scene && (
                 <div className={styles.scene} data-layout={scene.layout}>
                   {scene.labels.map((label) => <span key={label}>{label}</span>)}
