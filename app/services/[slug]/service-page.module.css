@@ -32,7 +32,7 @@
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 .audience, .faq { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 7vw, 90px); padding-block: var(--service-pad); }
-.audience ul, .process ol, .deliverables ul { list-style: none; padding: 0; margin: 0; }
+.audience ul, .deliverables ul { list-style: none; padding: 0; margin: 0; }
 .audience li { display: grid; grid-template-columns: 10px 1fr; gap: 12px; padding: 0 0 15px; }
 .audience li + li { padding-top: 15px; border-top: 1px solid var(--line); }
 .audience li::before { content: ""; width: 7px; height: 7px; margin-top: 10px; border-radius: 50%; background: #058184; }
@@ -41,10 +41,7 @@
 .sectionIntro { max-width: 640px; color: var(--service-muted); }
 .relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 29px; }
 .relatedGrid article { min-width: 0; padding: clamp(19px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: #fff; }
-.relatedGrid article p, .process li p { color: var(--service-muted); }
-
-.process li p { margin-top: 4px; }
-.process li > span { color: var(--service-teal); font-size: .875rem; font-weight: 700; }
+.relatedGrid article p { color: var(--service-muted); }
 .deliverables { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(18px, 5vw, 70px); padding: clamp(24px, 6vw, 70px); border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(128deg, #fff, #dff4f2); }
 .deliverables li { display: flex; gap: 12px; padding-block: 6px; }
 .deliverables li > span:first-child { color: var(--service-teal); font-weight: 700; }
@@ -72,8 +69,6 @@
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; cursor: pointer; font-weight: 700; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary span { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #d9eeee; color: var(--service-teal); text-align: center; line-height: 28px; }
-.faq summary span::before { content: "+"; }
-.faq details[open] summary span::before { content: "−"; }
 .faq details p { margin: 0; padding: 0 36px 18px 0; color: var(--service-muted); }
 .faq a { color: var(--service-teal); }
 
@@ -134,6 +129,7 @@
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
 }
+.heroVisual { min-width: 0; }
 
 .serviceDiagram {
   margin: 0;
@@ -305,54 +301,44 @@
   text-align: center;
   line-height: 26px;
 }
-.offeringList summary span::before { content: "+"; }
-.offeringList details[open] summary span::before { content: "−"; }
 .offeringList details p { margin: 0; padding: 0 45px 17px 17px; color: var(--service-muted); }
 
-.process { padding-block: var(--service-pad); }
-.process ol {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 32px;
-}
-.process li {
-  display: flex;
-  position: relative;
-  flex-direction: column;
-  gap: 13px;
-  border: 0;
-  padding: 0 clamp(10px, 2vw, 27px) 0 0;
-}
-.process li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 17px;
-  left: 34px;
-  right: 0;
-  height: 1px;
-  background: #9bbfc3;
-}
-.process li > span {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  border: 1px solid #91b9bd;
-  border-radius: 50%;
-  background: #e5f3f4;
-}
 @media (max-width: 900px) {
   .heroLayout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .serviceDiagram { width: min(100%, 600px); }
 }
 @media (max-width: 640px) {
-  .offeringLayout, .process ol { grid-template-columns: minmax(0, 1fr); }
-  .process li { flex-direction: row; gap: 13px; padding: 0 0 23px; }
-  .process li:last-child { padding-bottom: 0; }
-  .process li > span { flex: 0 0 35px; }
-  .process li:not(:last-child)::before { top: 35px; bottom: 0; left: 17px; width: 1px; height: auto; }
+  .offeringLayout { grid-template-columns: minmax(0, 1fr); }
   .diagramLayers strong { font-size: .875rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .diagramStem::after, .diagramBranches span::after { animation: none; }
+}
+
+.page summary:focus-visible { outline: 2px solid var(--service-teal); outline-offset: 3px; }
+.offeringList summary span, .faq summary span { position: relative; height: 26px; }
+.offeringList summary span::before, .faq summary span::before,
+.offeringList summary span::after, .faq summary span::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 11px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+.offeringList summary span::after, .faq summary span::after { transform: translate(-50%, -50%) rotate(90deg); }
+.offeringList details[open] summary span::after, .faq details[open] summary span::after { transform: translate(-50%, -50%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page [data-service-enter]:global(.is-visible) {
+    animation: serviceEnter .75s cubic-bezier(.19,.79,.25,1) backwards;
+  }
+  .page .heroVisual[data-service-enter]:global(.is-visible) { animation-delay: .1s; }
+  .page :is(.offeringList, .faq) summary span::after { transition: transform .24s ease; }
+  .page :is(.offeringList, .faq) details[open] p { animation: serviceEnter .36s ease-out; }
+  @keyframes serviceEnter {
+    from { opacity: .45; transform: translateY(10px); }
+  }
 }

@@ -63,6 +63,9 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.08, rootMargin: '0px 0px -3% 0px' });
 
 document.querySelectorAll('[data-reveal], [data-stagger]').forEach((element) => revealObserver.observe(element));
+if (!reduceMotion) {
+  document.querySelectorAll('[data-service-enter]').forEach((element) => revealObserver.observe(element));
+}
 
 let ticking = false;
 const updateScrollEffects = () => {

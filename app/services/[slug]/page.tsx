@@ -5,6 +5,7 @@ import { offeringId, servicePath, services, type Service } from "../content";
 import DynamicsStory from "./dynamics-story";
 import { IntegrationDemo, WorkflowDemo } from "./service-demos";
 import ServiceDiagram from "./service-diagram";
+import ServiceJourney from "./service-journey";
 import { SoftwareShowcase, TenantGuide } from "./service-showcases";
 import styles from "./service-page.module.css";
 
@@ -54,8 +55,8 @@ function RelatedWork({ items, featured = false }: { items: Service["related"]; f
 
   return (
     <section id={featured ? "dynamics-client-work" : undefined} className={`shell ${styles.related}${featured ? ` ${styles.relatedFeatured}` : ""}`}>
-      <h2>Related work</h2>
-      <div className={styles.relatedGrid}>
+      <h2 data-service-enter>Related work</h2>
+      <div className={styles.relatedGrid} data-service-enter>
         {items.map(({ title, text, href, action }) => (
           <article key={title}>
             <h3>{title}</h3><p>{text}</p>
@@ -97,7 +98,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <main id="main">
         <header className={isDynamics ? `${styles.hero} ${styles.dynamicsHero}` : styles.hero}>
           <div className={isAzure ? `shell ${styles.heroLayout}` : "shell"}>
-            <div className={isDynamics ? styles.dynamicsIntro : isAzure ? undefined : styles.serviceIntro}>
+            <div className={isDynamics ? styles.dynamicsIntro : isAzure ? undefined : styles.serviceIntro} data-service-enter>
               <div>
                 <p className={styles.eyebrow}>{service.eyebrow}</p>
                 <h1>{service.heading}</h1>
@@ -111,24 +112,26 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 </div>
               </div>
             </div>
-            <ServiceHeroVisual slug={service.slug} />
+            <div className={styles.heroVisual} data-service-enter>
+              <ServiceHeroVisual slug={service.slug} />
+            </div>
           </div>
         </header>
 
         {isDynamics && <RelatedWork items={service.related} featured />}
 
-        <section className={`shell ${styles.audience}`}>
+        <section className={`shell ${styles.audience}`} data-service-enter>
           <h2>{service.audienceTitle}</h2>
           <ul>{service.audience.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
 
         <section className={styles.offerings}>
           <div className={`shell ${styles.offeringLayout}`}>
-            <div>
+            <div data-service-enter>
               <h2>{service.offeringsTitle}</h2>
               <p className={styles.sectionIntro}>{service.offeringsIntro}</p>
             </div>
-            <div className={styles.offeringList}>
+            <div className={styles.offeringList} data-service-enter>
               {service.offerings.map(({ title, text }, index) => (
                 <details key={title} id={offeringId(service.slug, title)} name="service-offering" data-service-offering open={index === 0}>
                   <summary>{title}<span aria-hidden="true" /></summary>
@@ -139,16 +142,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </div>
         </section>
 
-        <section className={`shell ${styles.process}`}>
-          <h2>{service.processTitle}</h2>
-          <ol>
-            {service.steps.map(({ title, text }, index) => (
-              <li key={title}><span aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
-            ))}
-          </ol>
-        </section>
+        <ServiceJourney service={service} />
 
-        <section className={`shell ${styles.deliverables}`}>
+        <section className={`shell ${styles.deliverables}`} data-service-enter>
           <h2>{service.deliverablesTitle}</h2>
           <ul>
             {service.deliverables.map((item) => (
@@ -159,7 +155,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
         {!isDynamics && service.slug !== "custom-software" && <RelatedWork items={service.related} />}
 
-        <section className={`shell ${styles.faq}`}>
+        <section className={`shell ${styles.faq}`} data-service-enter>
           <h2>Frequently asked questions</h2>
           <div>
             {service.faqs.map(({ question, answer }, index) => (
@@ -173,7 +169,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </div>
         </section>
 
-        <section className={`shell ${styles.closing}`}>
+        <section className={`shell ${styles.closing}`} data-service-enter>
           <h2>{service.closingTitle}</h2>
           <p>{service.closingText}</p>
           <a href="/#contact" className="pill pill-light">{consultation}</a>
@@ -182,7 +178,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=20261202-service-diagrams" defer />
+      <script src="/legacy/script.js?v=service-journeys" defer />
     </div>
   );
 }
