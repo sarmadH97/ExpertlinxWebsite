@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { footerHtml, guideHtml, navigationHtml } from "../../site-chrome";
 import { offeringId, servicePath, services, type Service } from "../content";
 import AzureWalkthrough from "./azure-walkthrough";
+import DynamicsClientWork from "./dynamics-client-work";
 import DynamicsStory from "./dynamics-story";
 import { IntegrationDemo, WorkflowDemo } from "./service-demos";
 import ServiceDiagram from "./service-diagram";
@@ -51,11 +52,11 @@ function BriefText({ text }: { text: string }) {
   return <span className={styles.pending}>[{pending[2]}]</span>;
 }
 
-function RelatedWork({ items, featured = false }: { items: Service["related"]; featured?: boolean }) {
+function RelatedWork({ items }: { items: Service["related"] }) {
   if (!items.length) return null;
 
   return (
-    <section id={featured ? "dynamics-client-work" : undefined} className={`shell ${styles.related}${featured ? ` ${styles.relatedFeatured}` : ""}`}>
+    <section className={`shell ${styles.related}`}>
       <h2 data-service-enter>Related work</h2>
       <div className={styles.relatedGrid} data-service-enter>
         {items.map(({ title, text, href, action }) => (
@@ -121,7 +122,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
         {isAzure && <div data-azure-walkthrough data-service-enter><AzureWalkthrough /></div>}
 
-        {isDynamics && <RelatedWork items={service.related} featured />}
+        {isDynamics && <DynamicsClientWork items={service.related} />}
 
         <section className={`shell ${styles.audience}`} data-service-enter>
           <h2>{service.audienceTitle}</h2>

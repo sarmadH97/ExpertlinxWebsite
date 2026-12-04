@@ -1,6 +1,14 @@
 type TitledCopy = { title: string; text: string };
 type RelatedWork = TitledCopy & { href: string; action?: string };
 
+export const diamondCase = {
+  tag: "Manufacturing · Business Central",
+  title: "Diamond Architectural Openings, Markham",
+  text: "A door, frame and hardware manufacturer moved off its old accounting system onto Business Central, covering finance, sales, purchasing, banking and project costing.",
+  href: "/#work-distribution",
+  scope: ["Finance", "Sales", "Purchasing", "Banking", "Project costing"],
+};
+
 export type Service = {
   slug: "azure-infrastructure" | "microsoft-365" | "dynamics-365" | "business-applications" | "erp-integration" | "custom-software";
   label: string;
@@ -276,9 +284,9 @@ export const services: Service[] = [
         "href": "/#work-icha"
       },
       {
-        "title": "Diamond Architectural Openings, Markham",
+        "title": diamondCase.title,
         "text": "Business Central rollout covering finance, sales, purchasing, banking and project costing.",
-        "href": "/#work-distribution"
+        "href": diamondCase.href
       },
       {
         "title": "Nomad Nexus",

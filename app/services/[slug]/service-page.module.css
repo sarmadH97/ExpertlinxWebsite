@@ -47,20 +47,6 @@
 .deliverables li > span:first-child { color: var(--service-teal); font-weight: 700; }
 .hero .pending, .page .pending { color: #715124; font-size: .9375rem; }
 .related { padding-top: var(--service-pad); }
-.relatedFeatured {
-  display: grid;
-  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
-  gap: clamp(18px, 6vw, 78px);
-  padding-top: var(--service-pad);
-  padding-bottom: clamp(32px, 5vw, 72px);
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: 104px;
-}
-.relatedFeatured .relatedGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
-.relatedFeatured .relatedGrid article { padding: 18px 0; background: none; border: 0; border-top: 1px solid #adc7bf; border-radius: 0; }
-.relatedFeatured .relatedGrid article:first-child { padding-top: 0; border-top: 0; }
-.relatedFeatured .relatedGrid article p { margin-top: 5px; }
-.relatedFeatured .relatedGrid article a { padding-top: 10px; }
 .relatedGrid article { display: flex; flex-direction: column; align-items: flex-start; }
 .relatedGrid article a { margin-top: auto; padding-top: 16px; color: var(--service-teal); font-weight: 700; }
 
@@ -119,7 +105,7 @@
 .dynamicsHero .dynamicsIntro .intro { font-size: clamp(1rem, 1.25vw, 1.15rem); }
 .dynamicsIntro .actions { margin-top: 18px; }
 @media (max-width: 800px) {
-  .dynamicsIntro, .relatedFeatured { grid-template-columns: minmax(0, 1fr); }
+  .dynamicsIntro { grid-template-columns: minmax(0, 1fr); }
   .dynamicsHero .dynamicsIntro .intro { margin-top: 0; }
 }
 
