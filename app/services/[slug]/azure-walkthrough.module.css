@@ -1,0 +1,135 @@
+.section { padding-block: var(--service-pad) 0; }
+.intro h2 { max-width: 850px; scroll-margin-top: 110px; }
+.intro p { color: var(--service-muted); }
+.panel {
+  --surface: #162b42;
+  --border: #50748b;
+  --signal: #90eee0;
+  margin-top: 26px;
+  padding: clamp(15px, 3.25vw, 38px);
+  border: 1px solid #284c65;
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 45% 25%, #244962, transparent 68%), #102135;
+  color: #f3faff;
+  box-shadow: 0 18px 42px #1021351a;
+}
+.chapters, .flow { list-style: none; margin: 0; padding: 0; }
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.chapters button, .controls button {
+  min-height: 43px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: inherit;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.chapters button { width: 100%; text-align: start; }
+.chapters button span { margin-inline-end: 4px; color: #a4cee0; font-size: .72rem; }
+.chapters button[aria-current], .controls button:last-child:not(:disabled) {
+  color: #0b2734;
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.chapters button[aria-current] span { color: #24485a; }
+.panel button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.panel button:disabled { opacity: .5; cursor: default; }
+.panel button:not(:disabled):hover { border-color: #c4fff2; }
+.board {
+  display: grid;
+  gap: 25px;
+  margin-block: 15px;
+  padding: clamp(14px, 3vw, 36px);
+  border: 1px solid #496782;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle, #82b1ca38 1px, transparent 1.5px) 0 0 / 19px 19px,
+    #132941;
+}
+.flow {
+  --route-gap: clamp(24px, 5vw, 65px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--route-gap);
+  align-items: stretch;
+}
+.flow > li { display: grid; position: relative; min-width: 0; }
+.flow > li:not(:last-child)::before, .flow > li:not(:last-child)::after {
+  position: absolute;
+  z-index: 1;
+  left: 100%;
+  top: 50%;
+  width: var(--route-gap);
+  height: 2px;
+  background: var(--border);
+  content: "";
+}
+.flow > li:not(:last-child)::after {
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+  opacity: 0;
+  transform-origin: left center;
+}
+.node {
+  display: grid;
+  align-content: center;
+  min-height: 102px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #1b3950;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.flow > li:nth-child(2) .node { background: #174b57; border-color: #60aaae; }
+.node span { margin-top: 4px; color: #c0d9e6; font-size: .78rem; line-height: 1.4; }
+.caption {
+  min-height: 79px;
+  padding: 13px 15px;
+  border-left: 2px solid var(--signal);
+  background: #102135;
+}
+.caption strong { color: var(--signal); font-size: .84rem; }
+.panel .caption p { margin-top: 5px; color: #e2eff6; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.controls button:last-child { margin-inline-start: auto; }
+
+@media (max-width: 620px) {
+  .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow { --route-gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  .node { min-height: 76px; }
+  .flow > li:not(:last-child)::before, .flow > li:not(:last-child)::after {
+    top: 100%;
+    left: 50%;
+    width: 2px;
+    height: var(--route-gap);
+  }
+  .flow > li:not(:last-child)::after {
+    background: linear-gradient(transparent, var(--signal), transparent);
+    transform-origin: center top;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel button { transition: background-color .22s ease, border-color .22s ease; }
+  :global([data-azure-walkthrough].is-visible) .node { animation: arrive .58s ease-out backwards; }
+  :global([data-azure-walkthrough].is-visible) .flow > li:nth-child(2) .node { animation-delay: .48s; }
+  :global([data-azure-walkthrough].is-visible) .flow > li:nth-child(3) .node { animation-delay: .96s; }
+  :global([data-azure-walkthrough].is-visible) .flow > li:not(:last-child)::after { animation: signal .65s ease-out .15s; }
+  :global([data-azure-walkthrough].is-visible) .flow > li:nth-child(2)::after { animation-delay: .63s; }
+  @keyframes arrive {
+    from { opacity: .5; transform: translateY(7px); }
+  }
+  @keyframes signal {
+    0% { opacity: 0; transform: scale(.1); }
+    45% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1); }
+  }
+}

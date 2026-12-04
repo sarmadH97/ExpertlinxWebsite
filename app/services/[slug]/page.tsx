@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { footerHtml, guideHtml, navigationHtml } from "../../site-chrome";
 import { offeringId, servicePath, services, type Service } from "../content";
+import AzureWalkthrough from "./azure-walkthrough";
 import DynamicsStory from "./dynamics-story";
 import { IntegrationDemo, WorkflowDemo } from "./service-demos";
 import ServiceDiagram from "./service-diagram";
@@ -141,6 +142,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </div>
           </div>
         </section>
+
+        {isAzure && <div data-azure-walkthrough data-service-enter><AzureWalkthrough /></div>}
 
         <ServiceJourney service={service} />
 
