@@ -71,7 +71,6 @@
 }
 
 /* Service diagrams */
-.page[data-service-page="microsoft-365"] { --diagram-sky: #c3d9ee; }
 .page[data-service-page="business-applications"] { --diagram-sky: #d9d3ed; }
 .page[data-service-page="erp-integration"] { --diagram-sky: #c2e2e5; }
 .page[data-service-page="custom-software"] { --diagram-sky: #ceddf1; }

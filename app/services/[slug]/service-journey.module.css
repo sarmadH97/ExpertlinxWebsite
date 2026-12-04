@@ -124,6 +124,18 @@
 }
 .step p { color: var(--service-muted); }
 
+.journey[data-journey-layout="tenant"] .step {
+  padding: 16px;
+  border: 1px solid #c5d5e3;
+  border-radius: 15px;
+  background: #fafcfe;
+}
+.journey[data-journey-layout="tenant"] .step:nth-child(2) { background: #fbf8f3; border-color: #dfd5c5; }
+.journey[data-journey-layout="tenant"] .step:nth-child(3) { background: #f4faf7; border-color: #c6d9ce; }
+.journey[data-journey-layout="tenant"] .step:nth-child(4) { background: #f7f5fc; border-color: #d3cde3; }
+.journey[data-journey-layout="tenant"] .step::before { display: none; }
+.journey[data-journey-layout="tenant"] .scene { min-height: 128px; }
+
 .journey[data-journey-layout="roadmap"] .steps { display: block; border-top: 1px solid #bccfc1; }
 .journey[data-journey-layout="roadmap"] .step {
   display: grid;

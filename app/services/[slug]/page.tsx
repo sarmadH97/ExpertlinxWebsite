@@ -7,7 +7,8 @@ import DynamicsPage from "./dynamics-page";
 import { IntegrationDemo, WorkflowDemo } from "./service-demos";
 import ServiceDiagram from "./service-diagram";
 import ServiceJourney from "./service-journey";
-import { SoftwareShowcase, TenantGuide } from "./service-showcases";
+import { SoftwareShowcase } from "./service-showcases";
+import TenantPage from "./tenant-page";
 import styles from "./service-page.module.css";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
@@ -69,10 +70,9 @@ function RelatedWork({ items }: { items: Service["related"] }) {
   );
 }
 
-function ServiceHeroVisual({ slug }: { slug: Exclude<Service["slug"], "dynamics-365"> }) {
+function ServiceHeroVisual({ slug }: { slug: Exclude<Service["slug"], "dynamics-365" | "microsoft-365"> }) {
   switch (slug) {
     case "azure-infrastructure": return <ServiceDiagram />;
-    case "microsoft-365": return <TenantGuide />;
     case "business-applications": return <WorkflowDemo />;
     case "erp-integration": return <IntegrationDemo />;
     case "custom-software": return <SoftwareShowcase />;
@@ -95,7 +95,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <div dangerouslySetInnerHTML={{ __html: servicesNavigation }} />
 
       <main id="main">
-        {service.slug === "dynamics-365" ? <DynamicsPage service={service} consultation={consultation} /> : <>
+        {service.slug === "dynamics-365" ? <DynamicsPage service={service} consultation={consultation} />
+          : service.slug === "microsoft-365" ? <TenantPage service={service} consultation={consultation} /> : <>
         <header className={styles.hero}>
           <div className={isAzure ? `shell ${styles.heroLayout}` : "shell"}>
             <div className={isAzure ? undefined : styles.serviceIntro} data-service-enter>

@@ -40,11 +40,17 @@ const scenes = {
   ],
 } satisfies Record<Exclude<Service["slug"], "azure-infrastructure">, [Scene, Scene, Scene, Scene]>;
 
+const layouts: Partial<Record<Service["slug"], string>> = {
+  "azure-infrastructure": "stack",
+  "dynamics-365": "roadmap",
+  "microsoft-365": "tenant",
+};
+
 export default function ServiceJourney({ service }: { service: Service }) {
   return (
     <section
       className={`shell ${styles.journey}`}
-      data-journey-layout={service.slug === "azure-infrastructure" ? "stack" : service.slug === "dynamics-365" ? "roadmap" : undefined}
+      data-journey-layout={layouts[service.slug]}
       aria-labelledby="service-journey-title"
     >
       <h2 id="service-journey-title" data-service-enter>{service.processTitle}</h2>

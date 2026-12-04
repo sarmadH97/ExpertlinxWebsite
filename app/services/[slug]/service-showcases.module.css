@@ -1,19 +1,5 @@
-.tenant, .workflow, .integration, .portfolio { margin-top: clamp(30px, 5vw, 64px); }
-.tenant h2 { margin-bottom: 24px; }
-.tenantRows article {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(22px, 6vw, 86px);
-  padding: clamp(20px, 4vw, 42px) 0;
-  border-top: 1px solid #a9c5d5;
-}
-.tenantRows article:nth-child(even) > div:first-child { grid-column: 2; grid-row: 1; }
-.tenantRows article:nth-child(even) .tenantPanel { grid-column: 1; grid-row: 1; }
-.tenantRows a, .portfolioCopy a { display: inline-block; margin-top: 15px; color: #155967; font-weight: 700; }
-.tenantPanel { padding: clamp(16px, 3vw, 26px); border-radius: 18px; border: 1px solid #c3d8e3; background: #f7fcff; }
-.tenantPanel ul { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 12px 0 0; list-style: none; }
-.tenantPanel li { padding: 5px 10px; border-radius: 7px; background: #e4f0f6; font-size: .875rem; }
+.workflow, .integration, .portfolio { margin-top: clamp(30px, 5vw, 64px); }
+.portfolioCopy a { display: inline-block; margin-top: 15px; color: #155967; font-weight: 700; }
 
 .workflow {
   display: grid;
@@ -91,8 +77,7 @@
   .portfolio { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .workflow, .syncLayout, .tenantRows article { grid-template-columns: minmax(0, 1fr); }
-  .tenantRows article:nth-child(even) > div:first-child, .tenantRows article:nth-child(even) .tenantPanel { grid-column: auto; grid-row: auto; }
+  .workflow, .syncLayout { grid-template-columns: minmax(0, 1fr); }
   .syncBridge span { width: 1px; height: 12px; }
   .syncBridge span[data-synced="true"]::after { left: -3px; animation: none; }
 }
