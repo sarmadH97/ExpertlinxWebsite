@@ -15,7 +15,8 @@ const chapters = [
   },
   {
     name: "Migration",
-    description: "Test a pilot workload in Azure before moving the rest in planned waves and switching over.",
+    description: "Follow one workload to the Azure pilot. It pauses for testing before the remaining workloads move in planned waves.",
+    showBot: true,
     nodes: [
       { title: "Current systems", detail: "Apps and databases" },
       { title: "Pilot in Azure", detail: "Test before cutover" },
@@ -69,16 +70,29 @@ export default function AzureWalkthrough() {
           ))}
         </ol>
         <div className={styles.board} id="azure-walkthrough-scene">
-          <ol key={`${active}-${replay}`} className={styles.flow} aria-label={`${chapter.name} flow`}>
-            {chapter.nodes.map(({ title, detail }) => (
-              <li key={title}>
-                <div className={styles.node}>
-                  <strong>{title}</strong>
-                  <span>{detail}</span>
+          <div key={`${active}-${replay}`} className={styles.scene} data-bot={chapter.showBot || undefined}>
+            <ol className={styles.flow} aria-label={`${chapter.name} flow`}>
+              {chapter.nodes.map(({ title, detail }) => (
+                <li key={title}>
+                  <div className={styles.node}>
+                    <strong>{title}</strong>
+                    <span>{detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {chapter.showBot && (
+              <div className={styles.botTrack} aria-hidden="true">
+                <div className={styles.botTravel}>
+                  <div className={styles.bot}>
+                    <span className={styles.botHead} />
+                    <span className={styles.botBody} />
+                    <span className={styles.botParcel} />
+                  </div>
                 </div>
-              </li>
-            ))}
-          </ol>
+              </div>
+            )}
+          </div>
           <div className={styles.caption} aria-live="polite" aria-atomic="true">
             <strong>Step {active + 1} of {chapters.length} · {chapter.name}</strong>
             <p>{chapter.description}</p>

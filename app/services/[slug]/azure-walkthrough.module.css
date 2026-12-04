@@ -54,6 +54,72 @@
     radial-gradient(circle, #82b1ca38 1px, transparent 1.5px) 0 0 / 19px 19px,
     #132941;
 }
+.scene[data-bot] { position: relative; padding-top: 62px; }
+.botTrack {
+  position: absolute;
+  inset: 23px 16.6667% auto;
+  height: 1px;
+  border-top: 1px dashed #79bcc4;
+}
+.botTravel { position: absolute; inset: 0; transform: translateX(50%); }
+.bot {
+  position: absolute;
+  top: -19px;
+  left: -19px;
+  width: 38px;
+  height: 38px;
+  color: #92eee2;
+}
+.botHead {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 24px;
+  height: 17px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: #10283e;
+  box-shadow: 0 0 12px #90eee04d;
+}
+.botHead::before {
+  position: absolute;
+  top: -6px;
+  left: 10px;
+  height: 6px;
+  border-left: 1px solid currentColor;
+  content: "";
+}
+.botHead::after {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 7px 0 currentColor;
+  content: "";
+}
+.botBody {
+  position: absolute;
+  top: 22px;
+  left: 7px;
+  width: 20px;
+  height: 10px;
+  border-radius: 4px;
+  background: currentColor;
+  box-shadow: 0 4px #53818c;
+}
+.botParcel {
+  position: absolute;
+  top: 18px;
+  left: 26px;
+  width: 12px;
+  height: 11px;
+  border: 1px solid #ffdc9a;
+  border-radius: 3px;
+  background: #c89448;
+}
 .flow {
   --route-gap: clamp(24px, 5vw, 65px);
   display: grid;
@@ -105,6 +171,15 @@
   .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow { --route-gap: 20px; grid-template-columns: minmax(0, 1fr); }
   .node { min-height: 76px; }
+  .scene[data-bot] { padding: 0 0 0 45px; }
+  .botTrack {
+    inset: 38px auto 38px 17px;
+    width: 1px;
+    height: auto;
+    border-top: 0;
+    border-left: 1px dashed #79bcc4;
+  }
+  .botTravel { transform: translateY(50%); }
   .flow > li:not(:last-child)::before, .flow > li:not(:last-child)::after {
     top: 100%;
     left: 50%;
@@ -124,6 +199,17 @@
   :global([data-azure-walkthrough].is-visible) .flow > li:nth-child(3) .node { animation-delay: .96s; }
   :global([data-azure-walkthrough].is-visible) .flow > li:not(:last-child)::after { animation: signal .65s ease-out .15s; }
   :global([data-azure-walkthrough].is-visible) .flow > li:nth-child(2)::after { animation-delay: .63s; }
+  :global([data-azure-walkthrough].is-visible) .botTravel { animation: botMigrate 5.2s ease-in-out both; }
+  :global([data-azure-walkthrough].is-visible) .botParcel { animation: unload 5.2s linear both; }
+  @keyframes botMigrate {
+    0%, 8% { transform: translateX(0); }
+    43%, 65% { transform: translateX(50%); }
+    92%, 100% { transform: translateX(100%); }
+  }
+  @keyframes unload {
+    0%, 92% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(4px); }
+  }
   @keyframes arrive {
     from { opacity: .5; transform: translateY(7px); }
   }
@@ -131,5 +217,13 @@
     0% { opacity: 0; transform: scale(.1); }
     45% { opacity: 1; }
     100% { opacity: 0; transform: scale(1); }
+  }
+}
+@media (max-width: 620px) and (prefers-reduced-motion: no-preference) {
+  :global([data-azure-walkthrough].is-visible) .botTravel { animation-name: botMigrateVertical; }
+  @keyframes botMigrateVertical {
+    0%, 8% { transform: translateY(0); }
+    43%, 65% { transform: translateY(50%); }
+    92%, 100% { transform: translateY(100%); }
   }
 }

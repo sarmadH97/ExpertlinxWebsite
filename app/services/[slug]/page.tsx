@@ -119,6 +119,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </div>
         </header>
 
+        {isAzure && <div data-azure-walkthrough data-service-enter><AzureWalkthrough /></div>}
+
         {isDynamics && <RelatedWork items={service.related} featured />}
 
         <section className={`shell ${styles.audience}`} data-service-enter>
@@ -142,8 +144,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </div>
           </div>
         </section>
-
-        {isAzure && <div data-azure-walkthrough data-service-enter><AzureWalkthrough /></div>}
 
         <ServiceJourney service={service} />
 
