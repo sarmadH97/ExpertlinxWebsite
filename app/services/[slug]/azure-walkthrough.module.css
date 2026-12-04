@@ -54,7 +54,12 @@
     radial-gradient(circle, #82b1ca38 1px, transparent 1.5px) 0 0 / 19px 19px,
     #132941;
 }
-.scene[data-bot] { position: relative; padding-top: 62px; }
+.scene[data-bot] {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  padding-top: 62px;
+}
 .botTrack {
   position: absolute;
   inset: 23px 16.6667% auto;
