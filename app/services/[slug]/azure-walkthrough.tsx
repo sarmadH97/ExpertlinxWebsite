@@ -6,7 +6,8 @@ import styles from "./azure-walkthrough.module.css";
 const chapters = [
   {
     name: "Foundations",
-    description: "Organise subscriptions, networks and policies in a landing zone before deploying your first workload.",
+    description: "The bot takes the workload requirements to the landing zone, where subscriptions, networks and policies are set before resources are deployed.",
+    cargo: "plan",
     nodes: [
       { title: "Requirements", detail: "Workloads and locations" },
       { title: "Landing zone", detail: "Subscriptions and networks" },
@@ -16,7 +17,7 @@ const chapters = [
   {
     name: "Migration",
     description: "Follow one workload to the Azure pilot. It pauses for testing before the remaining workloads move in planned waves.",
-    showBot: true,
+    cargo: "workload",
     nodes: [
       { title: "Current systems", detail: "Apps and databases" },
       { title: "Pilot in Azure", detail: "Test before cutover" },
@@ -25,7 +26,8 @@ const chapters = [
   },
   {
     name: "Protection",
-    description: "Control who can access workloads and test that a backup can restore them when needed.",
+    description: "Follow the bot from identity checks to protected workloads and a backup restore test.",
+    cargo: "shield",
     nodes: [
       { title: "Microsoft Entra ID", detail: "Control access" },
       { title: "Azure workloads", detail: "Apply security policies" },
@@ -34,7 +36,8 @@ const chapters = [
   },
   {
     name: "Operations",
-    description: "Monitor workloads and spending so the support team knows when to investigate.",
+    description: "The bot picks up a health or spending alert and routes it to the support team for review.",
+    cargo: "alert",
     nodes: [
       { title: "Azure signals", detail: "Monitor and Cost Management" },
       { title: "Alerts", detail: "Health and budget thresholds" },
@@ -70,7 +73,7 @@ export default function AzureWalkthrough() {
           ))}
         </ol>
         <div className={styles.board} id="azure-walkthrough-scene">
-          <div key={`${active}-${replay}`} className={styles.scene} data-bot={chapter.showBot || undefined}>
+          <div key={`${active}-${replay}`} className={styles.scene} data-bot={chapter.cargo}>
             <ol className={styles.flow} aria-label={`${chapter.name} flow`}>
               {chapter.nodes.map(({ title, detail }) => (
                 <li key={title}>
@@ -81,17 +84,15 @@ export default function AzureWalkthrough() {
                 </li>
               ))}
             </ol>
-            {chapter.showBot && (
-              <div className={styles.botTrack} aria-hidden="true">
-                <div className={styles.botTravel}>
-                  <div className={styles.bot}>
-                    <span className={styles.botHead} />
-                    <span className={styles.botBody} />
-                    <span className={styles.botParcel} />
-                  </div>
+            <div className={styles.botTrack} aria-hidden="true">
+              <div className={styles.botTravel}>
+                <div className={styles.bot}>
+                  <span className={styles.botHead} />
+                  <span className={styles.botBody} />
+                  <span className={styles.botParcel} />
                 </div>
               </div>
-            )}
+            </div>
           </div>
           <div className={styles.caption} aria-live="polite" aria-atomic="true">
             <strong>Step {active + 1} of {chapters.length} · {chapter.name}</strong>

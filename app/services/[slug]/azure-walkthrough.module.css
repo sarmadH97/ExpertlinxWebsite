@@ -120,6 +120,20 @@
   border-radius: 3px;
   background: #c89448;
 }
+[data-bot="plan"] .botParcel {
+  border-color: #b8e1ff;
+  background: repeating-linear-gradient(#497da8 0 2px, #b8e1ff 2px 3px);
+}
+[data-bot="shield"] .botParcel {
+  border-color: #b9eab4;
+  border-radius: 2px 2px 7px 7px;
+  background: #4a976a;
+}
+[data-bot="alert"] .botParcel {
+  border-radius: 50%;
+  border-color: #ffd2b6;
+  background: #df7f51;
+}
 .flow {
   --route-gap: clamp(24px, 5vw, 65px);
   display: grid;
@@ -201,6 +215,10 @@
   :global([data-azure-walkthrough].is-visible) .flow > li:nth-child(2)::after { animation-delay: .63s; }
   :global([data-azure-walkthrough].is-visible) .botTravel { animation: botMigrate 5.2s ease-in-out both; }
   :global([data-azure-walkthrough].is-visible) .botParcel { animation: unload 5.2s linear both; }
+  :global([data-azure-walkthrough].is-visible) [data-bot="alert"] .botParcel { animation-name: carryAlert; }
+  :global([data-azure-walkthrough].is-visible) [data-bot] .flow > li:nth-child(2) .node {
+    animation: arrive .58s ease-out .48s backwards, checkpoint 1.65s ease-in-out 1.95s;
+  }
   @keyframes botMigrate {
     0%, 8% { transform: translateX(0); }
     43%, 65% { transform: translateX(50%); }
@@ -209,6 +227,14 @@
   @keyframes unload {
     0%, 92% { opacity: 1; }
     100% { opacity: 0; transform: translateY(4px); }
+  }
+  @keyframes carryAlert {
+    0%, 44% { opacity: 0; }
+    50%, 92% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(4px); }
+  }
+  @keyframes checkpoint {
+    40%, 75% { box-shadow: 0 0 24px #90eee04d; border-color: var(--signal); }
   }
   @keyframes arrive {
     from { opacity: .5; transform: translateY(7px); }

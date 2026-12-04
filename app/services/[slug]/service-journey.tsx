@@ -47,7 +47,11 @@ const scenes = {
 
 export default function ServiceJourney({ service }: { service: Service }) {
   return (
-    <section className={`shell ${styles.journey}`} aria-labelledby="service-journey-title">
+    <section
+      className={`shell ${styles.journey}`}
+      data-journey-layout={service.slug === "azure-infrastructure" ? "stack" : undefined}
+      aria-labelledby="service-journey-title"
+    >
       <h2 id="service-journey-title" data-service-enter>{service.processTitle}</h2>
       <ol className={styles.steps}>
         {service.steps.map(({ title, text }, index) => {
