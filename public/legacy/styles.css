@@ -374,7 +374,7 @@ main{position:relative;z-index:0}
 .proof .section-heading { margin-bottom: 46px; }
 .proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .proof-grid article { padding: clamp(22px, 3vw, 38px); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
-.proof-grid img { display: block; width: 132px; height: auto; margin-bottom: 18px; }
+.proof-grid img { display: block; width: 132px; height: 78px; margin-bottom: 18px; object-fit: contain; object-position: left center; }
 .proof-grid .proof-tag { color: #17676c; font-size: .82rem; font-weight: 700; }
 .proof-grid h3, .expense-feature h3, .offer-banners h3 { margin: 10px 0; font: 600 clamp(1.4rem, 2.5vw, 2.1rem)/1.15 Manrope, sans-serif; letter-spacing: -.035em; }
 .proof-grid p, .expense-feature p { color: var(--muted); line-height: 1.55; }

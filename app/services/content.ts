@@ -276,8 +276,8 @@ export const services: Service[] = [
         "href": "/#work-icha"
       },
       {
-        "title": "B2B distribution company",
-        "text": "Inventory management rebuilt on Business Central.",
+        "title": "Diamond Architectural Openings, Markham",
+        "text": "Business Central rollout covering finance, sales, purchasing, banking and project costing.",
         "href": "/#work-distribution"
       },
       {
