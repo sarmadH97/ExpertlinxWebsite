@@ -44,7 +44,7 @@ export default function ServiceJourney({ service }: { service: Service }) {
   return (
     <section
       className={`shell ${styles.journey}`}
-      data-journey-layout={service.slug === "azure-infrastructure" ? "stack" : undefined}
+      data-journey-layout={service.slug === "azure-infrastructure" ? "stack" : service.slug === "dynamics-365" ? "roadmap" : undefined}
       aria-labelledby="service-journey-title"
     >
       <h2 id="service-journey-title" data-service-enter>{service.processTitle}</h2>

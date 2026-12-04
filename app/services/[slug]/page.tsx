@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { footerHtml, guideHtml, navigationHtml } from "../../site-chrome";
 import { offeringId, servicePath, services, type Service } from "../content";
 import AzureWalkthrough from "./azure-walkthrough";
-import DynamicsClientWork from "./dynamics-client-work";
-import DynamicsStory from "./dynamics-story";
+import DynamicsPage from "./dynamics-page";
 import { IntegrationDemo, WorkflowDemo } from "./service-demos";
 import ServiceDiagram from "./service-diagram";
 import ServiceJourney from "./service-journey";
@@ -70,10 +69,9 @@ function RelatedWork({ items }: { items: Service["related"] }) {
   );
 }
 
-function ServiceHeroVisual({ slug }: { slug: Service["slug"] }) {
+function ServiceHeroVisual({ slug }: { slug: Exclude<Service["slug"], "dynamics-365"> }) {
   switch (slug) {
     case "azure-infrastructure": return <ServiceDiagram />;
-    case "dynamics-365": return <DynamicsStory />;
     case "microsoft-365": return <TenantGuide />;
     case "business-applications": return <WorkflowDemo />;
     case "erp-integration": return <IntegrationDemo />;
@@ -84,7 +82,6 @@ function ServiceHeroVisual({ slug }: { slug: Service["slug"] }) {
 export default async function ServicePage({ params }: ServicePageProps) {
   const service = await serviceFromParams(params);
   const consultation = "Book a free consultation";
-  const isDynamics = service.slug === "dynamics-365";
   const isAzure = service.slug === "azure-infrastructure";
   const servicesNavigation = navigationHtml.replace(
     `href="${servicePath(service.slug)}"`,
@@ -98,9 +95,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <div dangerouslySetInnerHTML={{ __html: servicesNavigation }} />
 
       <main id="main">
-        <header className={isDynamics ? `${styles.hero} ${styles.dynamicsHero}` : styles.hero}>
+        {service.slug === "dynamics-365" ? <DynamicsPage service={service} consultation={consultation} /> : <>
+        <header className={styles.hero}>
           <div className={isAzure ? `shell ${styles.heroLayout}` : "shell"}>
-            <div className={isDynamics ? styles.dynamicsIntro : isAzure ? undefined : styles.serviceIntro} data-service-enter>
+            <div className={isAzure ? undefined : styles.serviceIntro} data-service-enter>
               <div>
                 <p className={styles.eyebrow}>{service.eyebrow}</p>
                 <h1>{service.heading}</h1>
@@ -110,7 +108,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 {service.scopeNote && <p className={styles.pending}>[{service.scopeNote}]</p>}
                 <div className={styles.actions}>
                   <a className="pill pill-dark" href="/#contact">{consultation}</a>
-                  <a className="pill pill-light" href={isDynamics ? "#dynamics-client-work" : "/#our-work"}>See our work</a>
+                  <a className="pill pill-light" href="/#our-work">See our work</a>
                 </div>
               </div>
             </div>
@@ -121,8 +119,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </header>
 
         {isAzure && <div data-azure-walkthrough data-service-enter><AzureWalkthrough /></div>}
-
-        {isDynamics && <DynamicsClientWork items={service.related} />}
 
         <section className={`shell ${styles.audience}`} data-service-enter>
           <h2>{service.audienceTitle}</h2>
@@ -157,7 +153,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </ul>
         </section>
 
-        {!isDynamics && service.slug !== "custom-software" && <RelatedWork items={service.related} />}
+        {service.slug !== "custom-software" && <RelatedWork items={service.related} />}
 
         <section className={`shell ${styles.faq}`} data-service-enter>
           <h2>Frequently asked questions</h2>
@@ -165,9 +161,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             {service.faqs.map(({ question, answer }, index) => (
               <details key={question} name="service-faq" open={index === 0}>
                 <summary>{question}<span aria-hidden="true" /></summary>
-                <p>{service.slug === "dynamics-365" && index === 2
-                  ? <>Usually, yes. See our <a href="/services/erp-integration">ERP Integration service</a> for how we connect Business Central to other tools.</>
-                  : <BriefText text={answer} />}</p>
+                <p><BriefText text={answer} /></p>
               </details>
             ))}
           </div>
@@ -178,6 +172,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <p>{service.closingText}</p>
           <a href="/#contact" className="pill pill-light">{consultation}</a>
         </section>
+        </>}
       </main>
 
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />

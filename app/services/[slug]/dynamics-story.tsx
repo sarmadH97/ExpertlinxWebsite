@@ -48,7 +48,7 @@ export default function DynamicsStory() {
           <h3>{stage.heading}</h3>
           <p>{stage.description}</p>
         </div>
-        <div className={styles.record}>
+        <div className={styles.record} key={stage.record}>
           <div className={styles.recordHeader}><strong>{stage.record}</strong><span>Example record</span></div>
           <dl>
             {stage.fields.map(([label, value]) => (

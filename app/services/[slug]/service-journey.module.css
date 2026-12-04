@@ -124,6 +124,32 @@
 }
 .step p { color: var(--service-muted); }
 
+.journey[data-journey-layout="roadmap"] .steps { display: block; border-top: 1px solid #bccfc1; }
+.journey[data-journey-layout="roadmap"] .step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(14px, 4vw, 55px);
+  padding-block: 25px;
+  border-bottom: 1px solid #bccfc1;
+}
+.journey[data-journey-layout="roadmap"] .step::before { display: none; }
+.journey[data-journey-layout="roadmap"] .number { grid-area: 1 / 1 / 3; }
+.journey[data-journey-layout="roadmap"] .step h3 { grid-area: 1 / 2; margin: 0; padding-top: 3px; }
+.journey[data-journey-layout="roadmap"] .step p { grid-area: 2 / 2; max-width: 43ch; margin-top: 9px; }
+.journey[data-journey-layout="roadmap"] .scene {
+  grid-area: 1 / 3 / 3;
+  min-height: 133px;
+  margin: 0;
+  padding: 15px;
+  background: #eef2e9;
+}
+@media (max-width: 650px) {
+  .journey[data-journey-layout="roadmap"] .step { grid-template-columns: 34px minmax(0, 1fr); row-gap: 10px; }
+  .journey[data-journey-layout="roadmap"] .step p { margin-top: 0; }
+  .journey[data-journey-layout="roadmap"] .scene { grid-area: 3 / 2; }
+}
+
 .journey[data-journey-layout="stack"] .steps { display: block; }
 .journey[data-journey-layout="stack"] .step {
   --stack-card-height: clamp(390px, 52svh, 560px);
