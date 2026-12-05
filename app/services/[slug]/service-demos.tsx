@@ -3,41 +3,6 @@
 import { useState } from "react";
 import styles from "./service-showcases.module.css";
 
-const workflow = [
-  { tool: "Power Apps", task: "Request", status: "Draft", verb: "Submit sample request" },
-  { tool: "Power Automate", task: "Approval", status: "Awaiting approval", verb: "Approve request" },
-  { tool: "Power BI", task: "Report", status: "Approved", verb: "Start over" },
-];
-
-export function WorkflowDemo() {
-  const [step, setStep] = useState(0);
-
-  return (
-    <section className={styles.workflow} aria-labelledby="workflow-demo">
-      <div className={styles.workflowIntro}>
-        <h2 id="workflow-demo">Try an approval workflow</h2>
-        <p>Follow a sample equipment request from submission to reporting.</p>
-        <button className={styles.action} type="button" onClick={() => setStep((step + 1) % workflow.length)}>
-          {workflow[step].verb}
-        </button>
-      </div>
-      <ol className={styles.workflowSteps} aria-label="Workflow stages">
-        {workflow.map(({ tool, task }, index) => (
-          <li key={tool} aria-current={step === index ? "step" : undefined} data-complete={step > index}>
-            <span className={styles.stageMark} aria-hidden="true">{step > index ? "✓" : index + 1}</span>
-            <div><strong>{task}</strong><small>{tool}</small></div>
-          </li>
-        ))}
-      </ol>
-      <div className={styles.workflowOutput} aria-live="polite">
-        <span>{step === 2 ? "Report row" : "Sample request"}</span>
-        <strong>Equipment request</strong>
-        <dl><div><dt>Reference</dt><dd>REQ-028</dd></div><div><dt>Status</dt><dd>{workflow[step].status}</dd></div></dl>
-      </div>
-    </section>
-  );
-}
-
 const sampleRecords = [
   { kind: "Order", fields: [["Reference", "ORD-1042"], ["Item", "Desk lamp"], ["Quantity", "12 units"]] },
   { kind: "Invoice", fields: [["Reference", "INV-314"], ["Order", "ORD-1042"], ["Total", "$480.00"]] },

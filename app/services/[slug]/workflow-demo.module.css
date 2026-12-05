@@ -1,0 +1,50 @@
+.demo { margin-top: 17px; }
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stages li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 7px 4px;
+  border: 1px solid #847897;
+  border-radius: 9px;
+  background: #514460;
+  color: #f6f1ff;
+  font-size: .77rem;
+  font-weight: 730;
+}
+.stages li[aria-current] { border-color: #e1c7fa; background: #f1e8fd; color: #493364; }
+.stages li[data-complete="true"] { border-color: #a9cdbd; background: #d9eee4; color: #255345; }
+.stages img { object-fit: contain; }
+.result { margin-block: 12px; }
+.record { padding: clamp(12px, 2vw, 21px); border-radius: 12px; background: #fffcfb; color: #2e2841; }
+.recordTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-bottom: 8px; font-size: .78rem; }
+.recordTop strong { padding: 4px 8px; border-radius: 99px; background: #ede1f7; color: #563d78; }
+.record dl { margin: 12px 0 0; font-size: .85rem; }
+.record dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; padding: 6px 0; border-top: 1px solid #e3dbe9; }
+.record dd { margin: 0; font-weight: 720; }
+.action {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #ddc1f1;
+  border-radius: 9px;
+  background: #eedffa;
+  color: #38244d;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.action:hover { background: #fff3fb; }
+.action:focus-visible { outline: 2px solid #f4eaff; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .record { animation: recordIn .35s ease-out both; }
+  .stages li { transition: background-color .22s ease, color .22s ease; }
+  @keyframes recordIn { from { opacity: .6; transform: translateY(5px); } }
+}

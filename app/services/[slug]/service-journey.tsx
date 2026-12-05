@@ -44,6 +44,7 @@ const layouts: Partial<Record<Service["slug"], string>> = {
   "azure-infrastructure": "stack",
   "dynamics-365": "roadmap",
   "microsoft-365": "tenant",
+  "business-applications": "apps",
 };
 
 export default function ServiceJourney({ service }: { service: Service }) {

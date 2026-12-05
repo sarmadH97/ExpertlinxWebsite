@@ -124,6 +124,30 @@
 }
 .step p { color: var(--service-muted); }
 
+.journey[data-journey-layout="apps"] .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.journey[data-journey-layout="apps"] .step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 9px 16px;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid #d7cce3;
+  border-radius: 18px;
+  background: #f9f4fc;
+}
+.journey[data-journey-layout="apps"] .step:nth-child(even) { background: #f6f1e9; border-color: #dad0c3; }
+.journey[data-journey-layout="apps"] .step::before { display: none; }
+.journey[data-journey-layout="apps"] .step h3 { grid-column: 1; margin: 0; text-wrap: initial; }
+.journey[data-journey-layout="apps"] .step p { grid-area: 3 / 1; margin: 0; }
+.journey[data-journey-layout="apps"] .scene { grid-area: 1 / 2 / 4; margin: 0; padding: 8px; }
+@media (max-width: 850px) {
+  .journey[data-journey-layout="apps"] .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 430px) {
+  .journey[data-journey-layout="apps"] .step { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .journey[data-journey-layout="apps"] .scene { grid-area: 4 / 1; }
+}
+
 .journey[data-journey-layout="tenant"] .step {
   padding: 16px;
   border: 1px solid #c5d5e3;

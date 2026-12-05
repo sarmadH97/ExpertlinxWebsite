@@ -1,18 +1,8 @@
-.workflow, .integration, .portfolio { margin-top: clamp(30px, 5vw, 64px); }
+.integration, .portfolio { margin-top: clamp(30px, 5vw, 64px); }
 .portfolioCopy a { display: inline-block; margin-top: 15px; color: #155967; font-weight: 700; }
 
-.workflow {
-  display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, .8fr) minmax(0, 1fr);
-  gap: clamp(16px, 3vw, 36px);
-  align-items: stretch;
-  padding: clamp(20px, 4vw, 48px);
-  border: 1px solid #ccc8e6;
-  border-radius: 26px;
-  background: linear-gradient(135deg, #f5f3fc, #e8e5f6);
-}
-.workflow .workflowIntro h2, .integration .integrationControl h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); }
-.workflowIntro p, .integrationControl p { color: #475563; }
+.integration .integrationControl h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); }
+.integrationControl p { color: #475563; }
 .action {
   display: inline-flex;
   min-height: 42px;
@@ -29,19 +19,8 @@
 }
 .action:hover { background: #275463; }
 .action:disabled { background: #d6e7e9; color: #234852; cursor: default; }
-.workflowIntro .action { margin-top: 18px; }
-.workflowSteps { display: grid; align-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.workflowSteps li { display: flex; align-items: center; gap: 10px; padding: 9px; border: 1px solid transparent; border-radius: 11px; }
-.workflowSteps li[aria-current="step"] { background: #fff; border-color: #bcb3dd; }
-.workflowSteps small { display: block; color: #4b526c; font-size: .875rem; }
-.stageMark { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border-radius: 50%; background: #e1daf3; color: #392b65; font-weight: 700; }
-.workflowSteps li[data-complete="true"] .stageMark { background: #d3eae1; color: #204a40; }
-.workflowOutput { align-self: center; padding: clamp(16px, 2vw, 24px); border-radius: 16px; border: 1px solid #cec8e6; background: #fff; }
-.workflowOutput > span { display: block; color: #584b82; font-size: .875rem; }
-.workflowOutput > strong { display: block; padding-top: 7px; }
-.workflowOutput dl { margin: 10px 0 0; }
-.workflowOutput dl > div, .fields > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 9px 0; border-top: 1px solid #d8e0e6; }
-.workflowOutput dd, .fields dd { margin: 0; font-weight: 650; }
+.fields > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 9px 0; border-top: 1px solid #d8e0e6; }
+.fields dd { margin: 0; font-weight: 650; }
 
 .integration { padding: clamp(19px, 4vw, 46px); border-radius: 26px; background: #e4f1f4; border: 1px solid #b9d3dc; }
 .integrationControl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: end; }
@@ -72,12 +51,10 @@
 .portfolio .portfolioCopy h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
 
 @media (max-width: 820px) {
-  .workflow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .workflowIntro { grid-column: 1 / -1; }
   .portfolio { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .workflow, .syncLayout { grid-template-columns: minmax(0, 1fr); }
+  .syncLayout { grid-template-columns: minmax(0, 1fr); }
   .syncBridge span { width: 1px; height: 12px; }
   .syncBridge span[data-synced="true"]::after { left: -3px; animation: none; }
 }

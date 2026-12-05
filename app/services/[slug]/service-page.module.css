@@ -71,15 +71,10 @@
 }
 
 /* Service diagrams */
-.page[data-service-page="business-applications"] { --diagram-sky: #d9d3ed; }
 .page[data-service-page="erp-integration"] { --diagram-sky: #c2e2e5; }
 .page[data-service-page="custom-software"] { --diagram-sky: #ceddf1; }
 
 .serviceIntro h1 { max-width: 920px; }
-.page[data-service-page="business-applications"] .serviceIntro { text-align: center; }
-.page[data-service-page="business-applications"] .serviceIntro h1,
-.page[data-service-page="business-applications"] .serviceIntro .intro { margin-inline: auto; }
-.page[data-service-page="business-applications"] .serviceIntro .actions { justify-content: center; }
 .page[data-service-page="erp-integration"] .serviceIntro {
   display: grid;
   align-items: end;
