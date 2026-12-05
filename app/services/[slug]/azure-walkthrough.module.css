@@ -2,16 +2,16 @@
 .intro h2 { max-width: 850px; scroll-margin-top: 110px; }
 .intro p { color: var(--service-muted); }
 .panel {
-  --surface: #162b42;
-  --border: #50748b;
-  --signal: #90eee0;
+  --surface: var(--service-color-ink);
+  --border: var(--service-color-strong-line);
+  --signal: var(--service-color-lime);
   margin-top: 26px;
   padding: clamp(15px, 3.25vw, 38px);
-  border: 1px solid #284c65;
+  border: 1px solid var(--service-color-deep);
   border-radius: 25px;
-  background: radial-gradient(ellipse at 45% 25%, #244962, transparent 68%), #102135;
-  color: #f3faff;
-  box-shadow: 0 18px 42px #1021351a;
+  background: radial-gradient(ellipse at 45% 25%, var(--service-color-deep), transparent 68%), var(--service-color-ink);
+  color: var(--service-color-white);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--service-color-ink) 10%, transparent);
 }
 .chapters, .flow { list-style: none; margin: 0; padding: 0; }
 .chapters {
@@ -33,26 +33,26 @@
   cursor: pointer;
 }
 .chapters button { width: 100%; text-align: start; }
-.chapters button span { margin-inline-end: 4px; color: #a4cee0; font-size: .72rem; }
+.chapters button span { margin-inline-end: 4px; color: var(--service-color-on-dark-muted); font-size: .72rem; }
 .chapters button[aria-current], .controls button:last-child:not(:disabled) {
-  color: #0b2734;
+  color: var(--service-color-ink);
   background: var(--signal);
   border-color: var(--signal);
 }
-.chapters button[aria-current] span { color: #24485a; }
-.panel button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.chapters button[aria-current] span { color: var(--service-color-ink); }
+.panel button:focus-visible { outline: 2px solid var(--service-color-white); outline-offset: 3px; }
 .panel button:disabled { opacity: .5; cursor: default; }
-.panel button:not(:disabled):hover { border-color: #c4fff2; }
+.panel button:not(:disabled):hover { border-color: var(--service-color-aqua); }
 .board {
   display: grid;
   gap: 25px;
   margin-block: 15px;
   padding: clamp(14px, 3vw, 36px);
-  border: 1px solid #496782;
+  border: 1px solid var(--service-color-deep);
   border-radius: 16px;
   background:
-    radial-gradient(circle, #82b1ca38 1px, transparent 1.5px) 0 0 / 19px 19px,
-    #132941;
+    radial-gradient(circle, color-mix(in srgb, var(--service-color-teal) 22%, transparent) 1px, transparent 1.5px) 0 0 / 19px 19px,
+    var(--service-color-ink);
 }
 .scene[data-bot] {
   position: relative;
@@ -64,7 +64,7 @@
   position: absolute;
   inset: 23px 16.6667% auto;
   height: 1px;
-  border-top: 1px dashed #79bcc4;
+  border-top: 1px dashed var(--service-color-strong-line);
 }
 .botTravel { position: absolute; inset: 0; transform: translateX(50%); }
 .bot {
@@ -73,7 +73,7 @@
   left: -19px;
   width: 38px;
   height: 38px;
-  color: #92eee2;
+  color: var(--service-color-on-dark-muted);
 }
 .botHead {
   position: absolute;
@@ -83,8 +83,8 @@
   height: 17px;
   border: 1px solid currentColor;
   border-radius: 6px;
-  background: #10283e;
-  box-shadow: 0 0 12px #90eee04d;
+  background: var(--service-color-ink);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--service-color-aqua) 30%, transparent);
 }
 .botHead::before {
   position: absolute;
@@ -113,7 +113,7 @@
   height: 10px;
   border-radius: 4px;
   background: currentColor;
-  box-shadow: 0 4px #53818c;
+  box-shadow: 0 4px var(--service-color-accent);
 }
 .botParcel {
   position: absolute;
@@ -121,23 +121,23 @@
   left: 26px;
   width: 12px;
   height: 11px;
-  border: 1px solid #ffdc9a;
+  border: 1px solid var(--service-color-aqua-strong);
   border-radius: 3px;
-  background: #c89448;
+  background: var(--service-color-teal);
 }
 [data-bot="plan"] .botParcel {
-  border-color: #b8e1ff;
-  background: repeating-linear-gradient(#497da8 0 2px, #b8e1ff 2px 3px);
+  border-color: var(--service-color-keyline);
+  background: repeating-linear-gradient(var(--service-color-accent) 0 2px, var(--service-color-aqua) 2px 3px);
 }
 [data-bot="shield"] .botParcel {
-  border-color: #b9eab4;
+  border-color: var(--service-color-lime);
   border-radius: 2px 2px 7px 7px;
-  background: #4a976a;
+  background: var(--service-color-accent);
 }
 [data-bot="alert"] .botParcel {
   border-radius: 50%;
-  border-color: #ffd2b6;
-  background: #df7f51;
+  border-color: var(--service-color-aqua-strong);
+  background: var(--service-color-teal);
 }
 .flow {
   --route-gap: clamp(24px, 5vw, 65px);
@@ -169,20 +169,20 @@
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #1b3950;
+  background: var(--service-color-ink);
   text-align: center;
   overflow-wrap: anywhere;
 }
-.flow > li:nth-child(2) .node { background: #174b57; border-color: #60aaae; }
-.node span { margin-top: 4px; color: #c0d9e6; font-size: .78rem; line-height: 1.4; }
+.flow > li:nth-child(2) .node { background: var(--service-color-deep); border-color: var(--service-color-strong-line); }
+.node span { margin-top: 4px; color: var(--service-color-on-dark-muted); font-size: .78rem; line-height: 1.4; }
 .caption {
   min-height: 79px;
   padding: 13px 15px;
   border-left: 2px solid var(--signal);
-  background: #102135;
+  background: var(--service-color-ink);
 }
 .caption strong { color: var(--signal); font-size: .84rem; }
-.panel .caption p { margin-top: 5px; color: #e2eff6; }
+.panel .caption p { margin-top: 5px; color: var(--service-color-white); }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .controls button:last-child { margin-inline-start: auto; }
 
@@ -196,7 +196,7 @@
     width: 1px;
     height: auto;
     border-top: 0;
-    border-left: 1px dashed #79bcc4;
+    border-left: 1px dashed var(--service-color-strong-line);
   }
   .botTravel { transform: translateY(50%); }
   .flow > li:not(:last-child)::before, .flow > li:not(:last-child)::after {
@@ -239,7 +239,7 @@
     100% { opacity: 0; transform: translateY(4px); }
   }
   @keyframes checkpoint {
-    40%, 75% { box-shadow: 0 0 24px #90eee04d; border-color: var(--signal); }
+    40%, 75% { box-shadow: 0 0 24px color-mix(in srgb, var(--service-color-aqua) 30%, transparent); border-color: var(--signal); }
   }
   @keyframes arrive {
     from { opacity: .5; transform: translateY(7px); }

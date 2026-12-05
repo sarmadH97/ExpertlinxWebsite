@@ -1,16 +1,16 @@
 .story {
-  color: #173932;
-  background: #fbfcf5;
-  border: 1px solid #93b3a3;
+  color: var(--service-color-ink);
+  background: var(--service-color-paper);
+  border: 1px solid var(--service-color-strong-line);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 25px 70px #2e55432b;
+  box-shadow: 0 25px 70px color-mix(in srgb, var(--service-color-deep) 17%, transparent);
 }
 .controls {
   display: grid;
   gap: 18px;
   padding: clamp(16px, 2.6vw, 32px);
-  border-bottom: 1px solid #aec5b7;
+  border-bottom: 1px solid var(--service-color-keyline);
 }
 .story .controls h2 { font-size: clamp(1.09rem, 2.2vw, 1.65rem); letter-spacing: -.025em; }
 .stages {
@@ -18,35 +18,35 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
   padding: 4px;
-  border: 1px solid #b3cabd;
+  border: 1px solid var(--service-color-keyline);
   border-radius: 12px;
-  background: #e4ede2;
+  background: var(--service-color-surface);
 }
 .stages button {
   border: 1px solid transparent;
   border-radius: 12px;
   padding: 9px 4px;
   background: transparent;
-  color: #31554a;
+  color: var(--service-color-accent);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
 }
-.stages button:hover { background: #d5e5d9; }
-.stages button[aria-pressed="true"] { background: #184938; color: #fff; }
-.stages button:focus-visible { outline: 2px solid #245b4c; outline-offset: 2px; }
+.stages button:hover { background: var(--service-color-aqua); }
+.stages button[aria-pressed="true"] { background: var(--service-color-accent); color: var(--service-color-white); }
+.stages button:focus-visible { outline: 2px solid var(--service-color-deep); outline-offset: 2px; }
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(18px, 2.5vw, 30px);
   padding: clamp(16px, 2.6vw, 32px);
-  background: linear-gradient(155deg, #fbfcf5 12%, #e7f0e3);
+  background: linear-gradient(155deg, var(--service-color-paper) 12%, var(--service-color-surface));
 }
 .story .description h3 { font-size: clamp(1.38rem, 2.4vw, 2.15rem); line-height: 1.1; text-wrap: initial; }
-.story .description p { color: #46615c; max-width: 53ch; }
+.story .description p { color: var(--service-color-accent); max-width: 53ch; }
 .description, .record { animation: stage-in .32s ease-out both; }
 @keyframes stage-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-.record { background: #fff; border: 1px solid #b0c6ba; border-radius: 12px; color: #213845; overflow: hidden; }
+.record { background: var(--service-color-white); border: 1px solid var(--service-color-keyline); border-radius: 12px; color: var(--service-color-ink); overflow: hidden; }
 .recordHeader {
   display: flex;
   flex-wrap: wrap;
@@ -54,12 +54,12 @@
   align-items: baseline;
   gap: 5px 10px;
   padding: 13px 16px;
-  background: #d9ede8;
+  background: var(--service-color-aqua);
 }
-.recordHeader span { font-size: .875rem; color: #31584f; }
+.recordHeader span { font-size: .875rem; color: var(--service-color-accent); }
 .record dl { margin: 0; padding: 4px 16px; }
 .record dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 9px 0; }
-.record dl > div + div { border-top: 1px solid #d7e5e3; }
-.record dt { color: #3f5862; }
+.record dl > div + div { border-top: 1px solid var(--service-color-keyline); }
+.record dt { color: var(--service-color-accent); }
 .record dd { margin: 0; font-weight: 650; }
 @media (prefers-reduced-motion: reduce) { .description, .record { animation: none; } }

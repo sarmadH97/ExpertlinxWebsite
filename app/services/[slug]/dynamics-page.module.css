@@ -1,12 +1,12 @@
 .dynamics {
-  --dynamics-ink: #173a34;
-  --dynamics-rule: #becdc2;
-  --dynamics-paper: #f7f6ef;
+  --dynamics-ink: var(--service-color-ink);
+  --dynamics-rule: var(--service-color-aqua-strong);
+  --dynamics-paper: var(--service-color-surface);
   background: var(--dynamics-paper);
 }
 .hero {
   padding-top: clamp(118px, 12vw, 178px);
-  background: radial-gradient(ellipse at 92% 17%, #bed9ca, transparent 67%), #edf2e9;
+  background: radial-gradient(ellipse at 92% 17%, var(--service-color-aqua-strong), transparent 67%), var(--service-color-surface);
 }
 .heroLayout {
   display: grid;
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 20px;
-  color: #205646;
+  color: var(--service-color-accent);
   font-weight: 750;
 }
 .hero .heroCopy h1 {
@@ -40,10 +40,10 @@
   font-size: clamp(1rem, 1.5vw, 1.19rem);
 }
 .actions { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 26px; }
-.textLink { display: inline-flex; align-items: center; gap: .55em; color: #134e44; font-weight: 750; }
-.textLink span { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #759a8c; border-radius: 50%; }
-.jumpLinks { display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 5vw, 64px); padding-block: 16px; border-top: 1px solid #a8beb2; }
-.jumpLinks a { color: #245a4d; font-size: .87rem; font-weight: 730; }
+.textLink { display: inline-flex; align-items: center; gap: .55em; color: var(--service-color-ink); font-weight: 750; }
+.textLink span { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--service-color-strong-line); border-radius: 50%; }
+.jumpLinks { display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 5vw, 64px); padding-block: 16px; border-top: 1px solid var(--service-color-keyline); }
+.jumpLinks a { color: var(--service-color-accent); font-size: .87rem; font-weight: 730; }
 
 .audience {
   display: grid;
@@ -60,14 +60,14 @@
   gap: 12px;
   padding: 19px 4px 22px 0;
   border-top: 1px solid var(--dynamics-rule);
-  color: #28454a;
+  color: var(--service-color-ink);
 }
-.audience li::before { content: ""; width: 7px; height: 7px; margin-top: 10px; border-radius: 50%; background: #4f7d6b; }
+.audience li::before { content: ""; width: 7px; height: 7px; margin-top: 10px; border-radius: 50%; background: var(--service-color-accent); }
 
 .offerings {
   padding-block: var(--service-pad);
   border-block: 1px solid var(--dynamics-rule);
-  background: #e8efe6;
+  background: var(--service-color-surface);
 }
 .offerings, .questions, .offeringGrid article { scroll-margin-top: 105px; }
 .sectionIntro {
@@ -84,13 +84,13 @@
   padding: clamp(18px, 3vw, 40px);
   border: solid var(--dynamics-rule);
   border-width: 0 1px 1px 0;
-  background: #f4f7ef;
+  background: var(--service-color-surface);
 }
 .offeringGrid article:nth-child(3n+1) { border-left-width: 1px; }
-.offeringGrid article:nth-child(1), .offeringGrid article:nth-child(5) { background: #dceadf; }
+.offeringGrid article:nth-child(1), .offeringGrid article:nth-child(5) { background: var(--service-color-aqua); }
 .dynamics .offeringGrid h3 { color: var(--dynamics-ink); text-wrap: initial; }
 .offeringGrid p { color: var(--service-muted); }
-.journey { border-bottom: 1px solid #d2dbd0; background: #fdfbf6; }
+.journey { border-bottom: 1px solid var(--service-color-keyline); background: var(--service-color-paper); }
 
 .deliverables {
   display: grid;
@@ -98,9 +98,9 @@
   gap: clamp(17px, 5vw, 70px);
   margin-top: var(--service-pad);
   padding: clamp(24px, 5vw, 67px);
-  border: 1px solid #c4d4c9;
+  border: 1px solid var(--service-color-keyline);
   border-radius: 22px;
-  background: #e4eee3;
+  background: var(--service-color-surface);
   color: var(--dynamics-ink);
 }
 .dynamics .deliverables h2 { max-width: 13ch; }
@@ -109,11 +109,11 @@
   gap: 12px;
   align-items: baseline;
   padding: 11px 0;
-  border-bottom: 1px solid #bbcdc0;
-  color: #264c43;
+  border-bottom: 1px solid var(--service-color-keyline);
+  color: var(--service-color-accent);
 }
-.deliverables li:first-child { border-top: 1px solid #bbcdc0; }
-.deliverables li span { color: #2b6756; font-weight: 800; }
+.deliverables li:first-child { border-top: 1px solid var(--service-color-keyline); }
+.deliverables li span { color: var(--service-color-accent); font-weight: 800; }
 
 .questions { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(24px, 6vw, 88px); padding-block: var(--service-pad); }
 .answers { border-top: 1px solid var(--dynamics-rule); }
@@ -124,7 +124,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 17px 4px 17px 0;
-  color: #1a453b;
+  color: var(--service-color-ink);
   font-weight: 750;
   list-style: none;
   cursor: pointer;
@@ -134,7 +134,7 @@
   position: relative;
   flex: 0 0 27px;
   height: 27px;
-  border: 1px solid #a4bcae;
+  border: 1px solid var(--service-color-keyline);
   border-radius: 50%;
 }
 .answers summary span::before, .answers summary span::after {
@@ -149,20 +149,20 @@
 .answers summary span::after { transform: translate(-50%, -50%) rotate(90deg); }
 .answers details[open] summary span::after { transform: translate(-50%, -50%); }
 .answers details p { margin: 0 24px 17px 0; color: var(--service-muted); }
-.answers a { color: #126361; }
-.dynamics :is(a, summary):focus-visible { outline: 2px solid #237369; outline-offset: 4px; }
+.answers a { color: var(--service-color-accent); }
+.dynamics :is(a, summary):focus-visible { outline: 2px solid var(--service-color-deep); outline-offset: 4px; }
 
 .closing {
   padding: clamp(28px, 7vw, 93px);
   margin-bottom: var(--service-pad);
   border-radius: 24px;
-  background: radial-gradient(ellipse at 94% 0%, #356356, transparent 76%), #173932;
-  color: #f5fcf6;
+  background: radial-gradient(ellipse at 94% 0%, var(--service-color-deep), transparent 76%), var(--service-color-ink);
+  color: var(--service-color-white);
 }
 .dynamics .closing h2 { max-width: 16ch; font-size: clamp(2rem, 5vw, 4.9rem); text-wrap: initial; }
-.closing p { max-width: 43ch; color: #ddede2; }
+.closing p { max-width: 43ch; color: var(--service-color-white); }
 .closing a { margin-top: 20px; }
-.dynamics .closing a:focus-visible { outline-color: #f7fff5; }
+.dynamics .closing a:focus-visible { outline-color: var(--service-color-white); }
 
 @media (max-width: 900px) {
   .heroLayout { grid-template-columns: minmax(0, 1fr); }
