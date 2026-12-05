@@ -4,11 +4,11 @@ import { footerHtml, guideHtml, navigationHtml } from "../../site-chrome";
 import { offeringId, servicePath, services, type Service } from "../content";
 import AzureWalkthrough from "./azure-walkthrough";
 import BusinessApplicationsPage from "./business-applications-page";
+import CustomSoftwarePage from "./custom-software-page";
 import DynamicsPage from "./dynamics-page";
 import ErpPage from "./erp-page";
 import ServiceDiagram from "./service-diagram";
 import ServiceJourney from "./service-journey";
-import { SoftwareShowcase } from "./service-showcases";
 import TenantPage from "./tenant-page";
 import styles from "./service-page.module.css";
 
@@ -71,17 +71,9 @@ function RelatedWork({ items }: { items: Service["related"] }) {
   );
 }
 
-function ServiceHeroVisual({ slug }: { slug: "azure-infrastructure" | "custom-software" }) {
-  switch (slug) {
-    case "azure-infrastructure": return <ServiceDiagram />;
-    case "custom-software": return <SoftwareShowcase />;
-  }
-}
-
 export default async function ServicePage({ params }: ServicePageProps) {
   const service = await serviceFromParams(params);
   const consultation = "Book a free consultation";
-  const isAzure = service.slug === "azure-infrastructure";
   const servicesNavigation = navigationHtml.replace(
     `href="${servicePath(service.slug)}"`,
     `href="${servicePath(service.slug)}" aria-current="page"`,
@@ -97,10 +89,11 @@ export default async function ServicePage({ params }: ServicePageProps) {
         {service.slug === "dynamics-365" ? <DynamicsPage service={service} consultation={consultation} />
           : service.slug === "microsoft-365" ? <TenantPage service={service} consultation={consultation} />
           : service.slug === "business-applications" ? <BusinessApplicationsPage service={service} consultation={consultation} />
-          : service.slug === "erp-integration" ? <ErpPage service={service} consultation={consultation} /> : <>
+          : service.slug === "erp-integration" ? <ErpPage service={service} consultation={consultation} />
+          : service.slug === "custom-software" ? <CustomSoftwarePage service={service} consultation={consultation} /> : <>
         <header className={styles.hero}>
-          <div className={isAzure ? `shell ${styles.heroLayout}` : "shell"}>
-            <div className={isAzure ? undefined : styles.serviceIntro} data-service-enter>
+          <div className={`shell ${styles.heroLayout}`}>
+            <div data-service-enter>
               <div>
                 <p className={styles.eyebrow}>{service.eyebrow}</p>
                 <h1>{service.heading}</h1>
@@ -115,12 +108,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
               </div>
             </div>
             <div className={styles.heroVisual} data-service-enter>
-              <ServiceHeroVisual slug={service.slug} />
+              <ServiceDiagram />
             </div>
           </div>
         </header>
 
-        {isAzure && <div data-azure-walkthrough data-service-enter><AzureWalkthrough /></div>}
+        <div data-azure-walkthrough data-service-enter><AzureWalkthrough /></div>
 
         <section className={`shell ${styles.audience}`} data-service-enter>
           <h2>{service.audienceTitle}</h2>
@@ -155,7 +148,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </ul>
         </section>
 
-        {service.slug !== "custom-software" && <RelatedWork items={service.related} />}
+        <RelatedWork items={service.related} />
 
         <section className={`shell ${styles.faq}`} data-service-enter>
           <h2>Frequently asked questions</h2>
