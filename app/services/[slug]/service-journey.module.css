@@ -148,6 +148,21 @@
   .journey[data-journey-layout="apps"] .scene { grid-area: 4 / 1; }
 }
 
+.journey[data-journey-layout="erp"] .steps {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #c3d8db;
+  border-radius: 20px;
+  background: #c3d8db;
+}
+.journey[data-journey-layout="erp"] .step {
+  padding: clamp(16px, 2vw, 30px);
+  background: #f0f7f6;
+}
+.journey[data-journey-layout="erp"] .step:nth-child(even) { background: #e8f3f2; }
+.journey[data-journey-layout="erp"] .step::before { display: none; }
+.journey[data-journey-layout="erp"] .scene { min-height: 118px; border-radius: 10px; }
+
 .journey[data-journey-layout="tenant"] .step {
   padding: 16px;
   border: 1px solid #c5d5e3;
