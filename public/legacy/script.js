@@ -147,7 +147,7 @@ if (processStage) {
   const processRail = processStage.querySelector('.process-rail');
   const processButtons = [...processRail.querySelectorAll('button')];
   const processVisual = processStage.querySelector('.process-visual');
-  const processInterval = 2900;
+  const processInterval = 5500;
   let activeProcessStep = 0;
   let processTimer;
   let processTransition;

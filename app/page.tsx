@@ -82,7 +82,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
-      <script src="/legacy/script.js?v=process-motion" defer />
+      <script src="/legacy/script.js?v=process-reading" defer />
     </>
   );
 }

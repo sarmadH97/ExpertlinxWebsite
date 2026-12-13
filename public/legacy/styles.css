@@ -356,9 +356,14 @@ main{position:relative;z-index:0}
   transition: transform .48s var(--ease);
   content: "";
 }
+.process-rail button { width: 34px; height: 34px; font-size: .75rem; }
 .process-rail button.is-passed { border-color: var(--brand-teal); color: #086668; background: var(--aqua); }
 .process-rail button.active { transform: scale(1.09); }
 .process-rail button:focus-visible { outline: 2px solid #086668; outline-offset: 4px; }
+@media (max-width: 640px) {
+  .process-rail button { width: 32px; height: 32px; }
+  .process-rail button:focus-visible { outline-offset: 1px; }
+}
 .process-copy, .insight-card, .process-window, .process-photo {
   transition: opacity .3s var(--ease), transform .3s var(--ease), filter .3s var(--ease);
 }
