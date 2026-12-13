@@ -172,7 +172,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=service-journeys" defer />
+      <script src="/legacy/script.js?v=homepage-content" defer />
     </div>
   );
 }

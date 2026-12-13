@@ -81,7 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en">
       <head>
         <link rel="preload" href="/legacy/assets/expertlinx-landscape.png" as="image" />
-        <link rel="stylesheet" href="/legacy/styles.css?v=20261204-case-studies" />
+        <link rel="stylesheet" href="/legacy/styles.css?v=homepage-content" />
       </head>
       <body>{children}</body>
     </html>

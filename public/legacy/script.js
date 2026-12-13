@@ -92,31 +92,52 @@ updateScrollEffects();
 
 const processSteps = [
   {
-    title: "See the whole picture first.",
-    summary: "We review your Azure, Microsoft 365 and business systems before recommending a single change.",
-    focus: "Assess",
-    points: [["Current estate","what you have and what it costs"],["Risks","security, licensing and compliance gaps"],["Quick wins","fixes you can make this month"]],
+    title: "Discovery",
+    summary: "Scope, gaps and integrations confirmed before build begins.",
+    focus: "Plan",
+    points: [["Scope", "What the project needs to deliver"], ["Gaps", "What needs to change"], ["Integrations", "Which systems need to connect"]],
     colors: ["#95d3de","#d5e3e0","#f2d29d"]
   },
   {
-    title: "Agree the blueprint.",
-    summary: "You get a clear target architecture, a phased plan and a fixed scope before any build starts.",
-    focus: "Design",
-    points: [["Architecture","how every piece connects"],["Roadmap","phases tied to business priorities"],["Fixed quote","no open-ended billing"]],
+    title: "Solution Design",
+    summary: "Full solution blueprint signed by you before build begins.",
+    focus: "Plan",
+    points: [["Blueprint", "How the solution will work"], ["Review", "Walk through the design together"], ["Sign-off", "Approve the design before build"]],
     colors: ["#b8d2ef","#d9d9f1","#e8cbed"]
   },
   {
-    title: "Build it, move it, go live.",
-    summary: "We build, migrate and test in stages, so your team keeps working while things change.",
-    focus: "Deploy",
-    points: [["Staged rollout","no big-bang cutover"],["Data migration","checked and reconciled"],["Training","your team ready on day one"]],
+    title: "Build and Configure",
+    summary: "Sprint-by-sprint delivery, with your sign-off at every sprint.",
+    focus: "Build",
+    points: [["Configure", "Build around the approved blueprint"], ["Review", "See progress at the end of each sprint"], ["Sign-off", "Approve each sprint before moving on"]],
     colors: ["#c9dfbb","#dce9d1","#f0d6a6"]
   },
   {
-    title: "Keep it healthy as you grow.",
-    summary: "After go-live we monitor, support and tune your systems, with regular reviews of cost and security.",
-    focus: "Run & improve",
-    points: [["Managed support","one number to call"],["Monthly reviews","cost, security, usage"],["Roadmap","the next improvement, planned"]],
+    title: "Data Migration",
+    summary: "Minimum four validated runs. You sign off before each run advances.",
+    focus: "Build",
+    points: [["Runs", "At least four migration runs"], ["Validation", "Check the results of each run"], ["Sign-off", "Approve before the next run"]],
+    colors: ["#a6ddd3","#d5ece6","#d7e9a8"]
+  },
+  {
+    title: "Testing and UAT",
+    summary: "Three-layer testing built from your actual business processes, not a demo.",
+    focus: "Build",
+    points: [["Coverage", "Three layers of testing"], ["Scenarios", "Use your real business processes"], ["Acceptance", "Review the results before launch"]],
+    colors: ["#95d3de","#d5e3e0","#f2d29d"]
+  },
+  {
+    title: "Go-Live",
+    summary: "Checklist-driven cutover, with a rollback plan ready before go-live is declared.",
+    focus: "Launch",
+    points: [["Checklist", "Confirm each cutover task"], ["Rollback", "Have a recovery plan ready"], ["Go-live", "Sign off before declaring launch"]],
+    colors: ["#b8d2ef","#d9d9f1","#e8cbed"]
+  },
+  {
+    title: "Hypercare",
+    summary: "Close support for your team after go-live, then a planned handover to ongoing support.",
+    focus: "Launch",
+    points: [["Hypercare", "Support while your team settles in"], ["Handover", "Plan the move to ongoing support"], ["Continuity", "Know who to contact after launch"]],
     colors: ["#a6ddd3","#d5ece6","#d7e9a8"]
   }
 ];
@@ -126,13 +147,15 @@ const processStage = document.querySelector('.process-stage');
 const processVisual = document.querySelector('.process-visual');
 let activeProcessStep = 0;
 let processTimer;
+let processTransition;
 
 function setProcessStep(index, manual = false) {
   const step = processSteps[index];
   if (!step || !processStage) return;
   activeProcessStep = index;
   processStage.classList.add('is-switching');
-  setTimeout(() => {
+  clearTimeout(processTransition);
+  processTransition = setTimeout(() => {
     processStage.querySelector('.process-number').textContent = String(index + 1).padStart(2, '0');
     processStage.querySelector('.current-step').textContent = String(index + 1).padStart(2, '0');
     processStage.querySelector('.process-copy h3').textContent = step.title;
@@ -145,7 +168,11 @@ function setProcessStep(index, manual = false) {
     processVisual.style.setProperty('--step-a', step.colors[0]);
     processVisual.style.setProperty('--step-b', step.colors[1]);
     processVisual.style.setProperty('--step-c', step.colors[2]);
-    processButtons.forEach((button, buttonIndex) => button.classList.toggle('active', buttonIndex === index));
+    processButtons.forEach((button, buttonIndex) => {
+      const selected = buttonIndex === index;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
     processStage.classList.remove('is-switching');
   }, reduceMotion ? 0 : 380);
   if (manual && !reduceMotion) {
@@ -219,11 +246,12 @@ if (guide && typeof guide.showModal === 'function') {
   const recommendation = guide.querySelector('[data-guide-recommendation]');
   const nextLink = guide.querySelector('[data-guide-link]');
   const recommendations = {
-    azure: "Start with Azure Cloud Infrastructure & Management.",
-    "microsoft-365": "Start with Microsoft 365 Tenant Setup & Deployment.",
-    "business-applications": "Start with Business Applications.",
-    architecture: "Start with Solution Architecture & Integration.",
-    unsure: "Start with a free architecture review. An architect can help you identify where to focus."
+    azure: "Start with Data Integration, Management & Migration for Azure hosting and connected data.",
+    "microsoft-365": "Start with Office Infrastructure for Microsoft 365, devices and identity.",
+    "business-applications": "Start with Dynamics 365 Business Solutions & Licensing.",
+    architecture: "Start with Custom Web & Mobile Applications.",
+    odoo: "Start with Odoo ERP for Small Businesses & Startups.",
+    unsure: "Start with a free consultation to identify where to focus."
   };
 
   function resetGuide() {
