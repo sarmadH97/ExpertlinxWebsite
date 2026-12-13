@@ -337,7 +337,42 @@ main{position:relative;z-index:0}
 .expense-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
 .expense-shot figcaption { margin-top: 8px; color: var(--muted); font-size: .85rem; }
 
-.process-rail { gap: 10px; }
+.process-rail {
+  --rail-padding: 35px;
+  --rail-end: calc(var(--rail-padding) + (100% - 2 * var(--rail-padding)) / 14);
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  justify-content: stretch;
+  justify-items: center;
+  padding-block: var(--rail-padding);
+}
+.process-rail i { top: var(--rail-end); bottom: var(--rail-end); }
+.process-rail i::after {
+  position: absolute;
+  inset: 0;
+  background: var(--brand-teal);
+  transform: scaleY(var(--process-progress, 0));
+  transform-origin: top;
+  transition: transform .48s var(--ease);
+  content: "";
+}
+.process-rail button.is-passed { border-color: var(--brand-teal); color: #086668; background: var(--aqua); }
+.process-rail button.active { transform: scale(1.09); }
+.process-rail button:focus-visible { outline: 2px solid #086668; outline-offset: 4px; }
+.process-copy, .insight-card, .process-window, .process-photo {
+  transition: opacity .3s var(--ease), transform .3s var(--ease), filter .3s var(--ease);
+}
+.process-stage.is-switching .process-copy,
+.process-stage.is-switching .insight-card,
+.process-stage.is-switching .process-window {
+  opacity: .42;
+  filter: blur(2px);
+  transform: translateY(5px);
+}
+.process-stage.is-switching .process-photo { opacity: .8; filter: blur(2px); }
+@media (prefers-reduced-motion: reduce) {
+  .process-rail button, .process-rail i::after { transition: none; }
+}
 .delivery-lab .kinetic-words span:nth-child(4) { left: 37%; }
 .kinetic-photo-words span { background-image: linear-gradient(rgba(0,128,128,.06),rgba(0,128,128,.06)), url("assets/expertlinx-home-kinetic.jpg"); }
 

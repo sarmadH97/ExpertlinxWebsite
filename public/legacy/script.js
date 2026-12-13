@@ -142,20 +142,19 @@ const processSteps = [
   }
 ];
 
-const processButtons = [...document.querySelectorAll('.process-rail button')];
 const processStage = document.querySelector('.process-stage');
-const processVisual = document.querySelector('.process-visual');
-let activeProcessStep = 0;
-let processTimer;
-let processTransition;
+if (processStage) {
+  const processRail = processStage.querySelector('.process-rail');
+  const processButtons = [...processRail.querySelectorAll('button')];
+  const processVisual = processStage.querySelector('.process-visual');
+  const processInterval = 2900;
+  let activeProcessStep = 0;
+  let processTimer;
+  let processTransition;
+  let processInView = false;
+  let processHovered = false;
 
-function setProcessStep(index, manual = false) {
-  const step = processSteps[index];
-  if (!step || !processStage) return;
-  activeProcessStep = index;
-  processStage.classList.add('is-switching');
-  clearTimeout(processTransition);
-  processTransition = setTimeout(() => {
+  function renderProcessStep(step, index) {
     processStage.querySelector('.process-number').textContent = String(index + 1).padStart(2, '0');
     processStage.querySelector('.current-step').textContent = String(index + 1).padStart(2, '0');
     processStage.querySelector('.process-copy h3').textContent = step.title;
@@ -168,30 +167,66 @@ function setProcessStep(index, manual = false) {
     processVisual.style.setProperty('--step-a', step.colors[0]);
     processVisual.style.setProperty('--step-b', step.colors[1]);
     processVisual.style.setProperty('--step-c', step.colors[2]);
+    processStage.classList.remove('is-switching');
+  }
+
+  function setProcessStep(index) {
+    const step = processSteps[index];
+    if (!step || index === activeProcessStep) return;
+    activeProcessStep = index;
+    processRail.style.setProperty('--process-progress', index / (processButtons.length - 1));
     processButtons.forEach((button, buttonIndex) => {
       const selected = buttonIndex === index;
       button.classList.toggle('active', selected);
+      button.classList.toggle('is-passed', buttonIndex < index);
       button.setAttribute('aria-pressed', String(selected));
     });
-    processStage.classList.remove('is-switching');
-  }, reduceMotion ? 0 : 380);
-  if (manual && !reduceMotion) {
-    clearInterval(processTimer);
-    processTimer = setInterval(() => setProcessStep((activeProcessStep + 1) % processSteps.length), 7500);
+    clearTimeout(processTransition);
+    if (reduceMotion) {
+      renderProcessStep(step, index);
+    } else {
+      processStage.classList.add('is-switching');
+      processTransition = setTimeout(() => renderProcessStep(step, index), 150);
+    }
   }
+
+  function scheduleProcessStep() {
+    clearTimeout(processTimer);
+    if (reduceMotion || !processInView || processHovered || document.hidden || processRail.querySelector(':focus-visible')) return;
+    processTimer = setTimeout(() => {
+      setProcessStep((activeProcessStep + 1) % processSteps.length);
+      scheduleProcessStep();
+    }, processInterval);
+  }
+
+  processButtons.forEach((button, index) => {
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') setProcessStep(index);
+    });
+    button.addEventListener('click', () => {
+      setProcessStep(index);
+      scheduleProcessStep();
+    });
+  });
+  processRail.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    processHovered = true;
+    scheduleProcessStep();
+  });
+  processRail.addEventListener('pointerleave', () => {
+    processHovered = false;
+    scheduleProcessStep();
+  });
+  processRail.addEventListener('focusin', scheduleProcessStep);
+  processRail.addEventListener('focusout', () => queueMicrotask(scheduleProcessStep));
+  document.addEventListener('visibilitychange', scheduleProcessStep);
+
+  const processObserver = new IntersectionObserver(([entry]) => {
+    processInView = entry.intersectionRatio >= 0.35;
+    scheduleProcessStep();
+  }, { threshold: 0.35 });
+  processObserver.observe(processStage);
 }
-
-processButtons.forEach((button) => button.addEventListener('click', () => setProcessStep(Number(button.dataset.step), true)));
-
-const processObserver = new IntersectionObserver(([entry]) => {
-  if (!entry || reduceMotion) return;
-  if (entry.isIntersecting) {
-    if (!processTimer) processTimer = setInterval(() => setProcessStep((activeProcessStep + 1) % processSteps.length), 7500);
-  } else {
-    clearInterval(processTimer); processTimer = undefined;
-  }
-}, { threshold: 0.35 });
-if (processStage) processObserver.observe(processStage);
 
 const capabilityIndex = document.querySelector('[data-capability-index]');
 const serviceRows = [...document.querySelectorAll('[data-service]')];
