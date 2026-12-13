@@ -53,6 +53,39 @@ if (nav && menuButton) {
   });
 }
 
+const solutionsMenu = nav?.querySelector('.solutions-menu');
+if (solutionsMenu) {
+  const desktopSolutions = matchMedia('(min-width: 901px)');
+  const solutionRail = solutionsMenu.querySelector('.solutions-rail');
+  const solutionFilters = [...solutionRail.querySelectorAll('[data-solution-filter]')];
+  const solutionLinks = [...solutionsMenu.querySelectorAll('[data-solution-topic]')];
+  const solutionHeading = solutionsMenu.querySelector('[data-solutions-heading]');
+
+  function selectSolutions(filter) {
+    const topic = filter.dataset.solutionFilter;
+    solutionHeading.textContent = filter.textContent;
+    solutionFilters.forEach((button) => button.setAttribute('aria-pressed', String(button === filter)));
+    solutionLinks.forEach((link) => { link.hidden = topic !== 'all' && link.dataset.solutionTopic !== topic; });
+  }
+
+  function fitSolutionsMenu() {
+    solutionRail.hidden = !desktopSolutions.matches;
+    selectSolutions(solutionFilters[0]);
+  }
+
+  solutionFilters.forEach((button) => {
+    button.addEventListener('click', () => selectSolutions(button));
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && !solutionsMenu.querySelector('.solutions-links a:focus-visible')) selectSolutions(button);
+    });
+  });
+  solutionsMenu.addEventListener('toggle', () => {
+    if (!solutionsMenu.open) selectSolutions(solutionFilters[0]);
+  });
+  desktopSolutions.addEventListener('change', fitSolutionsMenu);
+  fitSolutionsMenu();
+}
+
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {

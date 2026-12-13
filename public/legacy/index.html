@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#eef2f7">
   <title>Microsoft Partner for Dynamics 365, Licensing, Cloud &amp; Custom Apps | ExpertLinx</title>
   <link rel="preload" href="/legacy/assets/expertlinx-firefly-clouds-poster.jpg?v=20261113-hd-tall" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=process-reading">
+  <link rel="stylesheet" href="styles.css?v=solutions-menu">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -15,16 +15,27 @@
   <nav class="nav shell" aria-label="Primary navigation">
     <a class="brand" href="#top" aria-label="ExpertLinx home"><img class="brand-logo" src="/legacy/assets/expertlinx-logo.svg" alt="ExpertLinx"></a>
     <div class="nav-links" id="nav-links">
-      <details class="nav-group" name="header-navigation">
+      <details class="nav-group solutions-menu" name="header-navigation">
         <summary>Solutions<span class="nav-chevron" aria-hidden="true"></span></summary>
-        <div class="nav-dropdown service-nav-dropdown">
-          <a href="#capabilities"><strong>Explore our solutions</strong><small>See what we offer across Microsoft, Odoo and custom apps</small></a>
-          <a href="/services/azure-infrastructure"><strong>Azure Infrastructure</strong><small>Set up, migrate and manage your Azure environment</small></a>
-          <a href="/services/microsoft-365"><strong>Microsoft 365 Tenants</strong><small>Tenant setup, security and migration</small></a>
-          <a href="/services/dynamics-365"><strong>Dynamics Business Systems</strong><small>Business Central and Dynamics 365 rollouts</small></a>
-          <a href="/services/business-applications"><strong>Business Applications</strong><small>Power Apps, Power Automate and Power BI</small></a>
-          <a href="/services/erp-integration"><strong>Software Development &amp; ERP Integration</strong><small>Connect your ERP to the rest of your systems</small></a>
-          <a href="/services/custom-software"><strong>Custom Web &amp; Software Solutions</strong><small>Web apps, portals and software built to fit</small></a>
+        <div class="nav-dropdown solutions-panel">
+          <div class="solutions-rail" role="group" aria-label="Filter solutions" hidden>
+            <button type="button" data-solution-filter="all" aria-controls="solution-links" aria-pressed="true">All solutions</button>
+            <button type="button" data-solution-filter="cloud" aria-controls="solution-links" aria-pressed="false">Cloud &amp; workplace</button>
+            <button type="button" data-solution-filter="systems" aria-controls="solution-links" aria-pressed="false">Business systems</button>
+            <button type="button" data-solution-filter="software" aria-controls="solution-links" aria-pressed="false">Software &amp; integration</button>
+          </div>
+          <div class="solutions-panel-content">
+            <p class="solutions-panel-title" data-solutions-heading>All solutions</p>
+            <div class="solutions-links" id="solution-links">
+              <a href="/services/azure-infrastructure" data-solution-topic="cloud"><span class="solution-icon" aria-hidden="true"><img src="/legacy/assets/platforms/azure.svg" width="23" height="23" alt=""></span><span><strong>Azure Infrastructure</strong><small>Set up, migrate and manage your Azure environment</small></span></a>
+              <a href="/services/microsoft-365" data-solution-topic="cloud"><span class="solution-icon" aria-hidden="true"><img src="/legacy/assets/platforms/microsoft-365.png" width="23" height="23" alt=""></span><span><strong>Microsoft 365 Tenants</strong><small>Tenant setup, security and migration</small></span></a>
+              <a href="/services/dynamics-365" data-solution-topic="systems"><span class="solution-icon" aria-hidden="true"><img src="/legacy/assets/platforms/dynamics.svg" width="23" height="23" alt=""></span><span><strong>Dynamics Business Systems</strong><small>Business Central and Dynamics 365 rollouts</small></span></a>
+              <a href="/services/business-applications" data-solution-topic="systems"><span class="solution-icon" aria-hidden="true"><img src="/legacy/assets/platforms/power-platform.svg" width="23" height="23" alt=""></span><span><strong>Business Applications</strong><small>Power Apps, Power Automate and Power BI</small></span></a>
+              <a href="/services/erp-integration" data-solution-topic="software"><span class="solution-icon" aria-hidden="true">⇄</span><span><strong>Software Development &amp; ERP Integration</strong><small>Connect your ERP to the rest of your systems</small></span></a>
+              <a href="/services/custom-software" data-solution-topic="software"><span class="solution-icon" aria-hidden="true">&lt;/&gt;</span><span><strong>Custom Web &amp; Software Solutions</strong><small>Web apps, portals and software built to fit</small></span></a>
+            </div>
+            <a class="solutions-overview" href="#capabilities">Explore solutions on the homepage <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </details>
       <details class="nav-group" name="header-navigation">
@@ -473,6 +484,6 @@
       <div class="guide-actions"><a class="pill pill-dark" data-guide-link href="#contact">See next step</a><button type="button" data-guide-back>Back</button></div>
     </div>
   </dialog>
-  <script src="script.js?v=process-reading"></script>
+  <script src="script.js?v=solutions-menu"></script>
 </body>
 </html>

@@ -82,7 +82,7 @@ export default function OurServicesPage() {
 
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=process-reading" defer />
+      <script src="/legacy/script.js?v=solutions-menu" defer />
     </div>
   );
 }
