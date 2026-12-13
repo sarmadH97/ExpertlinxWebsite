@@ -346,6 +346,69 @@ main{position:relative;z-index:0}
   .delivery-lab .kinetic-words span:nth-child(4) { left: 27%; }
 }
 
+.hero-product.hero-foreground {
+  display: block;
+  height: auto;
+  min-height: 310px;
+  aspect-ratio: 16 / 7;
+  margin-bottom: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.hero-foreground-photo,
+.hero-foreground::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.hero-foreground-photo {
+  display: block;
+  object-fit: cover;
+  object-position: 53% 48%;
+}
+.hero-foreground::before {
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
+    linear-gradient(20deg, #112735 5%, #112735a6 26%, transparent 58%);
+  pointer-events: none;
+  content: "";
+}
+.hero-foreground figcaption {
+  position: absolute;
+  z-index: 2;
+  inset: auto clamp(14px, 3vw, 34px) 13%;
+  max-width: 520px;
+  color: white;
+  text-shadow: 0 1px 4px #152534;
+}
+.hero-foreground figcaption small {
+  display: block;
+  margin-bottom: 7px;
+  color: #dff7f7;
+  font-size: .71rem;
+  font-weight: 720;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.hero-foreground figcaption strong { display: block; font: 700 clamp(1.04rem, 2.15vw, 1.65rem)/1.2 Manrope, sans-serif; }
+.hero-foreground .floating-tag { top: clamp(11px, 2.4vw, 29px); bottom: auto; background: #fffffff2; color: var(--brand-navy); }
+.hero-foreground .tag-one { left: clamp(11px, 2.4vw, 29px); right: auto; }
+.hero-foreground .tag-two { right: clamp(11px, 2.4vw, 29px); left: auto; }
+.hero-foreground .floating-tag b { flex: 0 0 auto; }
+.hero-foreground .floating-tag small, .hero-foreground .floating-tag strong { display: block; }
+.hero-foreground .floating-tag small { font-size: .69rem; font-weight: 500; }
+.hero-foreground .floating-tag strong { font-size: .88rem; }
+@media (max-width: 640px) {
+  .hero-foreground .floating-tag { max-width: calc(50% - 14px); padding: 7px; gap: 5px; }
+  .hero-foreground .floating-tag b { width: 20px; height: 20px; }
+  .hero-foreground .floating-tag small { font-size: .58rem; line-height: 1.22; }
+  .hero-foreground .floating-tag strong { font-size: .66rem; line-height: 1.2; }
+}
+
 /* Homepage content brief */
 [hidden] { display: none !important; }
 [id^="service-"], #our-work, #expenselinx, #cloud-assessment, #managed-support, #delivery-lab, #ecosystem { scroll-margin-top: 105px; }
