@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    { url: "https://expertlinx.com/our-services", changeFrequency: "monthly" },
     ...services.map(({ slug }) => ({
       url: `https://expertlinx.com${servicePath(slug)}`,
       changeFrequency: "monthly" as const,
