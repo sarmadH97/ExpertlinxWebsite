@@ -82,7 +82,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
-      <script src="/legacy/script.js?v=solutions-directory" defer />
+      <script src="/legacy/script.js?v=mega-hover" defer />
     </>
   );
 }

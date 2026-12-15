@@ -11,7 +11,7 @@ export default function SolutionsFrame({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=solutions-directory" defer />
+      <script src="/legacy/script.js?v=mega-hover" defer />
     </div>
   );
 }

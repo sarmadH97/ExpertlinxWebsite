@@ -23,10 +23,70 @@ function setMobileMenu(open) {
 
 if (nav && menuButton) {
   const navGroups = [...nav.querySelectorAll('.nav-group')];
+  const desktop = window.matchMedia('(width > 900px)');
+  let hoverTimer;
+  let hoverGroup;
+
+  function closeGroups() {
+    clearTimeout(hoverTimer);
+    hoverGroup = undefined;
+    navGroups.forEach((group) => { group.open = false; });
+  }
+
+  navGroups.forEach((group) => {
+    const summary = group.querySelector('summary');
+    const isDesktopMouse = (event) => desktop.matches && event.pointerType === 'mouse';
+
+    group.addEventListener('pointerenter', (event) => {
+      if (isDesktopMouse(event)) clearTimeout(hoverTimer);
+    });
+
+    summary.addEventListener('pointerenter', (event) => {
+      if (!isDesktopMouse(event)) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => {
+        if (group.open || nav.querySelector('.nav-dropdown :focus-visible')) return;
+        hoverGroup = group;
+        group.open = true;
+      }, 90);
+    });
+
+    group.addEventListener('pointerleave', (event) => {
+      if (!isDesktopMouse(event)) return;
+      clearTimeout(hoverTimer);
+      if (hoverGroup !== group) return;
+      hoverTimer = setTimeout(() => {
+        if (!group.querySelector(':focus-visible')) {
+          group.open = false;
+          hoverGroup = undefined;
+        }
+      }, 220);
+    });
+
+    group.addEventListener('focusout', (event) => {
+      if (hoverGroup === group && !group.contains(event.relatedTarget) && !group.matches(':hover')) {
+        group.open = false;
+        hoverGroup = undefined;
+      }
+    });
+
+    summary.addEventListener('click', (event) => {
+      clearTimeout(hoverTimer);
+      if (group.open && hoverGroup === group && event.detail > 0) {
+        event.preventDefault();
+      }
+      hoverGroup = undefined;
+    });
+  });
+
+  desktop.addEventListener('change', () => {
+    closeGroups();
+    setMobileMenu(false);
+  });
 
   menuButton.addEventListener('click', () => {
     const open = !nav.classList.contains('is-open');
-    if (!open) navGroups.forEach((group) => { group.open = false; });
+    if (!open) closeGroups();
     setMobileMenu(open);
   });
 
@@ -35,7 +95,7 @@ if (nav && menuButton) {
     const outsideNav = !nav.contains(event.target);
     const followedLink = Boolean(event.target.closest('.nav-links a'));
     if (outsideNav || followedLink) {
-      navGroups.forEach((group) => { group.open = false; });
+      closeGroups();
       setMobileMenu(false);
     }
   });
@@ -43,40 +103,13 @@ if (nav && menuButton) {
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
     const activeGroup = navGroups.find((group) => group.open);
+    closeGroups();
     if (activeGroup) {
-      activeGroup.open = false;
       activeGroup.querySelector('summary').focus();
     } else if (nav.classList.contains('is-open')) {
       setMobileMenu(false);
       menuButton.focus();
     }
-  });
-}
-
-const solutionsMenu = nav?.querySelector('.solutions-menu');
-if (solutionsMenu) {
-  const solutionRail = solutionsMenu.querySelector('.solutions-rail');
-  const solutionFilters = [...solutionRail.querySelectorAll('[data-solution-filter]')];
-  const solutionLinks = [...solutionsMenu.querySelectorAll('[data-solution-topic]')];
-  const solutionHeading = solutionsMenu.querySelector('[data-solutions-heading]');
-  const solutionOverview = solutionsMenu.querySelector('[data-solution-overview]');
-
-  function selectSolutions(filter) {
-    const topic = filter.dataset.solutionFilter;
-    solutionHeading.textContent = filter.textContent;
-    solutionOverview.href = filter.href;
-    solutionFilters.forEach((link) => link.toggleAttribute('data-active', link === filter));
-    solutionLinks.forEach((link) => { link.hidden = link.dataset.solutionTopic !== topic; });
-  }
-
-  solutionFilters.forEach((link) => {
-    link.addEventListener('focus', () => selectSolutions(link));
-    link.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse' && !solutionsMenu.querySelector('.solutions-panel-content a:focus-visible')) selectSolutions(link);
-    });
-  });
-  solutionsMenu.addEventListener('toggle', () => {
-    if (!solutionsMenu.open) selectSolutions(solutionFilters[0]);
   });
 }
 
