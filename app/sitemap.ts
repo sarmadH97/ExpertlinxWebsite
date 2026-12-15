@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { servicePath, services } from "./services/content";
 import solutions from "./solutions/content.json";
+import { readPublishedPosts } from "./blog/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -14,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://expertlinx.com/solutions", changeFrequency: "monthly" },
     ...solutions.sections.flatMap(({ items }) => items.map(({ slug }) => ({ url: `https://expertlinx.com/solutions/${slug}`, changeFrequency: "monthly" as const }))),
     ...solutions.guides.map(({ slug }) => ({ url: `https://expertlinx.com/resources/${slug}`, changeFrequency: "monthly" as const })),
+    { url: "https://expertlinx.com/blog", changeFrequency: "weekly" },
+    ...readPublishedPosts().map(({ slug, date }) => ({ url: `https://expertlinx.com/blog/${slug}`, lastModified: new Date(date) })),
     ...["about", "contact", "careers"].map((page) => ({
       url: `https://expertlinx.com/company/${page}`,
       changeFrequency: "monthly" as const,
