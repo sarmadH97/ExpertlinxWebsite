@@ -38,7 +38,7 @@ export default function CompanyPage({ route, label, title, intro, image, actions
       </main>
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=solutions-menu" defer />
+      <script src="/legacy/script.js?v=solutions-directory" defer />
     </div>
   );
 }

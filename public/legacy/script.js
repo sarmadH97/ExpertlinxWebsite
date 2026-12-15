@@ -55,35 +55,29 @@ if (nav && menuButton) {
 
 const solutionsMenu = nav?.querySelector('.solutions-menu');
 if (solutionsMenu) {
-  const desktopSolutions = matchMedia('(min-width: 901px)');
   const solutionRail = solutionsMenu.querySelector('.solutions-rail');
   const solutionFilters = [...solutionRail.querySelectorAll('[data-solution-filter]')];
   const solutionLinks = [...solutionsMenu.querySelectorAll('[data-solution-topic]')];
   const solutionHeading = solutionsMenu.querySelector('[data-solutions-heading]');
+  const solutionOverview = solutionsMenu.querySelector('[data-solution-overview]');
 
   function selectSolutions(filter) {
     const topic = filter.dataset.solutionFilter;
     solutionHeading.textContent = filter.textContent;
-    solutionFilters.forEach((button) => button.setAttribute('aria-pressed', String(button === filter)));
-    solutionLinks.forEach((link) => { link.hidden = topic !== 'all' && link.dataset.solutionTopic !== topic; });
+    solutionOverview.href = filter.href;
+    solutionFilters.forEach((link) => link.toggleAttribute('data-active', link === filter));
+    solutionLinks.forEach((link) => { link.hidden = link.dataset.solutionTopic !== topic; });
   }
 
-  function fitSolutionsMenu() {
-    solutionRail.hidden = !desktopSolutions.matches;
-    selectSolutions(solutionFilters[0]);
-  }
-
-  solutionFilters.forEach((button) => {
-    button.addEventListener('click', () => selectSolutions(button));
-    button.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse' && !solutionsMenu.querySelector('.solutions-links a:focus-visible')) selectSolutions(button);
+  solutionFilters.forEach((link) => {
+    link.addEventListener('focus', () => selectSolutions(link));
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && !solutionsMenu.querySelector('.solutions-panel-content a:focus-visible')) selectSolutions(link);
     });
   });
   solutionsMenu.addEventListener('toggle', () => {
     if (!solutionsMenu.open) selectSolutions(solutionFilters[0]);
   });
-  desktopSolutions.addEventListener('change', fitSolutionsMenu);
-  fitSolutionsMenu();
 }
 
 const revealObserver = new IntersectionObserver((entries) => {

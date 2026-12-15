@@ -1,0 +1,573 @@
+{
+  "title": "Microsoft business solutions for every stage of growth.",
+  "intro": "ExpertLinx is a Microsoft licensed partner. We implement and license Dynamics 365, host and protect your data on Azure, build with Power Platform and custom code, set up your office infrastructure, offer our own ExpenseLinx add-on, and implement Odoo ERP for smaller businesses and startups.",
+  "sections": [
+    {
+      "id": "dynamics-365",
+      "title": "Dynamics 365",
+      "intro": "As a Microsoft licensed partner, we implement and license Dynamics 365 so finance, operations, sales and service run on one connected platform.",
+      "tagline": "Microsoft business apps for finance, sales and service",
+      "items": [
+        {
+          "slug": "business-central",
+          "title": "Business Central",
+          "summary": "All-in-one ERP for finance, inventory and operations",
+          "intro": "Microsoft Dynamics 365 Business Central is a cloud ERP for small and mid-sized businesses. It brings finance, sales, purchasing, inventory, projects and service into one system that works with Microsoft 365, Teams and Power BI. ExpertLinx implements, licenses and supports it.",
+          "benefits": [
+            "One source of truth for finance and operations",
+            "Simpler month-end with fewer spreadsheets",
+            "Real-time visibility of stock, orders and cash"
+          ],
+          "included": "Financial management, Sales, Purchasing, Inventory and warehousing, Projects",
+          "audience": "Growing businesses moving off QuickBooks, Sage, spreadsheets, Dynamics GP or NAV"
+        },
+        {
+          "slug": "dynamics-365-sales",
+          "title": "Sales (CRM)",
+          "summary": "Leads, opportunities and pipeline in one place",
+          "intro": "Dynamics 365 Sales is Microsoft's CRM for managing leads, accounts, opportunities, quotes and forecasts. It works inside Outlook and Teams and can share data with Business Central, so sales and finance work from the same customers and products.",
+          "benefits": [
+            "One shared view of every customer",
+            "A pipeline managers can trust",
+            "Fewer missed follow-ups"
+          ],
+          "included": "Lead management, Opportunity management, Accounts and contacts, Quotes and orders, Forecasting",
+          "audience": "Sales teams tracking deals in spreadsheets or inboxes"
+        },
+        {
+          "slug": "customer-service",
+          "title": "Customer Service",
+          "summary": "Track, route and resolve every customer case",
+          "intro": "Dynamics 365 Customer Service helps teams capture, route and resolve customer requests in one place. Every case has an owner, a status and a full history, across email, phone and self-service portals.",
+          "benefits": [
+            "No more lost requests",
+            "Clear ownership of every case",
+            "Response targets you can track"
+          ],
+          "included": "Case management, Queues and routing, Service levels, Knowledge management, Customer portal",
+          "audience": "Teams handling requests through shared inboxes and phone"
+        },
+        {
+          "slug": "microsoft-licensing",
+          "title": "Microsoft Licensing",
+          "summary": "The right licences for every role",
+          "intro": "As a Microsoft licensed partner, ExpertLinx supplies and manages Dynamics 365, Microsoft 365, Power Platform and related licences. We help you buy the right licence for each role and keep your subscriptions right as your team changes.",
+          "benefits": [
+            "Licences matched to real roles",
+            "No paying for unused seats",
+            "Advice before every renewal"
+          ],
+          "included": "Licence review, Role-based planning, Licence supply, Changes, Renewals",
+          "audience": "Businesses unsure what they're paying for"
+        }
+      ]
+    },
+    {
+      "id": "azure-cloud",
+      "title": "Azure & Cloud",
+      "intro": "We host your systems on Microsoft Azure, move your data safely from old systems, connect your applications and protect them with Microsoft security tools.",
+      "tagline": "Host, move, connect and protect your business data",
+      "items": [
+        {
+          "slug": "azure-cloud-hosting",
+          "title": "Azure Cloud Hosting",
+          "summary": "Secure, scalable hosting for apps and data",
+          "intro": "Microsoft Azure is Microsoft's cloud platform. ExpertLinx hosts your applications, databases and file servers on Azure, set up securely, sized for what you need and managed for you if you want.",
+          "benefits": [
+            "No server room to maintain",
+            "Pay as you grow",
+            "Tested backups and recovery"
+          ],
+          "included": "Environment design, Migration, Virtual machines and apps, Backup and recovery, Monitoring",
+          "audience": "Businesses moving servers out of the office"
+        },
+        {
+          "slug": "data-migration",
+          "title": "Data Migration",
+          "summary": "Validated moves from your old systems",
+          "intro": "Data migration moves your business data from old systems into new ones, such as Business Central, Dynamics 365, Odoo or Azure. ExpertLinx maps, cleans and loads your data in validated runs, with your sign-off before each run moves forward.",
+          "benefits": [
+            "Numbers your team trusts",
+            "Problems found before go-live",
+            "A clean start in the new system"
+          ],
+          "included": "Assessment, Mapping, Cleansing, Validated runs, Reconciliation",
+          "audience": "Any ERP rollout or move off an old system"
+        },
+        {
+          "slug": "data-integration",
+          "title": "Data Integration",
+          "summary": "Connect your ERP, CRM and other apps",
+          "intro": "Data integration connects your systems so information flows between them automatically. ExpertLinx links Business Central, Dynamics 365, ExpenseLinx and your other applications, so data is entered once and shared.",
+          "benefits": [
+            "No re-keying",
+            "Fewer errors",
+            "Faster processes"
+          ],
+          "included": "Integration design, APIs, Workflow automation, Error handling, Monitoring",
+          "audience": "Teams copying data between systems"
+        },
+        {
+          "slug": "security-tools",
+          "title": "Security Tools",
+          "summary": "Protect identities, devices and data",
+          "intro": "Microsoft provides strong security tools across Microsoft 365, Entra ID, Intune and Defender. ExpertLinx reviews what you already have, switches on the protections that matter and helps you keep them in place.",
+          "benefits": [
+            "Common attacks blocked by default",
+            "Protected sign-ins",
+            "Safer email"
+          ],
+          "included": "Security review, Identity protection, Email protection, Device protection, Data protection",
+          "audience": "Businesses without a dedicated security team"
+        }
+      ]
+    },
+    {
+      "id": "power-platform",
+      "title": "Power Platform",
+      "intro": "Power Platform lets you report on, build apps around and automate your business processes, without starting from scratch.",
+      "tagline": "Analyse, build and automate with low code",
+      "items": [
+        {
+          "slug": "power-bi",
+          "title": "Power BI Reporting",
+          "summary": "Live dashboards and reports for the numbers you run on",
+          "intro": "Microsoft Power BI turns business data into interactive dashboards and reports. ExpertLinx builds Power BI reporting on top of Business Central, Dynamics 365 and your other systems, so managers see current figures without waiting for spreadsheets.",
+          "benefits": [
+            "Current figures, not last month's export",
+            "One version of the numbers",
+            "Less time compiling reports"
+          ],
+          "included": "KPI workshop, Data modelling, Financial reporting, Operational dashboards, Scheduled refresh",
+          "audience": "Teams that wait on spreadsheets for key figures"
+        },
+        {
+          "slug": "power-apps",
+          "title": "Power Apps",
+          "summary": "Web and mobile business apps with minimal code",
+          "intro": "Microsoft Power Apps lets businesses build web and mobile apps with minimal code. ExpertLinx builds practical apps that replace spreadsheets, paper forms and email chains, connected to Microsoft 365, Dataverse and your business systems.",
+          "benefits": [
+            "Less paperwork",
+            "Data entered once",
+            "Works on desktop and mobile"
+          ],
+          "included": "Canvas apps, Model-driven apps, Data connections, Approvals, Mobile access",
+          "audience": "Processes run on spreadsheets, paper or email"
+        },
+        {
+          "slug": "power-automate",
+          "title": "Power Automate",
+          "summary": "Automate approvals, alerts and data entry",
+          "intro": "Microsoft Power Automate automates repetitive tasks across your apps. ExpertLinx builds flows for approvals, reminders, document handling and data entry, so work moves without someone pushing it along.",
+          "benefits": [
+            "Time back for your team",
+            "Faster approvals",
+            "Fewer manual errors"
+          ],
+          "included": "Approval flows, Notifications, Document flows, Data flows, Scheduled flows",
+          "audience": "Repetitive tasks that eat into your team's day"
+        },
+        {
+          "slug": "dataverse",
+          "title": "Dataverse",
+          "summary": "A secure data platform for business apps",
+          "intro": "Microsoft Dataverse is the secure data platform behind Power Apps and Dynamics 365 customer apps. ExpertLinx designs your Dataverse environments, tables and security so your apps share reliable, well-protected data.",
+          "benefits": [
+            "One trusted data store",
+            "Secure by design",
+            "Controlled changes"
+          ],
+          "included": "Environment strategy, Data model, Security roles, Data import, Deployment",
+          "audience": "Businesses building on Power Platform or Dynamics 365"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "Office Infrastructure",
+      "intro": "We set up and look after the office infrastructure your people use every day: Microsoft 365, Windows devices, employee sign-in and administration and HR systems.",
+      "tagline": "Office infrastructure and everyday IT for every employee",
+      "items": [
+        {
+          "slug": "microsoft-365",
+          "title": "Microsoft 365",
+          "summary": "Email, Teams, SharePoint and OneDrive set up right",
+          "intro": "Microsoft 365 (formerly Office 365) gives your team email, Teams, SharePoint, OneDrive and the Office apps. ExpertLinx sets it up properly, migrates your email and files and looks after day-to-day administration.",
+          "benefits": [
+            "Work from anywhere",
+            "Organised, shared files",
+            "Secure collaboration"
+          ],
+          "included": "Tenant setup, Email, Teams, SharePoint, OneDrive",
+          "audience": "New businesses and teams outgrowing an ad-hoc setup"
+        },
+        {
+          "slug": "windows-devices",
+          "title": "Windows & Devices",
+          "summary": "Laptops set up, secured and managed",
+          "intro": "Windows device management keeps your company laptops and desktops set up, secured and up to date. ExpertLinx uses Microsoft Intune and Entra ID to manage devices centrally, wherever people work.",
+          "benefits": [
+            "New starters ready on day one",
+            "Consistent security",
+            "Remote lock and wipe"
+          ],
+          "included": "Enrolment, Security policies, App deployment, Update management, Lost devices",
+          "audience": "Businesses setting up laptops by hand"
+        },
+        {
+          "slug": "entra-id",
+          "title": "Employee ID (Entra)",
+          "summary": "One secure sign-in for every employee",
+          "intro": "Microsoft Entra ID (formerly Azure Active Directory) is Microsoft's identity service. ExpertLinx uses it to give every employee one secure sign-in for Microsoft 365, Dynamics 365 and your other business apps.",
+          "benefits": [
+            "One identity per employee",
+            "Stronger sign-in security",
+            "Leavers lose access on time"
+          ],
+          "included": "Identity setup, Multi-factor authentication, Single sign-on, Conditional access, Joiners and leavers",
+          "audience": "Teams juggling many passwords and accounts"
+        },
+        {
+          "slug": "admin-hrm",
+          "title": "Administration & HRM",
+          "summary": "Employee records, onboarding and admin in one place",
+          "intro": "Administration and HRM systems keep employee records, onboarding and day-to-day admin organised. ExpertLinx sets them up and connects them with Microsoft 365 and Entra ID, so joiners and leavers are handled consistently.",
+          "benefits": [
+            "Organised employee records",
+            "Smoother onboarding",
+            "Clear leave tracking"
+          ],
+          "included": "Requirements review, Employee records, Onboarding and offboarding, Leave and requests, Access control",
+          "audience": "Businesses managing HR on spreadsheets and email"
+        }
+      ]
+    },
+    {
+      "id": "custom-apps",
+      "title": "Custom Web & Mobile Apps",
+      "intro": "When off-the-shelf software doesn't fit, we design and build web apps, mobile apps and portals, and support them after launch.",
+      "tagline": "Applications built around how your business works",
+      "items": [
+        {
+          "slug": "web-applications",
+          "title": "Web Applications",
+          "summary": "Browser-based apps for your team or customers",
+          "intro": "Custom web applications are browser-based tools built around your processes. When off-the-shelf software doesn't fit, ExpertLinx designs, builds and hosts web apps on Azure, and supports them after launch.",
+          "benefits": [
+            "Software built around your process",
+            "Visible progress every sprint",
+            "Secure Microsoft sign-in"
+          ],
+          "included": "Discovery, UX design, Development, Integrations, Hosting",
+          "audience": "Processes no standard product handles well"
+        },
+        {
+          "slug": "mobile-applications",
+          "title": "Mobile Applications",
+          "summary": "Apps for phones and tablets",
+          "intro": "Custom mobile applications put the right information in your team's or customers' hands. ExpertLinx designs and builds apps for phones and tablets, connected to the systems you already run.",
+          "benefits": [
+            "Work from anywhere",
+            "Up-to-date data in the field",
+            "Fewer paper forms"
+          ],
+          "included": "Discovery, App design, Development, Back-end connections, App store release",
+          "audience": "Field teams, customers on the move and mobile workflows"
+        },
+        {
+          "slug": "customer-portals",
+          "title": "Customer Portals",
+          "summary": "Self-service for customers and partners",
+          "intro": "Customer and partner portals give people outside your business a secure place to log in, place orders, raise requests and see their documents. ExpertLinx builds portals connected to your ERP and CRM.",
+          "benefits": [
+            "Fewer routine calls",
+            "Complete requests first time",
+            "Documents available on demand"
+          ],
+          "included": "Discovery, Secure sign-in, Self-service, System connections, Branding",
+          "audience": "Businesses answering the same customer questions every day"
+        }
+      ]
+    },
+    {
+      "id": "add-ons",
+      "title": "Add-ons",
+      "intro": "ExpenseLinx is the expense management system we designed, built and run. Use it on its own, or as an add-on that syncs both ways with your accounting system.",
+      "tagline": "ExpenseLinx: our own add-on for expenses and approvals",
+      "items": [
+        {
+          "slug": "expenselinx",
+          "title": "ExpenseLinx",
+          "summary": "Expense requests, approvals, budgets and GL mapping",
+          "intro": "ExpenseLinx is the expense management system we designed, built and run at ExpertLinx. It handles the full expense cycle, from request and approval to payment, budget tracking and GL coding, on its own or connected to your ERP.",
+          "benefits": [
+            "Faster approvals",
+            "Spend visible against budget",
+            "Consistent GL coding"
+          ],
+          "included": "Expense requests, Approvals, Pending payments, Budgets, Vendors",
+          "audience": "Businesses managing expenses by email and spreadsheet"
+        },
+        {
+          "slug": "expenselinx-business-central",
+          "title": "ExpenseLinx for Business Central",
+          "summary": "Two-way sync with Dynamics 365 Business Central",
+          "intro": "ExpenseLinx for Business Central connects our expense management system to Dynamics 365 Business Central. Approved expenses, vendors, GL accounts and dimensions flow between the two, so finance stops re-typing expense claims.",
+          "benefits": [
+            "No re-typing of expense claims",
+            "Correct accounts and dimensions",
+            "Matching vendor records"
+          ],
+          "included": "Connection, Master data sync, Expense posting, Project coding, Error handling",
+          "audience": "Business Central users still processing expenses by hand"
+        },
+        {
+          "slug": "expenselinx-quickbooks",
+          "title": "ExpenseLinx for QuickBooks",
+          "summary": "Expense approvals that sync with QuickBooks",
+          "intro": "ExpenseLinx for QuickBooks adds proper expense approvals and budget control to QuickBooks. Approved expenses and vendors sync straight into your books, so your team keeps using QuickBooks as normal.",
+          "benefits": [
+            "Approvals QuickBooks doesn't have",
+            "Receipts attached to every claim",
+            "Live budget tracking"
+          ],
+          "included": "Connection, Account mapping, Vendor sync, Expense sync, Budgets",
+          "audience": "Small and growing businesses on QuickBooks"
+        },
+        {
+          "slug": "expenselinx-acumatica",
+          "title": "ExpenseLinx for Acumatica",
+          "summary": "Expense management connected to Acumatica",
+          "intro": "ExpenseLinx for Acumatica connects our expense management system to Acumatica. Expense requests, approvals and GL coding flow into your ERP automatically, with a clear record of who approved what.",
+          "benefits": [
+            "Simple approvals for staff",
+            "Automatic GL coding",
+            "No re-entry into Acumatica"
+          ],
+          "included": "Connection, Master data sync, Expense sync, Coding rules, Error handling",
+          "audience": "Acumatica users who want simpler expense approvals"
+        }
+      ]
+    },
+    {
+      "id": "odoo-erp",
+      "title": "Odoo ERP",
+      "intro": "For smaller businesses and startups, ExpertLinx provides Odoo ERP with complete implementation and licensing, so you get a working system, not just a subscription.",
+      "tagline": "Affordable, fully implemented ERP for startups and small businesses",
+      "items": [
+        {
+          "slug": "odoo-implementation",
+          "title": "Odoo Implementation",
+          "summary": "Odoo set up around how your business works",
+          "intro": "Odoo is an all-in-one business application suite covering accounting, sales, purchasing, inventory and more. ExpertLinx provides complete Odoo implementation for startups and small businesses, so you get a working system set up around your processes, not just a subscription.",
+          "benefits": [
+            "One system for the whole business",
+            "Affordable for small teams",
+            "Set up around your processes"
+          ],
+          "included": "Process review, Configuration, Data import, Testing, Training",
+          "audience": "Startups and small businesses outgrowing spreadsheets and basic tools"
+        },
+        {
+          "slug": "odoo-licensing",
+          "title": "Odoo Licensing",
+          "summary": "The right Odoo plan and apps, supplied by us",
+          "intro": "ExpertLinx supplies Odoo licences as part of a complete service. We help you choose the right Odoo plan and apps for your team, set them up and handle changes and renewals.",
+          "benefits": [
+            "The right plan from the start",
+            "No paying for unused users",
+            "Renewals handled"
+          ],
+          "included": "Needs review, Plan selection, Licence supply, User changes, Renewals",
+          "audience": "Businesses starting with or expanding Odoo"
+        },
+        {
+          "slug": "odoo-accounting",
+          "title": "Odoo Accounting",
+          "summary": "Books, invoices and payments in one place",
+          "intro": "Odoo Accounting keeps your books, invoices, payments and bank reconciliation in one simple system. ExpertLinx sets it up for your business, imports your balances and trains your team.",
+          "benefits": [
+            "Professional invoices",
+            "Faster reconciliation",
+            "Clear view of cash"
+          ],
+          "included": "Chart of accounts, Invoicing, Bills and payments, Bank reconciliation, Opening balances",
+          "audience": "Small businesses moving off spreadsheets or entry-level tools"
+        },
+        {
+          "slug": "odoo-inventory-sales",
+          "title": "Odoo Sales & Inventory",
+          "summary": "Quotes, orders, purchasing and stock",
+          "intro": "Odoo Sales, Purchase and Inventory manage the flow from quote to delivery and from purchase order to stock. ExpertLinx sets them up so orders, stock and accounting stay connected.",
+          "benefits": [
+            "Accurate stock levels",
+            "Faster quote to invoice",
+            "Fewer stock-outs"
+          ],
+          "included": "Products, Sales, Purchasing, Inventory, Reordering",
+          "audience": "Businesses selling and stocking physical products"
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "slug": "cloud-vs-on-premise-erp",
+      "title": "Cloud vs on-premise ERP: which is right for you?",
+      "intro": "Most growing businesses now choose a cloud ERP. Here's how to decide, in plain terms.",
+      "blocks": [
+        {
+          "kind": "h2",
+          "text": "What's the difference?"
+        },
+        {
+          "kind": "p",
+          "text": "An on-premise ERP runs on servers you own and maintain. A cloud ERP, such as Business Central online or Odoo Online, runs in the provider's data centres and you sign in through a browser."
+        },
+        {
+          "kind": "h2",
+          "text": "Why most businesses choose cloud"
+        },
+        {
+          "kind": "p",
+          "text": "There are no servers to buy or patch, updates arrive automatically, and your team can work from anywhere. Costs are a predictable monthly subscription rather than a large upfront purchase."
+        },
+        {
+          "kind": "h2",
+          "text": "When on-premise still makes sense"
+        },
+        {
+          "kind": "p",
+          "text": "Some businesses have strict data-location rules, unreliable internet or heavy customisations that are hard to move. In those cases a hosted or on-premise setup can be the right call."
+        },
+        {
+          "kind": "h2",
+          "text": "How we help you decide"
+        },
+        {
+          "kind": "p",
+          "text": "We look at your processes, data, integrations and budget during Discovery and recommend the option that fits, including Azure hosting if you need it."
+        }
+      ]
+    },
+    {
+      "slug": "why-choose-business-central",
+      "title": "Why choose Dynamics 365 Business Central?",
+      "intro": "Business Central brings finance, sales, purchasing, inventory and projects into one Microsoft cloud ERP. Here's when it fits.",
+      "blocks": [
+        {
+          "kind": "h2",
+          "text": "One system for the whole business"
+        },
+        {
+          "kind": "p",
+          "text": "Finance and operations work from the same data, so there's no reconciling separate spreadsheets or systems at month-end."
+        },
+        {
+          "kind": "h2",
+          "text": "Works with the Microsoft tools you already use"
+        },
+        {
+          "kind": "p",
+          "text": "Business Central connects with Outlook, Teams, Excel and Power BI, so people can work in familiar tools."
+        },
+        {
+          "kind": "h2",
+          "text": "Grows with you"
+        },
+        {
+          "kind": "p",
+          "text": "You can add users, companies, currencies and modules as you grow, without changing systems."
+        },
+        {
+          "kind": "h2",
+          "text": "Is it right for you?"
+        },
+        {
+          "kind": "p",
+          "text": "It suits businesses that have outgrown entry-level accounting software or older systems. If you're a startup with simpler needs, Odoo may be a better first step, and we'll tell you so."
+        }
+      ]
+    },
+    {
+      "slug": "business-central-vs-odoo",
+      "title": "Business Central or Odoo: which ERP fits your business?",
+      "intro": "We implement both, so we can give you an honest comparison.",
+      "blocks": [
+        {
+          "kind": "h2",
+          "text": "Odoo: affordable and quick to start"
+        },
+        {
+          "kind": "p",
+          "text": "Odoo suits startups and small businesses that want accounting, sales and inventory in one place at a modest cost. You can start with a few apps and add more later."
+        },
+        {
+          "kind": "h2",
+          "text": "Business Central: built for growing complexity"
+        },
+        {
+          "kind": "p",
+          "text": "Business Central suits businesses with more complex finance, multiple companies or currencies, project accounting, or a need to work closely with Microsoft 365 and Dynamics 365 CRM."
+        },
+        {
+          "kind": "h2",
+          "text": "Questions to ask yourself"
+        },
+        {
+          "kind": "p",
+          "text": "How complex is your finance? How many users and companies do you have? Which systems must it connect to? What's your budget for licences and implementation?"
+        },
+        {
+          "kind": "h2",
+          "text": "Our approach"
+        },
+        {
+          "kind": "p",
+          "text": "We recommend the option that fits your needs and budget. If you start on Odoo and outgrow it, we can help you move to Business Central later."
+        }
+      ]
+    },
+    {
+      "slug": "moving-off-quickbooks",
+      "title": "Moving off QuickBooks: when is it time?",
+      "intro": "QuickBooks is a great start. These are the signs you're ready for a full ERP.",
+      "blocks": [
+        {
+          "kind": "h2",
+          "text": "Signs you've outgrown it"
+        },
+        {
+          "kind": "p",
+          "text": "You run inventory or projects in spreadsheets, month-end takes longer each time, you need multiple companies or currencies, or several people need access at once."
+        },
+        {
+          "kind": "h2",
+          "text": "Your options"
+        },
+        {
+          "kind": "p",
+          "text": "Business Central suits businesses with more complex finance and operations. Odoo suits smaller businesses that want an affordable, all-in-one system."
+        },
+        {
+          "kind": "h2",
+          "text": "What moves across"
+        },
+        {
+          "kind": "p",
+          "text": "We migrate your customers, vendors, items and opening balances, and agree with you how much history to bring. Every migration run is validated and signed off by you."
+        },
+        {
+          "kind": "h2",
+          "text": "A gentler option"
+        },
+        {
+          "kind": "p",
+          "text": "If you're not ready to switch, ExpenseLinx can add approvals and budget control to QuickBooks today, and move with you to Business Central later."
+        }
+      ]
+    }
+  ],
+  "closingTitle": "Not sure where to start?",
+  "closingText": "A free consultation with a specialist, not a salesperson. Tell us what's slowing you down and we'll suggest a practical first step."
+}
