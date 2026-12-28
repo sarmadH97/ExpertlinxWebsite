@@ -3,7 +3,6 @@ const menuButton = document.querySelector('.menu-button');
 const progressBar = document.querySelector('.scroll-progress span');
 const heroMedia = document.querySelector('.hero-media');
 const parallaxPanel = document.querySelector('[data-parallax]');
-const processPhoto = document.querySelector('.process-photo');
 const outcomePhoto = document.querySelector('.outcome-photo img');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ecosystemMotion = document.querySelector('.ecosystem-motion');
@@ -135,7 +134,7 @@ const updateScrollEffects = () => {
   if (!reduceMotion) {
     if (heroMedia) heroMedia.style.transform = `scale(1.01) translate3d(0, ${Math.min(scrollY * 0.055, 58)}px, 0)`;
     if (parallaxPanel && scrollY < 1150) parallaxPanel.style.transform = `translate3d(0, ${Math.min(scrollY * 0.085, 92)}px, 0)`;
-    [processPhoto, outcomePhoto].forEach((photo) => {
+    [outcomePhoto].forEach((photo) => {
       if (!photo) return;
       const rect = photo.getBoundingClientRect();
       const offset = Math.max(-10, Math.min(10, ((rect.top + rect.height / 2) - innerHeight / 2) / innerHeight * -12));
@@ -154,138 +153,240 @@ const processSteps = [
   {
     title: "Discovery",
     summary: "Scope, gaps and integrations confirmed before build begins.",
-    focus: "Plan",
-    points: [["Scope", "What the project needs to deliver"], ["Gaps", "What needs to change"], ["Integrations", "Which systems need to connect"]],
-    colors: ["#95d3de","#d5e3e0","#f2d29d"]
+    image: "expertlinx-stage-discovery.webp",
+    points: [["Scope", "What the project needs to deliver"], ["Gaps", "What needs to change"], ["Integrations", "Which systems need to connect"]]
   },
   {
     title: "Solution Design",
     summary: "Full solution blueprint signed by you before build begins.",
-    focus: "Plan",
-    points: [["Blueprint", "How the solution will work"], ["Review", "Walk through the design together"], ["Sign-off", "Approve the design before build"]],
-    colors: ["#b8d2ef","#d9d9f1","#e8cbed"]
+    image: "expertlinx-stage-design.webp",
+    points: [["Blueprint", "How the solution will work"], ["Review", "Walk through the design together"], ["Sign-off", "Approve the design before build"]]
   },
   {
     title: "Build and Configure",
     summary: "Sprint-by-sprint delivery, with your sign-off at every sprint.",
-    focus: "Build",
-    points: [["Configure", "Build around the approved blueprint"], ["Review", "See progress at the end of each sprint"], ["Sign-off", "Approve each sprint before moving on"]],
-    colors: ["#c9dfbb","#dce9d1","#f0d6a6"]
+    image: "expertlinx-stage-build.webp",
+    points: [["Configure", "Build around the approved blueprint"], ["Review", "See progress at the end of each sprint"], ["Sign-off", "Approve each sprint before moving on"]]
   },
   {
     title: "Data Migration",
     summary: "Minimum four validated runs. You sign off before each run advances.",
-    focus: "Build",
-    points: [["Runs", "At least four migration runs"], ["Validation", "Check the results of each run"], ["Sign-off", "Approve before the next run"]],
-    colors: ["#a6ddd3","#d5ece6","#d7e9a8"]
+    image: "expertlinx-stage-migration.webp",
+    points: [["Runs", "At least four migration runs"], ["Validation", "Check the results of each run"], ["Sign-off", "Approve before the next run"]]
   },
   {
     title: "Testing and UAT",
     summary: "Three-layer testing built from your actual business processes, not a demo.",
-    focus: "Build",
-    points: [["Coverage", "Three layers of testing"], ["Scenarios", "Use your real business processes"], ["Acceptance", "Review the results before launch"]],
-    colors: ["#95d3de","#d5e3e0","#f2d29d"]
+    image: "expertlinx-stage-testing.webp",
+    points: [["Coverage", "Three layers of testing"], ["Scenarios", "Use your real business processes"], ["Acceptance", "Review the results before launch"]]
   },
   {
     title: "Go-Live",
     summary: "Checklist-driven cutover, with a rollback plan ready before go-live is declared.",
-    focus: "Launch",
-    points: [["Checklist", "Confirm each cutover task"], ["Rollback", "Have a recovery plan ready"], ["Go-live", "Sign off before declaring launch"]],
-    colors: ["#b8d2ef","#d9d9f1","#e8cbed"]
+    image: "expertlinx-stage-go-live.webp",
+    points: [["Checklist", "Confirm each cutover task"], ["Rollback", "Have a recovery plan ready"], ["Go-live", "Sign off before declaring launch"]]
   },
   {
     title: "Hypercare",
     summary: "Close support for your team after go-live, then a planned handover to ongoing support.",
-    focus: "Launch",
-    points: [["Hypercare", "Support while your team settles in"], ["Handover", "Plan the move to ongoing support"], ["Continuity", "Know who to contact after launch"]],
-    colors: ["#a6ddd3","#d5ece6","#d7e9a8"]
+    image: "expertlinx-stage-hypercare.webp",
+    points: [["Hypercare", "Support while your team settles in"], ["Handover", "Plan the move to ongoing support"], ["Continuity", "Know who to contact after launch"]]
   }
 ];
 
-const processStage = document.querySelector('.process-stage');
-if (processStage) {
-  const processRail = processStage.querySelector('.process-rail');
-  const processButtons = [...processRail.querySelectorAll('button')];
-  const processVisual = processStage.querySelector('.process-visual');
-  const processInterval = 5500;
-  let activeProcessStep = 0;
-  let processTimer;
-  let processTransition;
-  let processInView = false;
-  let processHovered = false;
+const stageCarousel = document.querySelector('[data-stage-carousel]');
+if (stageCarousel) {
+  const arc = stageCarousel.querySelector('.stage-arc');
+  const details = stageCarousel.querySelector('.stage-details');
+  const controls = stageCarousel.querySelector('.stage-controls');
+  const dots = controls.querySelector('.stage-dots');
+  const play = controls.querySelector('[data-stage-play]');
+  const count = processSteps.length;
+  let active = 0;
+  let timer;
+  let inView = false;
+  let paused = reduceMotion;
 
-  function renderProcessStep(step, index) {
-    processStage.querySelector('.process-number').textContent = String(index + 1).padStart(2, '0');
-    processStage.querySelector('.current-step').textContent = String(index + 1).padStart(2, '0');
-    processStage.querySelector('.process-copy h3').textContent = step.title;
-    processStage.querySelector('.process-summary').textContent = step.summary;
-    processStage.querySelector('.insight-card strong').textContent = step.focus;
-    processStage.querySelectorAll('.process-points li').forEach((item, pointIndex) => {
-      item.querySelector('b').textContent = step.points[pointIndex][0];
-      item.querySelector('span').textContent = step.points[pointIndex][1];
+  const cards = processSteps.map((step, index) => {
+    const card = document.createElement('div');
+    card.className = 'stage-card';
+    const image = document.createElement('img');
+    image.src = '/legacy/assets/' + step.image;
+    image.alt = '';
+    image.loading = 'lazy';
+    const title = document.createElement('strong');
+    title.textContent = step.title;
+    card.append(image, title);
+    arc.append(card);
+
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', step.title);
+    dot.setAttribute('aria-controls', 'stage-details');
+    dot.addEventListener('click', () => selectStage(index, true));
+    dots.append(dot);
+    return { card, dot };
+  });
+
+  function selectStage(index, manual = false) {
+    active = (index + count) % count;
+    const step = processSteps[active];
+    cards.forEach(({ card, dot }, position) => {
+      const offset = (position - active + count + 3) % count - 3;
+      const distance = Math.abs(offset);
+      const previous = Number(card.dataset.offset);
+      card.classList.toggle('is-wrapping', Math.abs(previous - offset) > 3);
+      card.dataset.offset = String(offset);
+      card.style.setProperty('--card-offset', offset);
+      card.style.setProperty('--card-drop', distance ** 2);
+      card.style.setProperty('--card-scale', 1 - distance * .11);
+      card.style.setProperty('--card-opacity', distance > 2 ? 0 : 1 - distance * .24);
+      card.style.zIndex = String(count - distance);
+      dot.setAttribute('aria-pressed', String(distance === 0));
     });
-    processVisual.style.setProperty('--step-a', step.colors[0]);
-    processVisual.style.setProperty('--step-b', step.colors[1]);
-    processVisual.style.setProperty('--step-c', step.colors[2]);
-    processStage.classList.remove('is-switching');
+    details.querySelector('.stage-count span').textContent = String(active + 1).padStart(2, '0');
+    details.querySelector('h3').textContent = step.title;
+    details.querySelector('.stage-summary').textContent = step.summary;
+    details.querySelectorAll('.stage-points li').forEach((item, index) => {
+      item.querySelector('b').textContent = step.points[index][0];
+      item.querySelector('span').textContent = step.points[index][1];
+    });
+    if (manual) details.animate([{ opacity: .65 }, { opacity: 1 }], { duration: reduceMotion ? 0 : 280 });
+    scheduleStage();
   }
 
-  function setProcessStep(index) {
-    const step = processSteps[index];
-    if (!step || index === activeProcessStep) return;
-    activeProcessStep = index;
-    processRail.style.setProperty('--process-progress', index / (processButtons.length - 1));
-    processButtons.forEach((button, buttonIndex) => {
-      const selected = buttonIndex === index;
-      button.classList.toggle('active', selected);
-      button.classList.toggle('is-passed', buttonIndex < index);
-      button.setAttribute('aria-pressed', String(selected));
-    });
-    clearTimeout(processTransition);
-    if (reduceMotion) {
-      renderProcessStep(step, index);
-    } else {
-      processStage.classList.add('is-switching');
-      processTransition = setTimeout(() => renderProcessStep(step, index), 150);
+  function scheduleStage() {
+    clearTimeout(timer);
+    const focused = document.activeElement;
+    if (!paused && inView && !document.hidden && (focused === play || !stageCarousel.contains(focused))) {
+      timer = setTimeout(() => selectStage(active + 1), 5000);
     }
   }
 
-  function scheduleProcessStep() {
-    clearTimeout(processTimer);
-    if (reduceMotion || !processInView || processHovered || document.hidden || processRail.querySelector(':focus-visible')) return;
-    processTimer = setTimeout(() => {
-      setProcessStep((activeProcessStep + 1) % processSteps.length);
-      scheduleProcessStep();
-    }, processInterval);
+  function updateStagePlay() {
+    play.textContent = paused ? 'Play' : 'Pause';
+    play.setAttribute('aria-label', paused ? 'Play stage carousel' : 'Pause stage carousel');
+    play.setAttribute('aria-pressed', String(paused));
+    scheduleStage();
   }
 
-  processButtons.forEach((button, index) => {
-    button.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') setProcessStep(index);
-    });
-    button.addEventListener('click', () => {
-      setProcessStep(index);
-      scheduleProcessStep();
-    });
-  });
-  processRail.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    processHovered = true;
-    scheduleProcessStep();
-  });
-  processRail.addEventListener('pointerleave', () => {
-    processHovered = false;
-    scheduleProcessStep();
-  });
-  processRail.addEventListener('focusin', scheduleProcessStep);
-  processRail.addEventListener('focusout', () => queueMicrotask(scheduleProcessStep));
-  document.addEventListener('visibilitychange', scheduleProcessStep);
+  controls.querySelector('[data-stage-previous]').addEventListener('click', () => selectStage(active - 1, true));
+  controls.querySelector('[data-stage-next]').addEventListener('click', () => selectStage(active + 1, true));
+  play.addEventListener('click', () => { paused = !paused; updateStagePlay(); });
+  play.hidden = reduceMotion;
+  stageCarousel.addEventListener('focusin', scheduleStage);
+  stageCarousel.addEventListener('focusout', () => queueMicrotask(scheduleStage));
+  document.addEventListener('visibilitychange', scheduleStage);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .25;
+    scheduleStage();
+  }, { threshold: .25 }).observe(arc);
+  selectStage(0);
+  updateStagePlay();
+  arc.hidden = false;
+  controls.hidden = false;
+}
 
-  const processObserver = new IntersectionObserver(([entry]) => {
-    processInView = entry.intersectionRatio >= 0.35;
-    scheduleProcessStep();
-  }, { threshold: 0.35 });
-  processObserver.observe(processStage);
+const clientCarousel = document.querySelector('[data-client-carousel]');
+if (clientCarousel) {
+  const track = clientCarousel.querySelector('.client-carousel-track');
+  const cards = [...track.children];
+  const controls = clientCarousel.querySelector('.carousel-controls');
+  const play = controls.querySelector('[data-client-play]');
+  let paused = reduceMotion;
+  let inView = false;
+  let held = false;
+  let frame;
+  let lastTime;
+  let position = 0;
+  let loopWidth = 0;
+
+  if (!reduceMotion) {
+    cards.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.setAttribute('aria-hidden', 'true');
+      track.append(clone);
+    });
+    const firstClone = track.children[cards.length];
+    new ResizeObserver(() => {
+      loopWidth = firstClone.offsetLeft - cards[0].offsetLeft;
+      position = track.scrollLeft;
+    }).observe(track);
+  }
+
+  function advanceClients(time) {
+    const elapsed = lastTime ? Math.min(time - lastTime, 50) : 0;
+    lastTime = time;
+    if (loopWidth > 0) {
+      position = (position + elapsed * .024) % loopWidth;
+      track.scrollLeft = position;
+    }
+    frame = requestAnimationFrame(advanceClients);
+  }
+
+  function syncClientMotion() {
+    cancelAnimationFrame(frame);
+    lastTime = undefined;
+    position = track.scrollLeft;
+    if (!paused && !held && inView && !document.hidden && !track.matches(':focus-within')) {
+      frame = requestAnimationFrame(advanceClients);
+    }
+  }
+
+  function updateClientPlay() {
+    play.textContent = paused ? 'Play' : 'Pause';
+    play.setAttribute('aria-label', paused ? 'Play client carousel' : 'Pause client carousel');
+    play.setAttribute('aria-pressed', String(paused));
+    syncClientMotion();
+  }
+
+  function stepClient(direction) {
+    paused = true;
+    updateClientPlay();
+    const stride = cards[1].offsetLeft - cards[0].offsetLeft;
+    if (loopWidth > 0 && track.scrollLeft >= loopWidth) track.scrollLeft -= loopWidth;
+    const end = track.scrollWidth - track.clientWidth;
+    let next = track.scrollLeft + direction * stride;
+    if (next < -1) next = loopWidth ? loopWidth - stride : end;
+    if (next > end + 1) next = 0;
+    track.scrollTo({ left: next, behavior: reduceMotion ? 'instant' : 'smooth' });
+  }
+
+  function showLinkedClient() {
+    const card = cards.find(({ id }) => location.hash === '#' + id);
+    if (!card) return;
+    paused = true;
+    updateClientPlay();
+    track.scrollLeft = card.offsetLeft - cards[0].offsetLeft;
+  }
+
+  controls.querySelector('[data-client-previous]').addEventListener('click', () => stepClient(-1));
+  controls.querySelector('[data-client-next]').addEventListener('click', () => stepClient(1));
+  play.addEventListener('click', () => { paused = !paused; updateClientPlay(); });
+  play.hidden = reduceMotion;
+  track.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    held = true;
+    syncClientMotion();
+  });
+  track.addEventListener('pointerleave', () => { held = false; syncClientMotion(); });
+  track.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse') return;
+    paused = true;
+    updateClientPlay();
+  }, { passive: true });
+  track.addEventListener('focusin', syncClientMotion);
+  track.addEventListener('focusout', () => queueMicrotask(syncClientMotion));
+  window.addEventListener('hashchange', showLinkedClient);
+  document.addEventListener('visibilitychange', syncClientMotion);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncClientMotion();
+  }).observe(track);
+  showLinkedClient();
+  updateClientPlay();
+  controls.hidden = false;
 }
 
 const capabilityIndex = document.querySelector('[data-capability-index]');
@@ -301,7 +402,6 @@ function setCapability(index) {
   serviceRows.forEach((row, rowIndex) => {
     const active = rowIndex === activeCapability;
     row.classList.toggle('is-active', active);
-    row.querySelector('.service-trigger')?.setAttribute('aria-expanded', String(active));
   });
 }
 
@@ -316,12 +416,28 @@ function startCapabilityCycle() {
 }
 
 serviceRows.forEach((row, index) => {
-  const trigger = row.querySelector('.service-trigger');
-  trigger?.addEventListener('click', () => { setCapability(index); stopCapabilityCycle(); startCapabilityCycle(); });
-  row.addEventListener('pointerenter', () => { capabilityPaused = true; stopCapabilityCycle(); setCapability(index); });
-  row.addEventListener('pointerleave', () => { capabilityPaused = false; startCapabilityCycle(); });
-  trigger?.addEventListener('focus', () => { capabilityPaused = true; stopCapabilityCycle(); setCapability(index); });
-  trigger?.addEventListener('blur', () => { capabilityPaused = false; startCapabilityCycle(); });
+  const link = row.querySelector('.service-card-link');
+  row.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    capabilityPaused = true;
+    stopCapabilityCycle();
+    setCapability(index);
+  });
+  row.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    capabilityPaused = Boolean(capabilityIndex?.querySelector(':focus-visible'));
+    startCapabilityCycle();
+  });
+  link.addEventListener('focus', () => {
+    if (!link.matches(':focus-visible')) return;
+    capabilityPaused = true;
+    stopCapabilityCycle();
+    setCapability(index);
+  });
+  link.addEventListener('blur', () => {
+    capabilityPaused = Boolean(capabilityIndex?.matches(':hover'));
+    startCapabilityCycle();
+  });
 });
 
 if (capabilityIndex) {
@@ -342,7 +458,7 @@ if (guide && typeof guide.showModal === 'function') {
   const nextLink = guide.querySelector('[data-guide-link]');
   const recommendations = {
     azure: "Start with Data Integration, Management & Migration for Azure hosting and connected data.",
-    "microsoft-365": "Start with Office Infrastructure for Microsoft 365, devices and identity.",
+    "microsoft-365": "Start with Cloud Infrastructure and AI for Microsoft 365, identity and Copilot readiness.",
     "business-applications": "Start with Dynamics 365 Business Solutions & Licensing.",
     architecture: "Start with Custom Web & Mobile Applications.",
     odoo: "Start with Odoo ERP for Small Businesses & Startups.",
@@ -366,9 +482,8 @@ if (guide && typeof guide.showModal === 'function') {
     button.addEventListener('click', () => {
       const service = button.dataset.guideService;
       recommendation.textContent = recommendations[service];
-      const homePath = document.getElementById('capabilities') ? '' : '/';
-      nextLink.href = homePath + (service === 'unsure' ? '#contact' : '#service-' + service);
-      nextLink.textContent = service === 'unsure' ? 'Go to contact' : 'View recommended service';
+      nextLink.href = service === 'unsure' ? '#contact-form' : '/#service-' + service;
+      nextLink.textContent = service === 'unsure' ? 'Go to contact form' : 'View recommended service';
       choices.hidden = true;
       result.hidden = false;
       recommendation.focus();
@@ -411,28 +526,20 @@ document.querySelectorAll('[data-photo-stage]').forEach((stage) => {
   const revealArea = stage.querySelector('[data-reveal-area]');
   const photoWords = stage.querySelector('[data-photo-words]');
   if (!revealArea || !photoWords) return;
-  let stageRect;
   let wordsRect;
   let latestPoint;
   let motionFrame;
 
   const refreshGeometry = () => {
-    stageRect = stage.getBoundingClientRect();
     wordsRect = photoWords.getBoundingClientRect();
   };
 
   const renderReveal = () => {
-    if (!stageRect || !wordsRect || !latestPoint) return;
-    const stageX = Math.max(0, Math.min(stageRect.width, latestPoint.x - stageRect.left));
+    if (!wordsRect || !latestPoint) return;
     const revealX = Math.max(0, Math.min(wordsRect.width, latestPoint.x - wordsRect.left));
     const revealY = Math.max(0, Math.min(wordsRect.height, latestPoint.y - wordsRect.top));
     stage.style.setProperty('--reveal-x', `${revealX}px`);
     stage.style.setProperty('--reveal-y', `${revealY}px`);
-    const normalized = stageX / stageRect.width - .5;
-    stage.style.setProperty('--shift-a', `${normalized * 22}px`);
-    stage.style.setProperty('--shift-b', `${normalized * -28}px`);
-    stage.style.setProperty('--shift-c', `${normalized * 18}px`);
-    stage.style.setProperty('--shift-d', `${normalized * -24}px`);
     motionFrame = undefined;
   };
 

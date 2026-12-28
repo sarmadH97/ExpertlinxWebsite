@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import Script from "next/script";
+import ContactForm from "./company/contact/contact-form";
 
 export const dynamic = "force-static";
 
@@ -32,6 +33,9 @@ const bodyMatch = legacyDocument.match(/<body>([\s\S]*?)<\/body>/i);
 const bodyHtml = (bodyMatch?.[1] ?? "")
   .replace(/<script\s+src=["']script\.js(?:\?[^"']*)?["']><\/script>/i, "")
   .trim();
+const [beforeMain, mainAndFooter] = bodyHtml.split('<main id="main">');
+const [mainHtml, footerAndDialogs] = mainAndFooter.split("</main>");
+const homepageSections = mainHtml.replace(/<section class="section contact shell" id="contact">[\s\S]*?<\/section>/, "");
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -76,13 +80,29 @@ const structuredData = {
 export default function HomePage() {
   return (
     <>
+      <link rel="preload" href="/legacy/assets/expertlinx-firefly-clouds-poster.jpg?v=firefly-cloud-motion-4k" as="image" />
       <Script
         id="expertlinx-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
-      <script src="/legacy/script.js?v=mega-hover" defer />
+      <div dangerouslySetInnerHTML={{ __html: beforeMain }} />
+      <main id="main">
+        <div dangerouslySetInnerHTML={{ __html: homepageSections }} />
+        <section className="section contact shell" id="contact" aria-labelledby="home-contact-heading">
+          <div className="contact-card homepage-contact">
+            <div className="contact-pattern" aria-hidden="true" />
+            <div className="homepage-contact-intro">
+              <h2 id="home-contact-heading">Let’s plan your next step.</h2>
+              <p>Tell us what’s slowing your team down. We’ll talk through your goals and current systems in a free consultation.</p>
+              <a href="mailto:sales@expertlinx.com">sales@expertlinx.com</a>
+            </div>
+            <ContactForm compact formId={process.env.FORMSPREE_FORM_ID} />
+          </div>
+        </section>
+      </main>
+      <div dangerouslySetInnerHTML={{ __html: footerAndDialogs }} />
+      <script src="/legacy/script.js?v=service-links" defer />
     </>
   );
 }

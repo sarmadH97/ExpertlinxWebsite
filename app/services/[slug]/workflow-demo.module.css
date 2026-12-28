@@ -19,11 +19,11 @@
   font-size: .77rem;
   font-weight: 730;
 }
-.stages li[aria-current] { border-color: var(--service-color-keyline); background: var(--service-color-surface); color: var(--service-color-ink); }
+.stages li[aria-current] { border-color: var(--service-color-keyline); background: var(--service-color-surface); color: var(--ink); }
 .stages li[data-complete="true"] { border-color: var(--service-color-keyline); background: var(--service-color-aqua); color: var(--service-color-accent); }
 .stages img { object-fit: contain; }
 .result { margin-block: 12px; }
-.record { padding: clamp(12px, 2vw, 21px); border-radius: 12px; background: var(--service-color-paper); color: var(--service-color-ink); }
+.record { padding: clamp(12px, 2vw, 21px); border-radius: 12px; background: var(--service-color-paper); color: var(--ink); }
 .recordTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-bottom: 8px; font-size: .78rem; }
 .recordTop strong { padding: 4px 8px; border-radius: 99px; background: var(--service-color-aqua); color: var(--service-color-accent); }
 .record dl { margin: 12px 0 0; font-size: .85rem; }
@@ -36,7 +36,7 @@
   border: 1px solid var(--service-color-keyline);
   border-radius: 9px;
   background: var(--service-color-aqua);
-  color: var(--service-color-ink);
+  color: var(--ink);
   font: inherit;
   font-weight: 750;
   cursor: pointer;

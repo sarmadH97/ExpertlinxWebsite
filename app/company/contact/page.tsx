@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CompanyPage from "../company-page";
+import CompanyPage, { CompanyPill } from "../company-page";
 import ContactForm from "./contact-form";
 import styles from "../company.module.css";
 
@@ -26,7 +26,7 @@ export default function ContactPage() {
     <CompanyPage route="contact" label="Contact" title="Talk to a specialist."
       intro="Tell us what’s slowing you down. A specialist will get back to you to arrange a call.">
       <div className={`shell ${styles.section} ${styles.contactGrid}`}>
-        <ContactForm />
+        <ContactForm formId={process.env.FORMSPREE_FORM_ID} />
         <aside className={styles.contactAside} aria-label="Contact details and next steps">
           <dl className={styles.contactDetails}>
             <div><dt>Email</dt><dd><a href="mailto:sales@expertlinx.com">sales@expertlinx.com</a></dd></div>
@@ -34,10 +34,14 @@ export default function ContactPage() {
             <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/expertlinx/">ExpertLinx on LinkedIn</a></dd></div>
             <div><dt>Location</dt><dd>Ontario, Canada</dd></div>
           </dl>
+          <button className={`pill pill-light ${styles.contactGuide}`} type="button" data-open-guide hidden>
+            <b aria-hidden="true">↗</b>Find the right fit
+          </button>
           <section className={styles.contactNext} aria-labelledby="next-steps">
             <h2 id="next-steps">What happens next</h2>
             <ol>{nextSteps.map(([title, text]) => <li key={title}><strong>{title}</strong><p>{text}</p></li>)}</ol>
           </section>
+          <div><CompanyPill href="/company/clients" light>Read our client stories</CompanyPill></div>
         </aside>
       </div>
       <section className={`shell ${styles.section} ${styles.split}`} aria-labelledby="contact-questions">

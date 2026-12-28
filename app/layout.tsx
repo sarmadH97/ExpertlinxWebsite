@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import TalkToUs from "./talk-to-us";
 import "./globals.css";
 
 const SITE_URL = "https://expertlinx.com";
@@ -80,10 +81,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en">
       <head>
-        <link rel="preload" href="/legacy/assets/expertlinx-landscape.png" as="image" />
-        <link rel="stylesheet" href="/legacy/styles.css?v=mega-hover" />
+        <link rel="stylesheet" href="/legacy/styles.css?v=firefly-cloud-motion-4k" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <TalkToUs />
+      </body>
     </html>
   );
 }

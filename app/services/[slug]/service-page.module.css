@@ -9,7 +9,7 @@
   --service-color-aqua-strong: var(--aqua-strong, #bcebea);
   --service-color-deep: #274653;
   --service-color-accent: #086668;
-  --service-color-muted: #455966;
+  --service-color-muted: var(--text-body);
   --service-color-on-dark-muted: #cae2e5;
   --service-color-strong-line: #61939b;
   --service-color-keyline: #bfd4d8;
@@ -36,7 +36,7 @@
 .page main :global(.pill) { padding: 10px 22px; font-size: .9375rem; }
 .page main :global(.pill-dark) { background: var(--service-color-accent); color: var(--service-color-white); }
 .page main :global(.pill-dark:hover) { background: var(--service-color-ink); }
-.page main :global(.pill-light) { border-color: var(--service-color-keyline); background: var(--service-color-white); color: var(--service-color-ink); }
+.page main :global(.pill-light) { border-color: var(--service-color-keyline); background: var(--service-color-white); color: var(--ink); }
 
 .hero {
   padding: clamp(116px, 11vw, 160px) 0 clamp(64px, 9vw, 130px);

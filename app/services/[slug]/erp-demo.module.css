@@ -12,7 +12,7 @@
 .integrationControl p, .pendingRecord { color: var(--demo-muted); }
 .recordButtons { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; border: 1px solid var(--demo-line); border-radius: 10px; }
 .recordButtons button, .action { min-height: 41px; border: 0; border-radius: 7px; padding: 7px 13px; color: var(--service-color-white); background: transparent; cursor: pointer; font: inherit; font-weight: 720; }
-.recordButtons button[aria-pressed="true"], .action { background: var(--service-color-aqua); color: var(--service-color-ink); }
+.recordButtons button[aria-pressed="true"], .action { background: var(--service-color-aqua); color: var(--ink); }
 .recordButtons button:not([aria-pressed="true"]):hover { background: var(--service-color-deep); }
 .integration button:focus-visible { outline: 2px solid var(--service-color-aqua); outline-offset: 3px; }
 .syncLayout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 27px; margin-top: 25px; }

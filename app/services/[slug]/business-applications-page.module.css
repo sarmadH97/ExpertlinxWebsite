@@ -1,5 +1,5 @@
 .page {
-  --apps-ink: var(--service-color-ink);
+  --apps-ink: var(--ink);
   --apps-muted: var(--service-color-muted);
   --apps-line: var(--service-color-keyline);
   color: var(--apps-ink);
@@ -21,7 +21,7 @@
 }
 .hero .lede { max-width: 51ch; margin-top: 22px; color: var(--apps-muted); font-size: clamp(1rem, 1.5vw, 1.18rem); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 23px; margin-top: 24px; }
-.actions > a:last-child { color: var(--service-color-ink); font-weight: 750; }
+.actions > a:last-child { color: var(--ink); font-weight: 750; }
 .heroFlow {
   display: grid;
   gap: 12px;
@@ -101,7 +101,7 @@
 .questions details:first-child { border-top: 1px solid var(--apps-line); }
 .questions summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 2px; list-style: none; font-weight: 750; cursor: pointer; }
 .questions summary::-webkit-details-marker { display: none; }
-.questions summary span { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--service-color-aqua); color: var(--service-color-ink); }
+.questions summary span { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--service-color-aqua); color: var(--ink); }
 .questions details[open] summary span { transform: rotate(45deg); }
 .questions details p { margin: 0 24px 17px 2px; color: var(--apps-muted); }
 .closing { padding-block: clamp(42px, 8vw, 110px); border-block: 1px solid var(--apps-line); background: radial-gradient(ellipse at 50% 100%, var(--service-color-aqua-strong), transparent 70%), var(--service-color-aqua); text-align: center; }

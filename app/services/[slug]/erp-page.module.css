@@ -1,4 +1,4 @@
-.page { --erp-ink: var(--service-color-ink); --erp-line: var(--service-color-keyline); --erp-muted: var(--service-color-muted); background: var(--service-color-paper); color: var(--erp-ink); }
+.page { --erp-ink: var(--ink); --erp-line: var(--service-color-keyline); --erp-muted: var(--service-color-muted); background: var(--service-color-paper); color: var(--erp-ink); }
 .hero {
   padding: clamp(120px, 11vw, 168px) 0 clamp(42px, 6vw, 75px);
   border-bottom: 1px solid var(--erp-line);

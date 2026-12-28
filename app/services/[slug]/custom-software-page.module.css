@@ -1,4 +1,4 @@
-.page { --studio-ink: var(--service-color-ink); --studio-muted: var(--service-color-muted); --studio-line: var(--service-color-keyline); --studio-accent: var(--service-color-accent); background: var(--service-color-paper); color: var(--studio-ink); }
+.page { --studio-ink: var(--ink); --studio-muted: var(--service-color-muted); --studio-line: var(--service-color-keyline); --studio-accent: var(--service-color-accent); background: var(--service-color-paper); color: var(--studio-ink); }
 .hero {
   padding: clamp(124px, 12vw, 180px) 0 clamp(46px, 7vw, 95px);
   background: radial-gradient(ellipse at 87% 18%, var(--service-color-aqua-strong), transparent 64%), var(--service-color-surface);
@@ -15,7 +15,7 @@
 .page .showcase h2 { font-size: clamp(1.22rem, 2.25vw, 1.85rem); letter-spacing: -.035em; text-wrap: initial; }
 .stageButtons, .filter { display: flex; flex-wrap: wrap; gap: 5px; }
 .stageButtons { margin-top: 14px; }
-.stageButtons button, .filter button { min-height: 36px; padding: 5px 11px; border: 1px solid var(--service-color-keyline); border-radius: 999px; background: var(--service-color-white); color: var(--service-color-ink); font: inherit; font-size: .82rem; font-weight: 710; cursor: pointer; }
+.stageButtons button, .filter button { min-height: 36px; padding: 5px 11px; border: 1px solid var(--service-color-keyline); border-radius: 999px; background: var(--service-color-white); color: var(--ink); font: inherit; font-size: .82rem; font-weight: 710; cursor: pointer; }
 .stageButtons button[aria-pressed="true"], .filter button[aria-pressed="true"] { border-color: var(--service-color-accent); background: var(--service-color-accent); color: var(--service-color-white); }
 .page .description { min-height: 2.8em; margin-top: 10px; color: var(--studio-muted); font-size: .89rem; }
 .workspace {
@@ -36,7 +36,7 @@
 .sketch li:nth-child(3) { margin-left: 12%; }
 .portal { display: grid; grid-template-columns: minmax(83px, 1fr) minmax(0, 3fr); min-height: 232px; font-size: .81rem; }
 .sidebar { display: grid; align-content: start; gap: 14px 11px; padding: 13px 10px; border-right: 1px solid var(--studio-line); background: var(--service-color-surface); color: var(--studio-muted); }
-.sidebar strong { color: var(--service-color-ink); }
+.sidebar strong { color: var(--ink); }
 .portalBody { min-width: 0; padding: 12px; }
 .portalHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; }
 .page .portalHeading h3 { font-size: .94rem; letter-spacing: -.02em; }

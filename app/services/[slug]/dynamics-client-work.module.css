@@ -110,7 +110,7 @@
   line-height: 1.32;
 }
 .migration > :first-child, .migration strong { padding: 10px; border: 1px solid var(--service-color-strong-line); border-radius: 9px; background: var(--service-color-ink); }
-.migration strong { display: flex; align-items: center; gap: 7px; color: var(--service-color-ink); background: var(--service-color-surface); }
+.migration strong { display: flex; align-items: center; gap: 7px; color: var(--ink); background: var(--service-color-surface); }
 .migration img { flex: 0 0 24px; }
 .scope { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .visual .scope li { padding: 4px 8px; border: 1px solid var(--service-color-strong-line); border-radius: 999px; color: var(--service-color-on-dark-muted); font-size: .75rem; line-height: 1.35; }

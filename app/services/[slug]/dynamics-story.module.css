@@ -1,5 +1,5 @@
 .story {
-  color: var(--service-color-ink);
+  color: var(--ink);
   background: var(--service-color-paper);
   border: 1px solid var(--service-color-strong-line);
   border-radius: 22px;
@@ -46,7 +46,7 @@
 .story .description p { color: var(--service-color-accent); max-width: 53ch; }
 .description, .record { animation: stage-in .32s ease-out both; }
 @keyframes stage-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-.record { background: var(--service-color-white); border: 1px solid var(--service-color-keyline); border-radius: 12px; color: var(--service-color-ink); overflow: hidden; }
+.record { background: var(--service-color-white); border: 1px solid var(--service-color-keyline); border-radius: 12px; color: var(--ink); overflow: hidden; }
 .recordHeader {
   display: flex;
   flex-wrap: wrap;

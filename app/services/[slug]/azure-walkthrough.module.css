@@ -35,11 +35,11 @@
 .chapters button { width: 100%; text-align: start; }
 .chapters button span { margin-inline-end: 4px; color: var(--service-color-on-dark-muted); font-size: .72rem; }
 .chapters button[aria-current], .controls button:last-child:not(:disabled) {
-  color: var(--service-color-ink);
+  color: var(--ink);
   background: var(--signal);
   border-color: var(--signal);
 }
-.chapters button[aria-current] span { color: var(--service-color-ink); }
+.chapters button[aria-current] span { color: var(--ink); }
 .panel button:focus-visible { outline: 2px solid var(--service-color-white); outline-offset: 3px; }
 .panel button:disabled { opacity: .5; cursor: default; }
 .panel button:not(:disabled):hover { border-color: var(--service-color-aqua); }

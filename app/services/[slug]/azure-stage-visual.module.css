@@ -1,5 +1,5 @@
 .visual {
-  --stage-ink: var(--service-color-ink);
+  --stage-ink: var(--ink);
   --stage-muted: var(--service-color-accent);
   --stage-line: var(--service-color-keyline);
   --stage-tile: var(--service-color-paper);

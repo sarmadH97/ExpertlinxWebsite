@@ -320,5 +320,26 @@ export const serviceSections = [
       "Issue reports with enough detail to act on",
       "Time for regular reviews"
     ]
-  }
+  },
+  {
+    id: "ai-services",
+    title: "AI services",
+    intro: "Prepare your data and permissions, roll out Copilot, and build AI agents or automations around the tasks your teams handle every day.",
+    action: "Talk about AI services",
+    audience: ["Businesses deciding where AI could help", "Teams already using Microsoft 365 or Dynamics 365", "Finance and operations teams processing invoices, receipts or forms"],
+    coverage: [
+      { title: "AI Readiness Assessment", text: "Review your workflows, data, permissions and licences to identify practical use cases and what needs fixing first." },
+      { title: "Microsoft 365 Copilot", text: "Check tenant readiness, clean up sharing and permissions, and plan a pilot with training for your team." },
+      { title: "Copilot in Dynamics 365 and Business Central", text: "Review the Copilot features available in your environment and configure the ones that fit your workflows." },
+      { title: "AI Agents with Copilot Studio", text: "Build assistants that use approved business content, with access checks, testing and guardrails." },
+      { title: "AI Document Automation", text: "Capture information from invoices, receipts and forms, with people reviewing exceptions before data moves into your systems." },
+    ],
+    steps: [
+      { title: "Choose a use case", text: "Pick a routine workflow and agree what a useful result would look like." },
+      { title: "Check readiness", text: "Review the data, access, licences and risks for that workflow." },
+      { title: "Plan a pilot", text: "Agree on a test group, who will review results and what’s needed before rollout." },
+    ],
+    deliverables: ["Prioritised AI use cases", "Readiness findings and access considerations", "A pilot or rollout plan"],
+    requirements: ["One example of a routine task", "The systems and licences you already use", "Input from the people who own the workflow and its data"],
+  },
 ];

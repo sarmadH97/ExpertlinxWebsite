@@ -12,12 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     { url: "https://expertlinx.com/our-services", changeFrequency: "monthly" },
+    { url: "https://expertlinx.com/how-we-work", changeFrequency: "monthly" },
     { url: "https://expertlinx.com/solutions", changeFrequency: "monthly" },
     ...solutions.sections.flatMap(({ items }) => items.map(({ slug }) => ({ url: `https://expertlinx.com/solutions/${slug}`, changeFrequency: "monthly" as const }))),
     ...solutions.guides.map(({ slug }) => ({ url: `https://expertlinx.com/resources/${slug}`, changeFrequency: "monthly" as const })),
     { url: "https://expertlinx.com/blog", changeFrequency: "weekly" },
     ...readPublishedPosts().map(({ slug, date }) => ({ url: `https://expertlinx.com/blog/${slug}`, lastModified: new Date(date) })),
-    ...["about", "contact", "careers"].map((page) => ({
+    ...["about", "contact", "careers", "clients"].map((page) => ({
       url: `https://expertlinx.com/company/${page}`,
       changeFrequency: "monthly" as const,
     })),

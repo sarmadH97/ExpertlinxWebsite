@@ -1,4 +1,4 @@
-.page { --solutions-muted: #405964; --solutions-teal: #086668; color: var(--brand-navy); }
+.page { --solutions-muted: var(--text-body); --solutions-teal: #086668; color: var(--ink); }
 .hero { padding: clamp(116px, 12vw, 175px) 0 clamp(38px, 6vw, 76px); background: radial-gradient(ellipse at 89% 12%, var(--aqua-strong), transparent 64%), var(--bg); border-bottom: 1px solid var(--line); }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 19px; color: var(--solutions-muted); font-size: .84rem; }
 .breadcrumb a { color: var(--solutions-teal); }
@@ -23,16 +23,16 @@
 .card > p { margin: 6px 0 10px; color: var(--solutions-muted); }
 .page main :is(.card, .detailSide) a { color: var(--solutions-teal); font-weight: 700; }
 .card details { margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--solutions-muted); }
-.card summary { cursor: pointer; color: var(--brand-navy); font-weight: 690; }
+.card summary { cursor: pointer; color: var(--ink); font-weight: 690; }
 .card details ul { padding-inline-start: 18px; }
-.card dt { margin-top: 8px; color: var(--brand-navy); font-weight: 750; }
+.card dt { margin-top: 8px; color: var(--ink); font-weight: 750; }
 .card dd { margin: 2px 0 0; }
 .dashboard { width: min(100%, 650px); margin: 17px 0 0; }
 .dashboard img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 17px; }
 .closing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 25px; margin-block: clamp(35px, 6vw, 82px); padding: clamp(20px, 5vw, 55px); border-radius: 22px; background: linear-gradient(115deg, var(--brand-navy), #1b4f58); color: white; }
 .closing p { max-width: 61ch; margin: 8px 0 0; color: #e0f2f3; }
 .closingLinks { display: grid; justify-items: start; gap: 6px; }
-.closingLinks :global(.pill-light) { color: var(--brand-navy); background: white; }
+.closingLinks :global(.pill-light) { color: var(--ink); background: white; }
 .detailLayout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr); align-items: start; gap: clamp(15px, 4vw, 50px); margin-block: clamp(25px, 5vw, 62px); }
 .article, .detailSide { min-width: 0; padding: clamp(18px, 3vw, 38px); border: 1px solid var(--line); border-radius: 19px; background: white; }
 .article :is(h2, h3), .detailSide h2 { font-size: clamp(1.25rem, 2vw, 1.72rem); }

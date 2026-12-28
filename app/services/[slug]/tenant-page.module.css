@@ -1,5 +1,5 @@
 .tenant {
-  --tenant-ink: var(--service-color-ink);
+  --tenant-ink: var(--ink);
   --tenant-rule: var(--service-color-aqua-strong);
   --tenant-link: var(--service-color-accent);
   color: var(--tenant-ink);

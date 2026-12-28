@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Our Services",
-  description: "Explore ExpertLinx’s free consultation, ERP and CRM assessment, Microsoft licensing review, data migration, and support after go-live.",
+  description: "Explore ExpertLinx’s consultation, ERP and CRM assessment, Microsoft licensing, data migration, support and AI services.",
   alternates: { canonical: "/our-services" },
 };
 
@@ -23,7 +23,7 @@ export default function OurServicesPage() {
           <div className={`shell ${styles.heroInner}`}>
             <div>
               <h1>Our Services</h1>
-              <p>Get advice before you commit, move your data safely, and get support once your systems are live.</p>
+              <p>Get advice before you commit, move your data safely, put AI to work, and get support once your systems are live.</p>
               <a className="pill pill-dark" href="#free-consultation"><b aria-hidden="true">↓</b>Start with a free consultation</a>
             </div>
             <img src="/legacy/assets/expertlinx-about-team.jpg" width="1600" height="900" alt="Colleagues reviewing a cloud architecture diagram" />
@@ -82,7 +82,7 @@ export default function OurServicesPage() {
 
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=mega-hover" defer />
+      <script src="/legacy/script.js?v=service-links" defer />
     </div>
   );
 }

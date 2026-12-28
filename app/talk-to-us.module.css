@@ -1,0 +1,45 @@
+.launcher {
+  position: fixed;
+  z-index: 22;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 7px 8px 7px 17px;
+  border: 1px solid #ffffff57;
+  border-radius: 999px;
+  background: var(--brand-navy);
+  color: #fff;
+  box-shadow: 0 10px 30px #1b283839;
+  font: 700 .88rem "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.launcherIcon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--aqua); color: var(--ink); }
+.panel {
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) calc(max(16px, env(safe-area-inset-bottom)) + 62px) auto;
+  width: min(365px, calc(100vw - 32px));
+  max-height: min(620px, calc(100dvh - 96px));
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 15px; background: var(--brand-navy); color: white; }
+.header h2 { margin: 0; font: 700 1rem Manrope, sans-serif; }
+.header button { width: 35px; height: 35px; border: 1px solid #ffffff50; border-radius: 50%; background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; }
+.conversation { display: grid; gap: 12px; padding: 15px; }
+.message { margin: 0; padding: 10px 12px; border-radius: 12px; background: #eff7f7; font-size: .9rem; line-height: 1.5; }
+.options { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.options button { min-height: 36px; padding: 6px 10px; border: 1px solid #b9d7d8; border-radius: 999px; background: white; color: var(--ink); font: 650 .8rem "DM Sans", sans-serif; cursor: pointer; }
+.options button:hover, .options button[aria-pressed="true"] { background: var(--aqua); }
+.reply:empty { display: none; }
+.action { display: inline-block; margin: 8px 0 0; color: #086668; font-size: .88rem; font-weight: 750; }
+.phone { font-size: .83rem; text-underline-offset: 2px; }
+.panel :is(a, button):focus-visible, .launcher:focus-visible { outline: 2px solid #008184; outline-offset: 3px; }

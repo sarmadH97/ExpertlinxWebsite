@@ -1,5 +1,5 @@
 .dynamics {
-  --dynamics-ink: var(--service-color-ink);
+  --dynamics-ink: var(--ink);
   --dynamics-rule: var(--service-color-aqua-strong);
   --dynamics-paper: var(--service-color-surface);
   background: var(--dynamics-paper);
@@ -40,7 +40,7 @@
   font-size: clamp(1rem, 1.5vw, 1.19rem);
 }
 .actions { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 26px; }
-.textLink { display: inline-flex; align-items: center; gap: .55em; color: var(--service-color-ink); font-weight: 750; }
+.textLink { display: inline-flex; align-items: center; gap: .55em; color: var(--ink); font-weight: 750; }
 .textLink span { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--service-color-strong-line); border-radius: 50%; }
 .jumpLinks { display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 5vw, 64px); padding-block: 16px; border-top: 1px solid var(--service-color-keyline); }
 .jumpLinks a { color: var(--service-color-accent); font-size: .87rem; font-weight: 730; }
@@ -60,7 +60,7 @@
   gap: 12px;
   padding: 19px 4px 22px 0;
   border-top: 1px solid var(--dynamics-rule);
-  color: var(--service-color-ink);
+  color: var(--ink);
 }
 .audience li::before { content: ""; width: 7px; height: 7px; margin-top: 10px; border-radius: 50%; background: var(--service-color-accent); }
 
@@ -124,7 +124,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 17px 4px 17px 0;
-  color: var(--service-color-ink);
+  color: var(--ink);
   font-weight: 750;
   list-style: none;
   cursor: pointer;

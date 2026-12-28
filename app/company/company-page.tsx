@@ -3,17 +3,17 @@ import { footerHtml, guideHtml, navigationHtml } from "../site-chrome";
 import styles from "./company.module.css";
 
 type CompanyPageProps = {
-  route: "about" | "contact" | "careers";
+  route: "about" | "contact" | "careers" | "clients" | "how-we-work";
   label: string;
   title: string;
-  intro: string;
+  intro?: string;
   image?: { src: string; alt: string };
   actions?: ReactNode;
   children: ReactNode;
 };
 
 export default function CompanyPage({ route, label, title, intro, image, actions, children }: CompanyPageProps) {
-  const href = `href="/company/${route}"`;
+  const href = route === "how-we-work" ? 'href="/how-we-work"' : `href="/company/${route}"`;
   const navigation = navigationHtml.replace(`<a ${href}>`, `<a ${href} aria-current="page">`);
 
   return (
@@ -28,7 +28,7 @@ export default function CompanyPage({ route, label, title, intro, image, actions
               <nav className={styles.breadcrumb} aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{label}</span></nav>
               <p className={styles.label}>{label}</p>
               <h1>{title}</h1>
-              <p className={styles.lede}>{intro}</p>
+              {intro && <p className={styles.lede}>{intro}</p>}
               {actions && <div className={styles.actions}>{actions}</div>}
             </div>
             {image && <img className={styles.heroImage} src={image.src} alt={image.alt} />}
@@ -38,7 +38,7 @@ export default function CompanyPage({ route, label, title, intro, image, actions
       </main>
       <div dangerouslySetInnerHTML={{ __html: footerHtml }} />
       <div dangerouslySetInnerHTML={{ __html: guideHtml }} />
-      <script src="/legacy/script.js?v=mega-hover" defer />
+      <script src="/legacy/script.js?v=service-links" defer />
     </div>
   );
 }

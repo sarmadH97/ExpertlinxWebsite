@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clientStories } from "../client-stories";
 import CompanyPage, { CompanyPill } from "../company-page";
 import styles from "../company.module.css";
 
@@ -40,12 +41,6 @@ const values = [
   ["Close support", "We stay with you after go-live."],
 ];
 
-const clients = [
-  ["Inner City Health Associates, Toronto", "Healthcare · Business Central", "icha-logo.png", "work-icha"],
-  ["Diamond Architectural Openings, Markham", "Manufacturing · Business Central", "diamond-architectural-logo.png", "work-distribution"],
-  ["Nomad Nexus", "Customer service · Dynamics 365", "nomad-nexus-logo.png", "work-nomad"],
-];
-
 const stages = ["Discovery", "Solution Design", "Build and Configure", "Data Migration", "Testing and UAT", "Go-Live", "Hypercare"];
 
 export default function AboutPage() {
@@ -77,13 +72,14 @@ export default function AboutPage() {
         <p className={styles.label}>How we work</p><h2 id="company-approach">Seven stages. Your sign-off at every one.</h2>
         <p>Discovery to Hypercare, with a signed blueprint before build, validated data migration and a rollback plan before go-live.</p>
         <ol className={styles.stages}>{stages.map((stage) => <li key={stage}>{stage}</li>)}</ol>
-        <CompanyPill href="/#approach" light>See how we work</CompanyPill>
+        <CompanyPill href="/how-we-work" light>See how we work</CompanyPill>
       </section>
       <section className={`shell ${styles.section}`} aria-labelledby="company-clients">
         <p className={styles.label}>Client success</p><h2 id="company-clients">Live in production, and still supported by us.</h2>
         <div className={`${styles.tiles} ${styles.clientTiles}`}>
-          {clients.map(([title, text, logo, anchor]) => <a className={styles.tile} href={`/#${anchor}`} key={anchor}><img src={`/legacy/assets/${logo}`} alt="" loading="lazy" /><h3>{title}</h3><p>{text}</p></a>)}
+          {clientStories.map(({ name, sector, logo, id }) => <a className={styles.tile} href={`/company/clients#${id}`} key={id}><img src={`/legacy/assets/${logo}`} alt="" loading="lazy" /><h3>{name}</h3><p>{sector}</p></a>)}
         </div>
+        <div className={styles.actions}><CompanyPill href="/company/clients" light>Read our client stories</CompanyPill></div>
       </section>
       <section className={`shell ${styles.section}`} aria-labelledby="company-values">
         <p className={styles.label}>Our values</p><h2 id="company-values">How we treat every project.</h2>
